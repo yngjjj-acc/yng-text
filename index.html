@@ -19677,5 +19677,159 @@ setTimeout(go, 2500);
   if(yngAuthed()) call('auth.me', {}).then(j => store(j.account)).catch(() => {});
 })();
 </script>
+<style>
+#ycFab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:900;border:0;border-radius:28px;padding:14px 20px;background:var(--accent);color:#fff;font:600 15px system-ui;cursor:pointer}
+#yc{position:fixed;inset:0;z-index:901;display:flex;flex-direction:column;background:var(--nav-bg);backdrop-filter:blur(50px) saturate(180%);-webkit-backdrop-filter:blur(50px) saturate(180%);color:var(--text);font:15px/1.4 system-ui;padding:env(safe-area-inset-top) max(12px,calc(50% - 340px)) env(safe-area-inset-bottom)}
+#yc[hidden],#ycFab[hidden]{display:none}
+#yc header,#yc footer,#yc .row{display:flex;gap:8px;align-items:center;padding:10px 0}
+#yc button,#yc input,#yc select,#yc textarea{font:inherit;color:inherit;background:var(--accent-soft);border:0;border-radius:12px;padding:9px 12px}
+#yc button{cursor:pointer}#yc .grow{flex:1;min-width:0}#yc .body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px}
+#yc .row{border-bottom:1px solid var(--line)}#yc small{color:var(--text-3)}
+#yc .m{align-self:flex-start;max-width:80%;padding:8px 13px;border-radius:18px;background:var(--accent-soft);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
+#yc .m.me{align-self:flex-end;background:var(--accent);color:#fff}#yc .m small{color:inherit;opacity:.7;font-size:11px;margin-left:8px}
+#yc .m a{color:inherit}#yc blockquote{margin:0 0 4px;padding-left:8px;border-left:2px solid;opacity:.75;font-size:13px}
+#yc .sp{filter:blur(5px)}#yc .sp.on{filter:none}
+</style>
+<button id="ycFab" hidden>Чаты</button><div id="yc" hidden></div>
+<script>
+(() => {
+const box = document.getElementById('yc'), fab = document.getElementById('ycFab');
+let seenN = Infinity, list = [], me = 0, priv = {}, peer = null, msgs = [], read = 0, tab = 'all', reply = null, edit = null, sel = null, last = '';
+const ERR = {too_big:'Файл больше 1 МБ', file_limit:'Лимит файлов исчерпан', not_found:'Пользователь не найден', closed:'Пользователь не принимает заявки', limit:'Слишком часто, попробуйте позже', network:'Нет сети', auth:'Войдите в аккаунт'};
+const say = e => alert(ERR[e.message] || 'Ошибка: ' + e.message);
+const draft = () => 'yc-draft-' + me + '-' + peer.id;
+const fmt = t => esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<i>$1</i>').replace(/~~(.+?)~~/g,'<s>$1</s>').replace(/\|\|(.+?)\|\|/g,'<span class="sp">$1</span>').replace(/https?:\/\/[^\s<]+/g,'<a href="$&" target="_blank" rel="noopener">$&</a>');
+const ST = {online:'🟢 в сети', busy:'⛔ занят', away:'🌙 отошёл'};
+let myStatus = '', changed = Date.now(), seenKey = '', rec = null;
+const files = new Map();
+async function getFile(m){
+  if(!files.has(m.id)) files.set(m.id, tmApi('chat.file', {to:peer.id, id:m.id}).then(j => 'data:' + (/^(image\/(png|jpeg|gif|webp)|audio\/[\w.+-]+)$/.test(m.ftype) ? m.ftype : 'application/octet-stream') + ';base64,' + j.data).catch(e => { files.delete(m.id); throw e; }));
+  return files.get(m.id);
+}
+const fileHtml = m => !m.fname ? '' : /^image\//.test(m.ftype) ? `<img data-img="${m.id}" alt="${esc(m.fname)}" style="display:block;max-width:100%;min-height:40px;border-radius:10px">` : `<button data-a="file">${/^audio\//.test(m.ftype) ? '▶ Слушать' : '⬇ Скачать'}</button><br>`;
+async function sendFile(blob, name){
+  if(/^image\/(jpeg|png|webp)$/.test(blob.type)){
+    const img = await createImageBitmap(blob), k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = img.width * k; c.height = img.height * k;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .8)); name = name.replace(/\.\w+$/, '') + '.jpg';
+  }
+  if(blob.size > 1e6) throw new Error('too_big');
+  const url = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
+  await chat('chat.send', {file:{name, type:(blob.type.split(';')[0]) || 'application/octet-stream', data:url.slice(url.indexOf(',') + 1)}});
+}
+async function voice(btn){
+  if(rec) return rec.stop();
+  const stream = await navigator.mediaDevices.getUserMedia({audio:true}), parts = [], to = peer.id;
+  rec = new MediaRecorder(stream, {audioBitsPerSecond:32000});
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.onstop = () => { const type = rec.mimeType; rec = null; btn.textContent = '🎤'; stream.getTracks().forEach(t => t.stop());
+    if(peer && peer.id === to) sendFile(new Blob(parts, {type}), 'Голосовое').catch(say); };
+  rec.start(); btn.textContent = '⏹';
+  const cur = rec; setTimeout(() => { if(rec === cur) cur.stop(); }, 180000);
+}
+async function load(){
+  const j = await tmApi('chat.list'); myStatus = j.status; list = j.list;
+  const k = JSON.stringify(j.list); if(k !== seenKey){ seenKey = k; changed = Date.now(); } me = j.me; priv = j.privacy;
+  const n = list.reduce((s,u) => s + (u.ok ? u.unread : u.sender !== me), 0);
+  if(n > seenN && (document.hidden || box.hidden) && window.Notification && Notification.permission === 'granted'){ try{ new Notification('YNG Desk', {body:'Новое сообщение или заявка', tag:'yc'}); }catch(e){} }
+  seenN = n;
+  fab.textContent = n ? 'Чаты ' + n : 'Чаты';
+}
+function shell(){
+  last = '';
+  if(!peer){
+    box.innerHTML = `<header><b class="grow">Чаты</b><button data-a="invite">Моя ссылка</button><button data-a="close">Закрыть</button></header>
+    <div class="row"><input class="grow" id="ycKey" placeholder="@username, логин или ID"><button data-a="add">Добавить в друзья</button></div>
+    <div class="row"><button data-a="all">Друзья</button><button data-a="req" id="ycReq">Запросы</button></div><div class="body" id="ycBody"></div>
+    <div class="row"><small>Мой статус</small><select id="ycSt"><option value="">не указан</option><option value="online">в сети</option><option value="busy">занят</option><option value="away">отошёл</option></select></div><footer><small>Заявки</small><select id="ycR"><option value="all">от всех</option><option value="team">из моих команд</option><option value="none">никто</option></select>
+    <small>Статус видят</small><select id="ycS"><option value="all">все</option><option value="friends">друзья</option><option value="none">никто</option></select></footer>
+    <div class="row"><button data-a="bell">Уведомления в браузере</button>${me > 0 ? '<label><input type="checkbox" id="ycT"> дублировать в Telegram</label>' : ''}</div>`;
+    if(me > 0) box.querySelector('#ycT').checked = !!priv.tg;
+    box.querySelector('#ycSt').value = myStatus; box.querySelector('#ycR').value = priv.req; box.querySelector('#ycS').value = priv.seen;
+  } else {
+    box.innerHTML = `<header><button data-a="back">Назад</button><b class="grow">${esc(peer.name)} <small id="ycOn"></small></b></header>
+    <div class="body" id="ycBody"></div><div class="row" id="ycCtx" hidden></div>
+    <footer><label title="Файл до 1 МБ" style="cursor:pointer">📎<input type="file" id="ycFile" hidden></label><button data-a="voice" title="Голосовое">🎤</button><textarea class="grow" id="ycText" rows="1" placeholder="Сообщение"></textarea><button data-a="silent" title="Отправить без звука">Тихо</button><button data-a="send">Отправить</button></footer>`;
+    box.querySelector('#ycText').value = localStorage.getItem(draft()) || '';
+  }
+  paint();
+}
+function paint(){
+  const body = box.querySelector('#ycBody'); if(!body) return;
+  const key = JSON.stringify([peer ? [msgs, read, peer.status] : list, tab]); if(key === last) return; last = key;
+  if(!peer){
+    const reqs = list.filter(u => !u.ok);
+    box.querySelector('#ycReq').textContent = 'Запросы ' + (reqs.filter(u => u.sender !== me).length || '');
+    body.innerHTML = list.filter(u => tab === 'req' ? !u.ok : u.ok).map(u => `<div class="row" data-u="${u.id}"><div class="grow"><b>${esc(u.name)}</b><br><small>${u.ok ? (ST[u.status] || '@' + esc(u.username || u.id)) : u.sender === me ? 'заявка отправлена' : 'хочет добавить вас'}</small></div>${u.ok ? `<button>${u.unread || 'Открыть'}</button>` : (u.sender !== me ? '<button data-a="yes">Принять</button>' : '') + '<button data-a="no">' + (u.sender === me ? 'Отменить' : 'Отклонить') + '</button>'}</div>`).join('') || '<small>' + (tab === 'req' ? 'Новых заявок нет' : 'Добавьте друга по логину или отправьте ему свою ссылку') + '</small>';
+    return;
+  }
+  const down = body.scrollHeight - body.scrollTop - body.clientHeight < 80 || !body.children.length;
+  box.querySelector('#ycOn').textContent = ST[peer.status] || '';
+  body.innerHTML = msgs.map(m => { const r = msgs.find(x => x.id === m.reply), my = m.sender === me;
+    return `<div class="m ${my ? 'me' : ''}" data-m="${m.id}">${r ? '<blockquote>' + fmt(r.text.slice(0,80)) + '</blockquote>' : ''}${fileHtml(m)}${fmt(m.text)} ${m.react || ''}<small>${m.edited ? 'изм. ' : ''}${new Date(m.ts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})} ${my ? (m.id <= read ? '✓✓' : '✓') : ''}</small></div>`; }).join('');
+  body.querySelectorAll('[data-img]').forEach(img => getFile(msgs.find(x => x.id === +img.dataset.img)).then(u => { img.onload = () => { if(down) body.scrollTop = body.scrollHeight; }; img.src = u; }).catch(() => {}));
+  if(down) body.scrollTop = body.scrollHeight;
+}
+async function chat(action, data){
+  const id = peer.id, j = await tmApi(action || 'chat.open', {to:id, ...data});
+  if(peer && peer.id === id){ if(JSON.stringify([msgs, read]) !== JSON.stringify([j.msgs, j.read])) changed = Date.now(); msgs = j.msgs; read = j.read; paint(); }
+}
+function ctx(){
+  const c = box.querySelector('#ycCtx'); c.hidden = !sel && !reply && !edit;
+  c.innerHTML = sel ? `<button data-a="reply">Ответить</button><button data-a="like">👍</button>${sel.sender === me ? '<button data-a="edit">Изменить</button><button data-a="delAll">Удалить у всех</button>' : ''}<button data-a="delMe">Удалить у меня</button>${sel.hist ? '<button data-a="hist">История</button>' : ''}<button data-a="cancel">✕</button>`
+    : `<small class="grow">${edit ? 'Редактирование' : 'Ответ'}: ${esc((edit || reply || {}).text?.slice(0,60) || '')}</small><button data-a="cancel">✕</button>`;
+}
+box.addEventListener('input', e => { if(e.target.id === 'ycText' && !edit) localStorage.setItem(draft(), e.target.value); });
+box.addEventListener('change', e => { if(e.target.id === 'ycSt') return tmApi('chat.status', {status:e.target.value}).then(load).catch(say);
+  if(e.target.id === 'ycFile'){ const f = e.target.files[0]; e.target.value = ''; if(f) sendFile(f, f.name).catch(say); return; }
+  if(e.target.tagName === 'SELECT' || e.target.id === 'ycT'){ const t = box.querySelector('#ycT'); tmApi('chat.privacy', {req:box.querySelector('#ycR').value, seen:box.querySelector('#ycS').value, tg:t ? t.checked : !!priv.tg}).then(load).catch(say); } });
+box.addEventListener('dblclick', e => { const m = e.target.closest('[data-m]'); if(m) chat('chat.react', {id:+m.dataset.m}).catch(say); });
+box.addEventListener('click', async e => {
+  const a = e.target.closest('[data-a]')?.dataset.a, u = e.target.closest('[data-u]'), m = e.target.closest('[data-m]');
+  if(e.target.classList.contains('sp')) return e.target.classList.toggle('on');
+  if(e.target.closest('a')) return;
+  try{
+    if(a === 'bell'){ if(!window.Notification) return alert('Этот браузер не поддерживает уведомления'); const r = await Notification.requestPermission(); alert(r === 'granted' ? 'Уведомления включены' : 'Уведомления запрещены в настройках браузера'); }
+    else if(a === 'close') box.hidden = true;
+    else if(a === 'all' || a === 'req'){ tab = a; paint(); }
+    else if(a === 'invite'){ const url = location.origin + location.pathname + '?friend=' + me; await navigator.clipboard.writeText(url).then(() => alert('Ссылка скопирована'), () => prompt('Ваша ссылка', url)); }
+    else if(a === 'add'){ await tmApi('chat.add', {key:box.querySelector('#ycKey').value}); box.querySelector('#ycKey').value = ''; await load(); paint(); alert('Готово'); }
+    else if(a === 'yes' || a === 'no'){ await tmApi('chat.answer', {to:+u.dataset.u, yes:a === 'yes'}); await load(); paint(); }
+    else if(u){ const p = list.find(x => x.id === +u.dataset.u); if(p.ok){ peer = p; msgs = []; sel = reply = edit = null; shell(); await chat(); } }
+    else if(a === 'back'){ peer = null; await load(); shell(); }
+    else if(a === 'voice') await voice(e.target);
+    else if(a === 'file'){ const x = msgs.find(v => v.id === +m.dataset.m), url = await getFile(x);
+      if(/^audio\//.test(x.ftype)){ const p = new Audio(url); p.controls = true; e.target.replaceWith(p); p.play().catch(() => {}); }
+      else { const l = document.createElement('a'); l.href = url; l.download = x.fname; l.click(); } }
+    else if(m){ sel = msgs.find(x => x.id === +m.dataset.m); ctx(); }
+    else if(a === 'send' || a === 'silent'){ const t = box.querySelector('#ycText'); if(!t.value.trim()) return;
+      const text = t.value; await chat(edit ? 'chat.edit' : 'chat.send', {text, id:edit?.id, reply:reply?.id, silent:a === 'silent'});
+      t.value = ''; localStorage.removeItem(draft()); edit = reply = null; ctx(); }
+    else if(a === 'reply'){ reply = sel; sel = null; ctx(); }
+    else if(a === 'edit'){ edit = sel; box.querySelector('#ycText').value = sel.text; sel = null; ctx(); }
+    else if(a === 'like' || a === 'delAll' || a === 'delMe'){ const id = sel.id; sel = null; ctx(); await chat(a === 'like' ? 'chat.react' : 'chat.delete', {id, all:a === 'delAll'}); }
+    else if(a === 'hist') alert(sel.hist);
+    else if(a === 'cancel'){ if(edit) box.querySelector('#ycText').value = localStorage.getItem(draft()) || ''; sel = reply = edit = null; ctx(); }
+  }catch(err){ say(err); }
+});
+fab.onclick = async () => { try{ await load(); peer = null; box.hidden = false; shell(); }catch(e){ say(e); } };
+let tick = 0, lastPoll = 0, busy = false, invite = new URLSearchParams(location.search).get('friend');
+async function poll(){
+  fab.hidden = !yngAuthed();
+  if(fab.hidden || busy) return;
+  const gap = box.hidden || document.hidden ? 60000 : Date.now() - changed > 60000 ? 15000 : 5000;
+  if(Date.now() - lastPoll < gap - 500) return;
+  lastPoll = Date.now();
+  busy = true;
+  try{
+    if(invite){ const key = invite; invite = null; history.replaceState(null, '', location.pathname + location.hash); await tmApi('chat.add', {key}).then(() => alert('Заявка в друзья отправлена'), say); }
+    await load();
+    if(!box.hidden && !document.hidden){ if(peer){ peer = list.find(x => x.id === peer.id && x.ok) || null; if(peer) await chat(); else shell(); } paint(); }
+  }catch(e){} finally{ busy = false; }
+}
+setInterval(poll, 5000); poll();
+})();
+</script>
 </body>
 </html>
