@@ -4120,6 +4120,7 @@ body.zen .topbar,body.zen .side,body.zen .side-scrim,body.qz-run .topbar,body.qz
       <a href="#/board" id="lnkBoard"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 9.5h4M8 14h8M15.5 8.5l1.5 1.5-1.5 1.5"/></svg><span class="lb">Холст</span></a>
     </nav>
     <div class="side-group">
+      <a href="#/chat" id="lnkChat"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span class="lb">Чаты</span><span class="bdg" id="chatBadge" hidden></span></a>
       <a href="#/teams" id="lnkTeams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3c2 .5 3.2 2.1 3.5 4.7"/></svg><span class="lb">Команды</span></a>
       <a href="#/quiz" id="lnkQuiz"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 9h7M8.5 13h4"/><path d="M14.5 16.5l1.5 1.5 3-3.5"/></svg><span class="lb">Тесты</span></a>
     </div>
@@ -4160,6 +4161,7 @@ body.zen .topbar,body.zen .side,body.zen .side-scrim,body.qz-run .topbar,body.qz
   <section class="board-view" id="vBoard" hidden></section>
   <section class="page" id="vSlides" hidden></section>
   <section class="page" id="vTeams" hidden></section>
+  <section class="page" id="vChat" hidden></section>
   <section class="page" id="vTables" hidden></section>
   <section class="page" id="vQuiz" hidden></section>
   <section class="dk-view" id="vDeck" hidden></section>
@@ -16280,10 +16282,10 @@ const deleteDraft = rec => trashDraft(rec, true);
 let prevView = null;
 function setView(v){
   view = v;
-  const map = {home: vHome, ed: vEd, files: vFiles, tasks: vTasks, cal: vCal, board: vBoard, slides: vSlides, deck: vDeck, teams: vTeams, tables: vTables, quiz: vQuiz};
+  const map = {home: vHome, ed: vEd, files: vFiles, tasks: vTasks, cal: vCal, board: vBoard, slides: vSlides, deck: vDeck, teams: vTeams, tables: vTables, quiz: vQuiz, chat: document.getElementById('vChat')};
   Object.keys(map).forEach(k => { map[k].hidden = k !== v; });
   const vv = (v === 'deck' || v === 'slides' || v === 'tables') ? 'files' : v === 'tasks' ? 'cal' : v;
-  const ln = {home: 'lnkHome', ed: 'lnkEd', files: 'lnkFiles', cal: 'lnkCal', board: 'lnkBoard', teams: 'lnkTeams', quiz: 'lnkQuiz'};
+  const ln = {home: 'lnkHome', ed: 'lnkEd', files: 'lnkFiles', cal: 'lnkCal', board: 'lnkBoard', teams: 'lnkTeams', chat: 'lnkChat', quiz: 'lnkQuiz'};
   Object.keys(ln).forEach(k => { const a = $('#' + ln[k]); if(!a) return; a.classList.toggle('act', k === vv); a.setAttribute('aria-current', k === vv ? 'page' : 'false'); });
   if(v !== 'ed'){ document.body.classList.remove('zen'); $('#btnZen').classList.remove('on'); }
   document.body.classList.toggle('board-mode', v === 'board');
@@ -16299,7 +16301,7 @@ async function route(){
   await flush();
   if(seg[0] === 'd' && DR[seg[1]] && isDeck(DR[seg[1]])){ seg = ['deck', seg[1]]; try{ history.replaceState(null, '', '#/deck/' + seg[1]); }catch(e){} }
   if(seg[0] === 'slides' || (seg[0] === 'tables' && !seg[1])){ seg = ['files']; try{ history.replaceState(null, '', '#/files'); }catch(e){} }
-  const name = ({files: 'files', tasks: 'tasks', cal: 'cal', board: 'board', slides: 'slides', deck: 'deck', teams: 'teams', tables: 'tables', quiz: 'quiz', d: 'ed', edit: 'ed'})[seg[0]] || 'home';
+  const name = ({files: 'files', tasks: 'tasks', cal: 'cal', board: 'board', slides: 'slides', deck: 'deck', teams: 'teams', chat: 'chat', tables: 'tables', quiz: 'quiz', d: 'ed', edit: 'ed'})[seg[0]] || 'home';
   const changedView = prevView !== name;
   if(prevView === 'board' && name !== 'board') bdLeave();
   if(prevView === 'deck' && name !== 'deck') dkLeave();
@@ -16307,7 +16309,7 @@ async function route(){
   prevView = name;
   if(name !== 'ed'){
     setView(name);
-    ({home: renderHome, files: renderFiles, tasks: renderTasks, cal: renderCal, board: bdEnter, slides: renderSlides, teams: renderTeams, tables: renderTables, quiz: renderQuiz, deck: () => dkEnter(seg[1])})[name]();
+    ({home: renderHome, files: renderFiles, tasks: renderTasks, cal: renderCal, board: bdEnter, slides: renderSlides, teams: renderTeams, chat: () => window.ycShow && ycShow(), tables: renderTables, quiz: renderQuiz, deck: () => dkEnter(seg[1])})[name]();
     setDocTitle(); badge(); taskBadge();
     if(changedView) window.scrollTo(0, 0);
     return;
@@ -19678,23 +19680,38 @@ setTimeout(go, 2500);
 })();
 </script>
 <style>
-#ycFab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:900;border:0;border-radius:28px;padding:14px 20px;background:var(--accent);color:#fff;font:600 15px system-ui;cursor:pointer}
-#yc{position:fixed;inset:0;z-index:901;display:flex;flex-direction:column;background:var(--nav-bg);backdrop-filter:blur(50px) saturate(180%);-webkit-backdrop-filter:blur(50px) saturate(180%);color:var(--text);font:15px/1.4 system-ui;padding:env(safe-area-inset-top) max(12px,calc(50% - 340px)) env(safe-area-inset-bottom)}
-#yc[hidden],#ycFab[hidden]{display:none}
-#yc header,#yc footer,#yc .row{display:flex;gap:8px;align-items:center;padding:10px 0}
-#yc button,#yc input,#yc select,#yc textarea{font:inherit;color:inherit;background:var(--accent-soft);border:0;border-radius:12px;padding:9px 12px}
-#yc button{cursor:pointer}#yc .grow{flex:1;min-width:0}#yc .body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px}
-#yc .row{border-bottom:1px solid var(--line)}#yc small{color:var(--text-3)}
-#yc .m{align-self:flex-start;max-width:80%;padding:8px 13px;border-radius:18px;background:var(--accent-soft);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
-#yc .m.me{align-self:flex-end;background:var(--accent);color:#fff}#yc .m small{color:inherit;opacity:.7;font-size:11px;margin-left:8px}
-#yc .m a{color:inherit}#yc blockquote{margin:0 0 4px;padding-left:8px;border-left:2px solid;opacity:.75;font-size:13px}
-#yc .sp{filter:blur(5px)}#yc .sp.on{filter:none}
+#vChat{display:block;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:16px;height:calc(100dvh - var(--nav-h));color:var(--text);font-size:15px;line-height:1.4}
+#vChat[hidden],#chatBadge[hidden]{display:none}
+#chatBadge:not([hidden]){display:inline-block;margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;line-height:20px;text-align:center}
+#vChat .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);height:100%;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg-elev)}
+#vChat .pane{display:flex;flex-direction:column;min-height:0;min-width:0}#vChat .list{background:var(--bg-alt);border-right:1px solid var(--line);padding:18px 12px 8px}
+#vChat h1{margin:0 8px 14px;font-size:30px;letter-spacing:-.02em}
+#vChat .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px}#vChat .grow{flex:1;min-width:0}
+#vChat button,#vChat input,#vChat select,#vChat textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--bg-elev);border-radius:12px;padding:8px 12px}
+#vChat button{cursor:pointer}#vChat .main{background:var(--accent);border-color:var(--accent);color:#fff}#vChat .tab.on{border-color:var(--accent);color:var(--accent)}
+#vChat :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#vChat .scroll{flex:1;overflow:auto;min-height:0}
+#vChat .u{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;cursor:pointer}#vChat .u.on{background:var(--accent-soft)}
+#vChat .ava{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:600}
+#vChat small{color:var(--text-3)}#vChat summary{cursor:pointer;padding:8px;color:var(--text-2)}
+#vChat .head{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+#vChat .msgs{display:flex;flex-direction:column;gap:5px;padding:16px}
+#vChat .day{align-self:center;color:var(--text-3);font-size:12px;margin:10px 0 4px}
+#vChat .m{align-self:flex-start;max-width:min(75%,520px);padding:8px 14px;border-radius:18px 18px 18px 5px;background:var(--bg-alt);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
+#vChat .m.me{align-self:flex-end;border-radius:18px 18px 5px 18px;background:var(--accent);color:#fff}#vChat .me button{color:var(--text)}
+#vChat .m small{color:inherit;opacity:.7;font-size:11px;margin-left:8px}#vChat .m a{color:inherit}
+#vChat blockquote{margin:0 0 4px;padding-left:8px;border-left:2px solid;opacity:.75;font-size:13px}
+#vChat .sp{filter:blur(5px)}#vChat .sp.on{filter:none}
+#vChat .compose{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--line)}#vChat textarea{resize:none}
+#vChat .ctx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px}#vChat .ctx[hidden]{display:none}
+#vChat .empty{margin:auto;padding:24px;text-align:center;color:var(--text-3)}#vChat .back{display:none}
+@media (max-width:760px){#vChat{padding:0}#vChat .wrap{display:block;border:0;border-radius:0}#vChat .pane{height:100%;box-sizing:border-box}
+#vChat .wrap:not(.open) .conv,#vChat .wrap.open .list{display:none}#vChat .back{display:block}}
 </style>
-<button id="ycFab" hidden>Чаты</button><div id="yc" hidden></div>
 <script>
 (() => {
-const box = document.getElementById('yc'), fab = document.getElementById('ycFab');
-let seenN = Infinity, list = [], me = 0, priv = {}, peer = null, msgs = [], read = 0, tab = 'all', reply = null, edit = null, sel = null, last = '';
+const box = document.getElementById('vChat');
+let seenN = Infinity, list = [], me = 0, priv = {}, peer = null, msgs = [], read = 0, tab = 'all', reply = null, edit = null, sel = null, last = '', lastList = '';
 const ERR = {too_big:'Файл больше 1 МБ', file_limit:'Лимит файлов исчерпан', not_found:'Пользователь не найден', closed:'Пользователь не принимает заявки', limit:'Слишком часто, попробуйте позже', network:'Нет сети', auth:'Войдите в аккаунт'};
 const say = e => alert(ERR[e.message] || 'Ошибка: ' + e.message);
 const draft = () => 'yc-draft-' + me + '-' + peer.id;
@@ -19734,40 +19751,47 @@ async function load(){
   const n = list.reduce((s,u) => s + (u.ok ? u.unread : u.sender !== me), 0);
   if(n > seenN && (document.hidden || box.hidden) && window.Notification && Notification.permission === 'granted'){ try{ new Notification('YNG Desk', {body:'Новое сообщение или заявка', tag:'yc'}); }catch(e){} }
   seenN = n;
-  fab.textContent = n ? 'Чаты ' + n : 'Чаты';
+  const bd = document.getElementById('chatBadge'); bd.textContent = n; bd.hidden = !n;
 }
+const ava = u => `<span class="ava">${esc(Array.from(u.name || '?')[0].toUpperCase())}</span>`;
 function shell(){
-  last = '';
-  if(!peer){
-    box.innerHTML = `<header><b class="grow">Чаты</b><button data-a="invite">Моя ссылка</button><button data-a="close">Закрыть</button></header>
-    <div class="row"><input class="grow" id="ycKey" placeholder="@username, логин или ID"><button data-a="add">Добавить в друзья</button></div>
-    <div class="row"><button data-a="all">Друзья</button><button data-a="req" id="ycReq">Запросы</button></div><div class="body" id="ycBody"></div>
-    <div class="row"><small>Мой статус</small><select id="ycSt"><option value="">не указан</option><option value="online">в сети</option><option value="busy">занят</option><option value="away">отошёл</option></select></div><footer><small>Заявки</small><select id="ycR"><option value="all">от всех</option><option value="team">из моих команд</option><option value="none">никто</option></select>
-    <small>Статус видят</small><select id="ycS"><option value="all">все</option><option value="friends">друзья</option><option value="none">никто</option></select></footer>
-    <div class="row"><button data-a="bell">Уведомления в браузере</button>${me > 0 ? '<label><input type="checkbox" id="ycT"> дублировать в Telegram</label>' : ''}</div>`;
-    if(me > 0) box.querySelector('#ycT').checked = !!priv.tg;
-    box.querySelector('#ycSt').value = myStatus; box.querySelector('#ycR').value = priv.req; box.querySelector('#ycS').value = priv.seen;
-  } else {
-    box.innerHTML = `<header><button data-a="back">Назад</button><b class="grow">${esc(peer.name)} <small id="ycOn"></small></b></header>
-    <div class="body" id="ycBody"></div><div class="row" id="ycCtx" hidden></div>
-    <footer><label title="Файл до 1 МБ" style="cursor:pointer">📎<input type="file" id="ycFile" hidden></label><button data-a="voice" title="Голосовое">🎤</button><textarea class="grow" id="ycText" rows="1" placeholder="Сообщение"></textarea><button data-a="silent" title="Отправить без звука">Тихо</button><button data-a="send">Отправить</button></footer>`;
-    box.querySelector('#ycText').value = localStorage.getItem(draft()) || '';
-  }
+  last = lastList = '';
+  const conv = peer ? `<div class="head"><button class="back" data-a="back">Назад</button>${ava(peer)}<div class="grow"><b>${esc(peer.name)}</b><br><small id="ycOn"></small></div></div>
+    <div class="scroll msgs" id="ycBody"></div><div class="ctx" id="ycCtx" hidden></div>
+    <div class="compose"><label title="Файл до 1 МБ" style="cursor:pointer;padding:8px 2px">📎<input type="file" id="ycFile" hidden></label><button data-a="voice" title="Голосовое">🎤</button><textarea class="grow" id="ycText" rows="1" placeholder="Сообщение"></textarea><button data-a="silent" title="Отправить без звука в Telegram">🔕</button><button class="main" data-a="send">Отправить</button></div>`
+    : '<div class="empty">Выберите друга, чтобы начать переписку</div>';
+  box.innerHTML = `<div class="wrap ${peer ? 'open' : ''}"><div class="pane list"><h1>Чаты</h1>
+    <div class="bar"><input class="grow" id="ycKey" placeholder="@username, логин или ID"><button class="main" data-a="add">Добавить</button></div>
+    <div class="bar"><button class="tab" data-a="all">Друзья</button><button class="tab" data-a="req" id="ycReq">Запросы</button><span class="grow"></span><button data-a="invite">Моя ссылка</button></div>
+    <div class="scroll" id="ycList"></div>
+    <details><summary>Статус и приватность</summary>
+    <div class="bar"><small class="grow">Мой статус</small><select id="ycSt"><option value="">не указан</option><option value="online">в сети</option><option value="busy">занят</option><option value="away">отошёл</option></select></div>
+    <div class="bar"><small class="grow">Заявки</small><select id="ycR"><option value="all">от всех</option><option value="team">из моих команд</option><option value="none">никто</option></select></div>
+    <div class="bar"><small class="grow">Статус видят</small><select id="ycS"><option value="all">все</option><option value="friends">друзья</option><option value="none">никто</option></select></div>
+    <div class="bar"><button data-a="bell">Уведомления в браузере</button></div>${me > 0 ? '<label><input type="checkbox" id="ycT"> дублировать в Telegram</label>' : ''}</details></div>
+    <div class="pane conv">${conv}</div></div>`;
+  box.querySelector('#ycSt').value = myStatus; box.querySelector('#ycR').value = priv.req; box.querySelector('#ycS').value = priv.seen;
+  if(me > 0) box.querySelector('#ycT').checked = !!priv.tg;
+  if(peer) box.querySelector('#ycText').value = localStorage.getItem(draft()) || '';
   paint();
 }
+function paintList(){
+  const el = box.querySelector('#ycList'); if(!el) return;
+  const key = JSON.stringify([list, tab, peer && peer.id]); if(key === lastList) return; lastList = key;
+  const n = list.filter(u => !u.ok && u.sender !== me).length;
+  box.querySelector('#ycReq').textContent = 'Запросы' + (n ? ' ' + n : '');
+  box.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.a === tab));
+  el.innerHTML = list.filter(u => tab === 'req' ? !u.ok : u.ok).map(u => `<div class="u ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}">${ava(u)}<div class="grow"><b>${esc(u.name)}</b><br><small>${u.ok ? (ST[u.status] || '@' + esc(u.username || u.id)) : u.sender === me ? 'заявка отправлена' : 'хочет добавить вас'}</small></div>${u.ok ? (u.unread ? `<b style="color:var(--accent)">${u.unread}</b>` : '') : (u.sender !== me ? '<button data-a="yes">Принять</button>' : '') + `<button data-a="no" aria-label="Отклонить">✕</button>`}</div>`).join('') || `<div class="empty">${tab === 'req' ? 'Новых заявок нет' : 'Добавьте друга по логину или отправьте ему свою ссылку'}</div>`;
+}
 function paint(){
-  const body = box.querySelector('#ycBody'); if(!body) return;
-  const key = JSON.stringify([peer ? [msgs, read, peer.status] : list, tab]); if(key === last) return; last = key;
-  if(!peer){
-    const reqs = list.filter(u => !u.ok);
-    box.querySelector('#ycReq').textContent = 'Запросы ' + (reqs.filter(u => u.sender !== me).length || '');
-    body.innerHTML = list.filter(u => tab === 'req' ? !u.ok : u.ok).map(u => `<div class="row" data-u="${u.id}"><div class="grow"><b>${esc(u.name)}</b><br><small>${u.ok ? (ST[u.status] || '@' + esc(u.username || u.id)) : u.sender === me ? 'заявка отправлена' : 'хочет добавить вас'}</small></div>${u.ok ? `<button>${u.unread || 'Открыть'}</button>` : (u.sender !== me ? '<button data-a="yes">Принять</button>' : '') + '<button data-a="no">' + (u.sender === me ? 'Отменить' : 'Отклонить') + '</button>'}</div>`).join('') || '<small>' + (tab === 'req' ? 'Новых заявок нет' : 'Добавьте друга по логину или отправьте ему свою ссылку') + '</small>';
-    return;
-  }
+  paintList();
+  const body = box.querySelector('#ycBody'); if(!body || !peer) return;
+  const key = JSON.stringify([msgs, read, peer.status]); if(key === last) return; last = key;
   const down = body.scrollHeight - body.scrollTop - body.clientHeight < 80 || !body.children.length;
   box.querySelector('#ycOn').textContent = ST[peer.status] || '';
-  body.innerHTML = msgs.map(m => { const r = msgs.find(x => x.id === m.reply), my = m.sender === me;
-    return `<div class="m ${my ? 'me' : ''}" data-m="${m.id}">${r ? '<blockquote>' + fmt(r.text.slice(0,80)) + '</blockquote>' : ''}${fileHtml(m)}${fmt(m.text)} ${m.react || ''}<small>${m.edited ? 'изм. ' : ''}${new Date(m.ts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})} ${my ? (m.id <= read ? '✓✓' : '✓') : ''}</small></div>`; }).join('');
+  let day = '';
+  body.innerHTML = msgs.map(m => { const r = msgs.find(x => x.id === m.reply), my = m.sender === me, d = new Date(m.ts).toLocaleDateString('ru', {day:'numeric', month:'long'}), sep = d === day ? '' : `<div class="day">${day = d}</div>`;
+    return `${sep}<div class="m ${my ? 'me' : ''}" data-m="${m.id}">${r ? '<blockquote>' + fmt(r.text.slice(0,80)) + '</blockquote>' : ''}${fileHtml(m)}${fmt(m.text)} ${m.react || ''}<small>${m.edited ? 'изм. ' : ''}${new Date(m.ts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})} ${my ? (m.id <= read ? '✓✓' : '✓') : ''}</small></div>`; }).join('') || '<div class="empty">Сообщений пока нет. Напишите первым.</div>';
   body.querySelectorAll('[data-img]').forEach(img => getFile(msgs.find(x => x.id === +img.dataset.img)).then(u => { img.onload = () => { if(down) body.scrollTop = body.scrollHeight; }; img.src = u; }).catch(() => {}));
   if(down) body.scrollTop = body.scrollHeight;
 }
@@ -19791,7 +19815,6 @@ box.addEventListener('click', async e => {
   if(e.target.closest('a')) return;
   try{
     if(a === 'bell'){ if(!window.Notification) return alert('Этот браузер не поддерживает уведомления'); const r = await Notification.requestPermission(); alert(r === 'granted' ? 'Уведомления включены' : 'Уведомления запрещены в настройках браузера'); }
-    else if(a === 'close') box.hidden = true;
     else if(a === 'all' || a === 'req'){ tab = a; paint(); }
     else if(a === 'invite'){ const url = location.origin + location.pathname + '?friend=' + me; await navigator.clipboard.writeText(url).then(() => alert('Ссылка скопирована'), () => prompt('Ваша ссылка', url)); }
     else if(a === 'add'){ await tmApi('chat.add', {key:box.querySelector('#ycKey').value}); box.querySelector('#ycKey').value = ''; await load(); paint(); alert('Готово'); }
@@ -19813,11 +19836,14 @@ box.addEventListener('click', async e => {
     else if(a === 'cancel'){ if(edit) box.querySelector('#ycText').value = localStorage.getItem(draft()) || ''; sel = reply = edit = null; ctx(); }
   }catch(err){ say(err); }
 });
-fab.onclick = async () => { try{ await load(); peer = null; box.hidden = false; shell(); }catch(e){ say(e); } };
+window.ycShow = async () => {
+  if(!yngAuthed()){ box.innerHTML = '<div class="empty">Войдите в аккаунт, чтобы открыть чаты</div>'; return; }
+  try{ await load(); shell(); if(peer) await chat(); }catch(e){ box.innerHTML = '<div class="empty">Не удалось загрузить чаты. Откройте страницу ещё раз.</div>'; }
+};
+if(location.hash.startsWith('#/chat')) ycShow();
 let tick = 0, lastPoll = 0, busy = false, invite = new URLSearchParams(location.search).get('friend');
 async function poll(){
-  fab.hidden = !yngAuthed();
-  if(fab.hidden || busy) return;
+  if(!yngAuthed() || busy) return;
   const gap = box.hidden || document.hidden ? 60000 : Date.now() - changed > 60000 ? 15000 : 5000;
   if(Date.now() - lastPoll < gap - 500) return;
   lastPoll = Date.now();
