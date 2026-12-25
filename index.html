@@ -19683,7 +19683,7 @@ setTimeout(go, 2500);
 #vChat{display:block;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:16px;height:calc(100dvh - var(--nav-h));color:var(--text);font-size:15px;line-height:1.4}
 #vChat[hidden],#chatBadge[hidden]{display:none}
 #chatBadge:not([hidden]){display:inline-block;margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;line-height:20px;text-align:center}
-#vChat .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);height:100%;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg-elev)}
+#vChat .ycw{display:grid;grid-template-columns:340px minmax(0,1fr);height:100%;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg-elev)}
 #vChat .pane{display:flex;flex-direction:column;min-height:0;min-width:0}#vChat .list{background:var(--bg-alt);border-right:1px solid var(--line);padding:18px 12px 8px}
 #vChat h1{margin:0 8px 14px;font-size:30px;letter-spacing:-.02em}
 #vChat .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px}#vChat .grow{flex:1;min-width:0}
@@ -19705,12 +19705,18 @@ setTimeout(go, 2500);
 #vChat .compose{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--line)}#vChat textarea{resize:none}
 #vChat .ctx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px}#vChat .ctx[hidden]{display:none}
 #vChat .empty{margin:auto;padding:24px;text-align:center;color:var(--text-3)}#vChat .back{display:none}
-@media (max-width:760px){#vChat{padding:0}#vChat .wrap{display:block;border:0;border-radius:0}#vChat .pane{height:100%;box-sizing:border-box}
-#vChat .wrap:not(.open) .conv,#vChat .wrap.open .list{display:none}#vChat .back{display:block}}
+@media (max-width:760px){#vChat{padding:0}#vChat .ycw{display:block;border:0;border-radius:0}#vChat .pane{height:100%;box-sizing:border-box}
+#vChat .ycw:not(.open) .conv,#vChat .ycw.open .list{display:none}#vChat .back{display:block}}
 </style>
 <script>
 (() => {
 const box = document.getElementById('vChat');
+async function tmApi(action, data){
+  let j; try{ const r = await fetch(YNG_SEND_URL, {method:'POST', headers:{'Content-Type':'application/json'}, signal: AbortSignal.timeout(15000), body: JSON.stringify(Object.assign({}, data, {action, initData: (TG && TG.initData) || '', session: yngSes()}))}); j = await r.json(); }catch(e){ throw new Error('network'); }
+  if(!j.ok) throw new Error(j.error || 'server');
+  return j;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let seenN = Infinity, list = [], me = 0, priv = {}, peer = null, msgs = [], read = 0, tab = 'all', reply = null, edit = null, sel = null, last = '', lastList = '';
 const ERR = {too_big:'Файл больше 1 МБ', file_limit:'Лимит файлов исчерпан', not_found:'Пользователь не найден', closed:'Пользователь не принимает заявки', limit:'Слишком часто, попробуйте позже', network:'Нет сети', auth:'Войдите в аккаунт'};
 const say = e => alert(ERR[e.message] || 'Ошибка: ' + e.message);
@@ -19760,11 +19766,11 @@ function shell(){
     <div class="scroll msgs" id="ycBody"></div><div class="ctx" id="ycCtx" hidden></div>
     <div class="compose"><label title="Файл до 1 МБ" style="cursor:pointer;padding:8px 2px">📎<input type="file" id="ycFile" hidden></label><button data-a="voice" title="Голосовое">🎤</button><textarea class="grow" id="ycText" rows="1" placeholder="Сообщение"></textarea><button data-a="silent" title="Отправить без звука в Telegram">🔕</button><button class="main" data-a="send">Отправить</button></div>`
     : '<div class="empty">Выберите друга, чтобы начать переписку</div>';
-  box.innerHTML = `<div class="wrap ${peer ? 'open' : ''}"><div class="pane list"><h1>Чаты</h1>
+  box.innerHTML = `<div class="ycw ${peer ? 'open' : ''}"><div class="pane list"><h1>Чаты</h1>
     <div class="bar"><input class="grow" id="ycKey" placeholder="@username, логин или ID"><button class="main" data-a="add">Добавить</button></div>
     <div class="bar"><button class="tab" data-a="all">Друзья</button><button class="tab" data-a="req" id="ycReq">Запросы</button><span class="grow"></span><button data-a="invite">Моя ссылка</button></div>
     <div class="scroll" id="ycList"></div>
-    <details><summary>Статус и приватность</summary>
+    <details><summary>Статус и приватность (версия 6.2.3)</summary>
     <div class="bar"><small class="grow">Мой статус</small><select id="ycSt"><option value="">не указан</option><option value="online">в сети</option><option value="busy">занят</option><option value="away">отошёл</option></select></div>
     <div class="bar"><small class="grow">Заявки</small><select id="ycR"><option value="all">от всех</option><option value="team">из моих команд</option><option value="none">никто</option></select></div>
     <div class="bar"><small class="grow">Статус видят</small><select id="ycS"><option value="all">все</option><option value="friends">друзья</option><option value="none">никто</option></select></div>
@@ -19781,7 +19787,7 @@ function paintList(){
   const n = list.filter(u => !u.ok && u.sender !== me).length;
   box.querySelector('#ycReq').textContent = 'Запросы' + (n ? ' ' + n : '');
   box.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.a === tab));
-  el.innerHTML = list.filter(u => tab === 'req' ? !u.ok : u.ok).map(u => `<div class="u ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}">${ava(u)}<div class="grow"><b>${esc(u.name)}</b><br><small>${u.ok ? (ST[u.status] || '@' + esc(u.username || u.id)) : u.sender === me ? 'заявка отправлена' : 'хочет добавить вас'}</small></div>${u.ok ? (u.unread ? `<b style="color:var(--accent)">${u.unread}</b>` : '') : (u.sender !== me ? '<button data-a="yes">Принять</button>' : '') + `<button data-a="no" aria-label="Отклонить">✕</button>`}</div>`).join('') || `<div class="empty">${tab === 'req' ? 'Новых заявок нет' : 'Добавьте друга по логину или отправьте ему свою ссылку'}</div>`;
+  el.innerHTML = list.filter(u => tab === 'req' ? !u.ok : u.ok).map(u => `<div class="u ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}">${ava(u)}<div class="grow"><b>${esc(u.name)}</b><br><small>${u.ok ? (ST[u.status] || (u.username ? '@' + esc(u.username) : 'в друзьях')) : u.sender === me ? 'заявка отправлена' : 'хочет добавить вас'}</small></div>${u.ok ? (u.unread ? `<b style="color:var(--accent)">${u.unread}</b>` : '') : (u.sender !== me ? '<button data-a="yes">Принять</button>' : '') + `<button data-a="no" aria-label="Отклонить">✕</button>`}</div>`).join('') || `<div class="empty">${tab === 'req' ? 'Новых заявок нет' : 'Добавьте друга по логину или отправьте ему свою ссылку'}</div>`;
 }
 function paint(){
   paintList();
@@ -19838,6 +19844,7 @@ box.addEventListener('click', async e => {
 });
 window.ycShow = async () => {
   if(!yngAuthed()){ box.innerHTML = '<div class="empty">Войдите в аккаунт, чтобы открыть чаты</div>'; return; }
+  box.innerHTML = '<div class="empty">Загрузка чатов… (версия 6.2.3)</div>';
   try{ await load(); shell(); if(peer) await chat(); }catch(e){ console.error(e); box.innerHTML = `<div class="empty">Не удалось загрузить чаты.<br>Код ошибки: ${esc(e.message)}<br><br><button onclick="ycShow()">Повторить</button></div>`; }
 };
 if(location.hash.startsWith('#/chat')) ycShow();
