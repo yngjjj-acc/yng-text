@@ -4121,6 +4121,7 @@ body.zen .topbar,body.zen .side,body.zen .side-scrim,body.qz-run .topbar,body.qz
     </nav>
     <div class="side-group">
       <a href="#/chat" id="lnkChat"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span class="lb">Чаты</span><span class="bdg" id="chatBadge" hidden></span></a>
+      <a href="#/profile" id="lnkProf"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg><span class="lb">Профиль</span></a>
       <a href="#/teams" id="lnkTeams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3c2 .5 3.2 2.1 3.5 4.7"/></svg><span class="lb">Команды</span></a>
       <a href="#/quiz" id="lnkQuiz"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 9h7M8.5 13h4"/><path d="M14.5 16.5l1.5 1.5 3-3.5"/></svg><span class="lb">Тесты</span></a>
     </div>
@@ -4162,6 +4163,7 @@ body.zen .topbar,body.zen .side,body.zen .side-scrim,body.qz-run .topbar,body.qz
   <section class="page" id="vSlides" hidden></section>
   <section class="page" id="vTeams" hidden></section>
   <section class="page" id="vChat" hidden></section>
+  <section class="page" id="vProf" hidden></section>
   <section class="page" id="vTables" hidden></section>
   <section class="page" id="vQuiz" hidden></section>
   <section class="dk-view" id="vDeck" hidden></section>
@@ -16282,10 +16284,10 @@ const deleteDraft = rec => trashDraft(rec, true);
 let prevView = null;
 function setView(v){
   view = v;
-  const map = {home: vHome, ed: vEd, files: vFiles, tasks: vTasks, cal: vCal, board: vBoard, slides: vSlides, deck: vDeck, teams: vTeams, tables: vTables, quiz: vQuiz, chat: document.getElementById('vChat')};
+  const map = {home: vHome, ed: vEd, files: vFiles, tasks: vTasks, cal: vCal, board: vBoard, slides: vSlides, deck: vDeck, teams: vTeams, tables: vTables, quiz: vQuiz, chat: document.getElementById('vChat'), profile: document.getElementById('vProf')};
   Object.keys(map).forEach(k => { map[k].hidden = k !== v; });
   const vv = (v === 'deck' || v === 'slides' || v === 'tables') ? 'files' : v === 'tasks' ? 'cal' : v;
-  const ln = {home: 'lnkHome', ed: 'lnkEd', files: 'lnkFiles', cal: 'lnkCal', board: 'lnkBoard', teams: 'lnkTeams', chat: 'lnkChat', quiz: 'lnkQuiz'};
+  const ln = {home: 'lnkHome', ed: 'lnkEd', files: 'lnkFiles', cal: 'lnkCal', board: 'lnkBoard', teams: 'lnkTeams', chat: 'lnkChat', profile: 'lnkProf', quiz: 'lnkQuiz'};
   Object.keys(ln).forEach(k => { const a = $('#' + ln[k]); if(!a) return; a.classList.toggle('act', k === vv); a.setAttribute('aria-current', k === vv ? 'page' : 'false'); });
   if(v !== 'ed'){ document.body.classList.remove('zen'); $('#btnZen').classList.remove('on'); }
   document.body.classList.toggle('board-mode', v === 'board');
@@ -16301,7 +16303,7 @@ async function route(){
   await flush();
   if(seg[0] === 'd' && DR[seg[1]] && isDeck(DR[seg[1]])){ seg = ['deck', seg[1]]; try{ history.replaceState(null, '', '#/deck/' + seg[1]); }catch(e){} }
   if(seg[0] === 'slides' || (seg[0] === 'tables' && !seg[1])){ seg = ['files']; try{ history.replaceState(null, '', '#/files'); }catch(e){} }
-  const name = ({files: 'files', tasks: 'tasks', cal: 'cal', board: 'board', slides: 'slides', deck: 'deck', teams: 'teams', chat: 'chat', tables: 'tables', quiz: 'quiz', d: 'ed', edit: 'ed'})[seg[0]] || 'home';
+  const name = ({files: 'files', tasks: 'tasks', cal: 'cal', board: 'board', slides: 'slides', deck: 'deck', teams: 'teams', chat: 'chat', profile: 'profile', tables: 'tables', quiz: 'quiz', d: 'ed', edit: 'ed'})[seg[0]] || 'home';
   const changedView = prevView !== name;
   if(prevView === 'board' && name !== 'board') bdLeave();
   if(prevView === 'deck' && name !== 'deck') dkLeave();
@@ -16309,7 +16311,7 @@ async function route(){
   prevView = name;
   if(name !== 'ed'){
     setView(name);
-    ({home: renderHome, files: renderFiles, tasks: renderTasks, cal: renderCal, board: bdEnter, slides: renderSlides, teams: renderTeams, chat: () => window.ycShow && ycShow(), tables: renderTables, quiz: renderQuiz, deck: () => dkEnter(seg[1])})[name]();
+    ({home: renderHome, files: renderFiles, tasks: renderTasks, cal: renderCal, board: bdEnter, slides: renderSlides, teams: renderTeams, chat: () => window.ycShow && ycShow(), profile: () => window.ycProfile && ycProfile(seg[1]), tables: renderTables, quiz: renderQuiz, deck: () => dkEnter(seg[1])})[name]();
     setDocTitle(); badge(); taskBadge();
     if(changedView) window.scrollTo(0, 0);
     return;
@@ -19705,7 +19707,28 @@ setTimeout(go, 2500);
 #vChat .compose{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--line)}#vChat textarea{resize:none}
 #vChat .ctx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px}#vChat .ctx[hidden]{display:none}
 #vChat .empty{margin:auto;padding:24px;text-align:center;color:var(--text-3)}#vChat .back{display:none}
-@media (max-width:760px){#vChat{padding:0}#vChat .ycw{display:block;border:0;border-radius:0}#vChat .pane{height:100%;box-sizing:border-box}
+#vChat .ava,#vProf .ava{overflow:hidden}.ava img{width:100%;height:100%;object-fit:cover}
+#vChat .msgs{background:radial-gradient(var(--line-2) 1px,transparent 1.5px) 0 0/22px 22px var(--bg-alt)}
+#vChat .m{background:var(--bg-elev);box-shadow:0 1px 2px var(--line-2)}
+#vChat .m.me{background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--bg-elev);color:var(--text)}
+#vChat blockquote{border-color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:4px 10px;opacity:1}#vChat blockquote b{display:block;color:var(--accent)}
+#vChat .list{background:var(--bg-elev)}#vChat .u.on{background:var(--accent);color:#fff}#vChat .u.on .ava{background:#fff}#vChat .u.on small,#vChat .u.on b{color:#fff}
+#vChat .u small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vChat .u .ava{width:50px;height:50px}
+#vChat .who{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none}
+#vChat textarea{border-radius:22px}#vChat .round{width:42px;height:42px;padding:0;border-radius:50%;flex:none}
+#vChat textarea:placeholder-shown~.send,#vChat textarea:not(:placeholder-shown)~.mic{display:none}
+#vProf{display:block;box-sizing:border-box;max-width:620px;margin:0 auto;padding:12px;color:var(--text);font-size:15px}#vProf[hidden],#vProf .drawer[hidden]{display:none}
+#vProf .hero{position:relative;overflow:hidden;border-radius:24px;padding:12px;text-align:center;color:#fff;text-shadow:0 1px 3px #0008}
+#vProf .pat{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);place-items:center;opacity:.22;font-size:26px}
+#vProf .hero>:not(.pat){position:relative}#vProf .top{display:flex;justify-content:space-between}
+#vProf .hero .ava{display:grid;place-items:center;width:112px;height:112px;margin:0 auto;border-radius:50%;background:#fff3;font-size:44px}
+#vProf h1{margin:12px 0 2px;font-size:26px;overflow-wrap:anywhere}#vProf .acts{display:flex;gap:8px;margin-top:16px}#vProf .acts>*{flex:1;background:#0003;border-radius:16px;padding:12px 4px;cursor:pointer;line-height:1.5}
+#vProf button,#vProf .drawer label{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;text-shadow:inherit}#vProf .top button{font-size:22px;width:44px;height:44px}
+#vProf .card{margin-top:12px;background:var(--bg-card);border-radius:20px;padding:4px 18px}#vProf .f{padding:12px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}#vProf .f:last-child{border:0}#vProf small{color:var(--text-3)}
+#vProf .card label{display:block;margin:12px 0;color:var(--text-2)}#vProf .card input,#vProf .card textarea,#vProf .card select{display:block;box-sizing:border-box;width:100%;min-height:42px;margin-top:4px;font:inherit;color:var(--text);background:var(--bg-elev);border:1px solid var(--line-2);border-radius:12px;padding:8px 12px}
+#vProf .card button{background:var(--accent);color:#fff;text-shadow:none;border-radius:12px;padding:10px 20px;margin:4px 0 12px}
+#vProf .drawer{position:fixed;inset:0;z-index:950;background:#0006}#vProf nav{position:absolute;top:0;bottom:0;right:0;width:min(300px,85%);display:flex;flex-direction:column;background:var(--bg-elev);padding:24px 8px}#vProf nav>*{text-align:left;padding:14px 16px;cursor:pointer}
+@media (max-width:760px){#vProf{padding:0}#vProf .hero{border-radius:0 0 24px 24px}#vChat{padding:0}#vChat .ycw{display:block;border:0;border-radius:0}#vChat .pane{height:100%;box-sizing:border-box}
 #vChat .ycw:not(.open) .conv,#vChat .ycw.open .list{display:none}#vChat .back{display:block}}
 </style>
 <script>
@@ -19759,18 +19782,69 @@ async function load(){
   seenN = n;
   const bd = document.getElementById('chatBadge'); bd.textContent = n; bd.hidden = !n;
 }
-const ava = u => `<span class="ava">${esc(Array.from(u.name || '?')[0].toUpperCase())}</span>`;
+const photos = new Map();
+const ava = u => `<span class="ava" ${u.pv ? `data-ph="${u.id}" data-pv="${u.pv}"` : ''}>${esc(Array.from(u.name || '?')[0].toUpperCase())}</span>`;
+function hydrate(root){
+  root.querySelectorAll('[data-ph]').forEach(async el => {
+    const key = el.dataset.ph + ':' + el.dataset.pv;
+    if(!photos.has(key)) photos.set(key, tmApi('chat.profile', {to:+el.dataset.ph}).then(j => j.p.photo).catch(() => { photos.delete(key); return ''; }));
+    const d = await photos.get(key); if(d) el.innerHTML = `<img src="data:image/jpeg;base64,${esc(d)}" alt="">`;
+  });
+}
+const page = document.getElementById('vProf');
+let prof = null, mine = false;
+window.ycProfile = async id => {
+  if(!yngAuthed()){ page.innerHTML = '<p>Войдите в аккаунт, чтобы открыть профиль</p>'; return; }
+  page.innerHTML = '<p>Загрузка профиля…</p>';
+  try{ const j = await tmApi('chat.profile', {to:Number(id) || 0}); prof = j.p; mine = j.mine; me = j.me; draw(); }catch(e){ page.innerHTML = `<p>Не удалось открыть профиль: ${esc(ERR[e.message] || e.message)}</p>`; }
+};
+function draw(panel){
+  const p = prof, born = p.birth ? new Date(p.birth + 'T00:00').toLocaleDateString('ru', {day:'numeric', month:'long', year:'numeric'}) : '';
+  const rows = [[p.phone,'Телефон'], [p.about,'О себе'], [p.username && '@' + p.username,'Имя пользователя'], [p.id,'ID профиля'], [born,'День рождения']].filter(r => mine || r[0]);
+  const forms = {
+    info:`<label>Телефон<input id="pf-phone" maxlength="30" value="${esc(p.phone)}"></label><label>О себе<textarea id="pf-about" maxlength="200">${esc(p.about)}</textarea></label><label>День рождения<input id="pf-birth" type="date" value="${esc(p.birth)}"></label><button data-p="save">Сохранить</button>`,
+    name:`<label>Отображаемое имя<input id="pf-name" maxlength="40" value="${esc(p.name)}"></label><button data-p="save">Сохранить</button>`,
+    color:`<label>Цвет фона<input id="pf-color" type="color" value="${esc(p.color)}"></label><label>Эмодзи на фоне<input id="pf-emoji" maxlength="8" value="${esc(p.emoji)}"></label><label>Статус<select id="pf-status"><option value="">не указан</option><option value="online">в сети</option><option value="busy">занят</option><option value="away">отошёл</option></select></label><button data-p="save">Сохранить</button>`};
+  page.innerHTML = `<div class="hero" style="background:${esc(p.color)}"><div class="pat" aria-hidden="true">${`<span>${esc(p.emoji)}</span>`.repeat(24)}</div>
+    <div class="top"><button data-p="back" aria-label="Назад">←</button>${mine ? '<button data-p="menu" aria-label="Меню">⋮</button>' : ''}</div>
+    ${ava(p)}<h1>${esc(p.name)}</h1><div>${ST[p.status] || 'статус не указан'}</div>
+    <div class="acts">${mine ? '<label>📷<br>Выбрать фото<input type="file" id="pf-photo" accept="image/*" hidden></label><button data-p="info">✏️<br>Изменить</button><button data-p="color">⚙️<br>Настройки</button>' : '<button data-p="write">💬<br>Написать</button>'}</div></div>
+    ${panel ? `<div class="card">${forms[panel]}</div>` : ''}
+    <div class="card">${rows.map(r => `<div class="f"><div>${esc(r[0] || 'не заполнено')}</div><small>${r[1]}</small></div>`).join('')}</div>
+    <div class="drawer" hidden><nav><button data-p="info">Изменить информацию</button><label>Выбрать фотографию<input type="file" id="pf-photo2" accept="image/*" hidden></label><button data-p="color">Изменить цвет профиля</button><button data-p="name">Изменить отображаемое имя</button><button data-p="copy">Копировать ID профиля</button></nav></div>`;
+  if(panel === 'color') page.querySelector('#pf-status').value = p.status;
+  hydrate(page);
+}
+const save = data => tmApi('chat.profile.save', data).then(() => ycProfile()).catch(say);
+page.addEventListener('click', async e => {
+  if(e.target.classList.contains('drawer')) return e.target.hidden = true;
+  const a = e.target.closest('[data-p]')?.dataset.p; if(!a) return;
+  if(a === 'menu') page.querySelector('.drawer').hidden = false;
+  else if(a === 'back') history.length > 1 ? history.back() : location.hash = '#/';
+  else if(a === 'write'){ const id = prof.id; await load(); peer = list.find(x => x.id === id && x.ok) || null; msgs = []; location.hash = '#/chat'; }
+  else if(a === 'copy'){ const id = String(prof.id); page.querySelector('.drawer').hidden = true; navigator.clipboard.writeText(id).then(() => alert('ID скопирован'), () => prompt('Ваш ID', id)); }
+  else if(a === 'save'){ const d = {}; page.querySelectorAll('[id^="pf-"]:not([type=file])').forEach(i => d[i.id.slice(3)] = i.value); save(d); }
+  else { draw(a); window.scrollTo(0, 0); }
+});
+page.addEventListener('change', async e => {
+  const f = e.target.type === 'file' && e.target.files[0]; if(!f) return;
+  try{ const img = await createImageBitmap(f), s = Math.min(img.width, img.height), c = document.createElement('canvas');
+    c.width = c.height = 320; c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 320, 320);
+    save({photo:c.toDataURL('image/jpeg', .75).split(',')[1]});
+  }catch(err){ alert('Не удалось открыть это изображение'); }
+});
+if(location.hash.startsWith('#/profile')) ycProfile(location.hash.split('/')[2]);
 function shell(){
   last = lastList = '';
-  const conv = peer ? `<div class="head"><button class="back" data-a="back">Назад</button>${ava(peer)}<div class="grow"><b>${esc(peer.name)}</b><br><small id="ycOn"></small></div></div>
+  const conv = peer ? `<div class="head"><button class="back" data-a="back">Назад</button><a class="who grow" href="#/profile/${peer.id}">${ava(peer)}<span><b>${esc(peer.name)}</b><br><small id="ycOn"></small></span></a></div>
     <div class="scroll msgs" id="ycBody"></div><div class="ctx" id="ycCtx" hidden></div>
-    <div class="compose"><label title="Файл до 1 МБ" style="cursor:pointer;padding:8px 2px">📎<input type="file" id="ycFile" hidden></label><button data-a="voice" title="Голосовое">🎤</button><textarea class="grow" id="ycText" rows="1" placeholder="Сообщение"></textarea><button data-a="silent" title="Отправить без звука в Telegram">🔕</button><button class="main" data-a="send">Отправить</button></div>`
+    <div class="compose"><label title="Файл до 1 МБ" style="cursor:pointer;padding:8px 2px">📎<input type="file" id="ycFile" hidden></label><textarea class="grow" id="ycText" rows="1" placeholder="Сообщение"></textarea><button data-a="silent" title="Отправить без звука в Telegram">🔕</button><button class="main round send" data-a="send" aria-label="Отправить">➤</button><button class="round mic" data-a="voice" title="Голосовое">🎤</button></div>`
     : '<div class="empty">Выберите друга, чтобы начать переписку</div>';
   box.innerHTML = `<div class="ycw ${peer ? 'open' : ''}"><div class="pane list"><h1>Чаты</h1>
     <div class="bar"><input class="grow" id="ycKey" placeholder="@username, логин или ID"><button class="main" data-a="add">Добавить</button></div>
     <div class="bar"><button class="tab" data-a="all">Друзья</button><button class="tab" data-a="req" id="ycReq">Запросы</button><span class="grow"></span><button data-a="invite">Моя ссылка</button></div>
     <div class="scroll" id="ycList"></div>
-    <details><summary>Статус и приватность (версия 6.2.3)</summary>
+    <details><summary>Статус и приватность (версия 6.3)</summary>
     <div class="bar"><small class="grow">Мой статус</small><select id="ycSt"><option value="">не указан</option><option value="online">в сети</option><option value="busy">занят</option><option value="away">отошёл</option></select></div>
     <div class="bar"><small class="grow">Заявки</small><select id="ycR"><option value="all">от всех</option><option value="team">из моих команд</option><option value="none">никто</option></select></div>
     <div class="bar"><small class="grow">Статус видят</small><select id="ycS"><option value="all">все</option><option value="friends">друзья</option><option value="none">никто</option></select></div>
@@ -19779,7 +19853,7 @@ function shell(){
   box.querySelector('#ycSt').value = myStatus; box.querySelector('#ycR').value = priv.req; box.querySelector('#ycS').value = priv.seen;
   if(me > 0) box.querySelector('#ycT').checked = !!priv.tg;
   if(peer) box.querySelector('#ycText').value = localStorage.getItem(draft()) || '';
-  paint();
+  paint(); hydrate(box);
 }
 function paintList(){
   const el = box.querySelector('#ycList'); if(!el) return;
@@ -19787,7 +19861,8 @@ function paintList(){
   const n = list.filter(u => !u.ok && u.sender !== me).length;
   box.querySelector('#ycReq').textContent = 'Запросы' + (n ? ' ' + n : '');
   box.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.a === tab));
-  el.innerHTML = list.filter(u => tab === 'req' ? !u.ok : u.ok).map(u => `<div class="u ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}">${ava(u)}<div class="grow"><b>${esc(u.name)}</b><br><small>${u.ok ? (ST[u.status] || (u.username ? '@' + esc(u.username) : 'в друзьях')) : u.sender === me ? 'заявка отправлена' : 'хочет добавить вас'}</small></div>${u.ok ? (u.unread ? `<b style="color:var(--accent)">${u.unread}</b>` : '') : (u.sender !== me ? '<button data-a="yes">Принять</button>' : '') + `<button data-a="no" aria-label="Отклонить">✕</button>`}</div>`).join('') || `<div class="empty">${tab === 'req' ? 'Новых заявок нет' : 'Добавьте друга по логину или отправьте ему свою ссылку'}</div>`;
+  el.innerHTML = list.filter(u => tab === 'req' ? !u.ok : u.ok).map(u => `<div class="u ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}">${ava(u)}<div class="grow"><b>${esc(u.name)}</b><br><small>${u.ok ? (u.lt ? esc(u.lt) : ST[u.status] || 'в друзьях') : u.sender === me ? 'заявка отправлена' : 'хочет добавить вас'}</small></div>${u.ok ? `<small>${u.lts ? new Date(u.lts).toLocaleDateString('ru') === new Date().toLocaleDateString('ru') ? new Date(u.lts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}) : new Date(u.lts).toLocaleDateString('ru',{day:'numeric',month:'short'}) : ''}<b style="display:block;text-align:right">${u.unread || ''}</b></small>` : (u.sender !== me ? '<button data-a="yes">Принять</button>' : '') + `<button data-a="no" aria-label="Отклонить">✕</button>`}</div>`).join('') || `<div class="empty">${tab === 'req' ? 'Новых заявок нет' : 'Добавьте друга по логину или отправьте ему свою ссылку'}</div>`;
+  hydrate(el);
 }
 function paint(){
   paintList();
@@ -19797,7 +19872,7 @@ function paint(){
   box.querySelector('#ycOn').textContent = ST[peer.status] || '';
   let day = '';
   body.innerHTML = msgs.map(m => { const r = msgs.find(x => x.id === m.reply), my = m.sender === me, d = new Date(m.ts).toLocaleDateString('ru', {day:'numeric', month:'long'}), sep = d === day ? '' : `<div class="day">${day = d}</div>`;
-    return `${sep}<div class="m ${my ? 'me' : ''}" data-m="${m.id}">${r ? '<blockquote>' + fmt(r.text.slice(0,80)) + '</blockquote>' : ''}${fileHtml(m)}${fmt(m.text)} ${m.react || ''}<small>${m.edited ? 'изм. ' : ''}${new Date(m.ts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})} ${my ? (m.id <= read ? '✓✓' : '✓') : ''}</small></div>`; }).join('') || '<div class="empty">Сообщений пока нет. Напишите первым.</div>';
+    return `${sep}<div class="m ${my ? 'me' : ''}" data-m="${m.id}">${r ? '<blockquote><b>' + esc(r.sender === me ? 'Вы' : peer.name) + '</b>' + fmt(r.text.slice(0,80)) + '</blockquote>' : ''}${fileHtml(m)}${fmt(m.text)} ${m.react || ''}<small>${m.edited ? 'изм. ' : ''}${new Date(m.ts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})} ${my ? (m.id <= read ? '✓✓' : '✓') : ''}</small></div>`; }).join('') || '<div class="empty">Сообщений пока нет. Напишите первым.</div>';
   body.querySelectorAll('[data-img]').forEach(img => getFile(msgs.find(x => x.id === +img.dataset.img)).then(u => { img.onload = () => { if(down) body.scrollTop = body.scrollHeight; }; img.src = u; }).catch(() => {}));
   if(down) body.scrollTop = body.scrollHeight;
 }
@@ -19834,7 +19909,7 @@ box.addEventListener('click', async e => {
     else if(m){ sel = msgs.find(x => x.id === +m.dataset.m); ctx(); }
     else if(a === 'send' || a === 'silent'){ const t = box.querySelector('#ycText'); if(!t.value.trim()) return;
       const text = t.value; await chat(edit ? 'chat.edit' : 'chat.send', {text, id:edit?.id, reply:reply?.id, silent:a === 'silent'});
-      t.value = ''; localStorage.removeItem(draft()); edit = reply = null; ctx(); }
+      t.value = ''; t.focus(); localStorage.removeItem(draft()); edit = reply = null; ctx(); }
     else if(a === 'reply'){ reply = sel; sel = null; ctx(); }
     else if(a === 'edit'){ edit = sel; box.querySelector('#ycText').value = sel.text; sel = null; ctx(); }
     else if(a === 'like' || a === 'delAll' || a === 'delMe'){ const id = sel.id; sel = null; ctx(); await chat(a === 'like' ? 'chat.react' : 'chat.delete', {id, all:a === 'delAll'}); }
