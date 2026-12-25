@@ -19838,7 +19838,7 @@ box.addEventListener('click', async e => {
 });
 window.ycShow = async () => {
   if(!yngAuthed()){ box.innerHTML = '<div class="empty">Войдите в аккаунт, чтобы открыть чаты</div>'; return; }
-  try{ await load(); shell(); if(peer) await chat(); }catch(e){ box.innerHTML = '<div class="empty">Не удалось загрузить чаты. Откройте страницу ещё раз.</div>'; }
+  try{ await load(); shell(); if(peer) await chat(); }catch(e){ console.error(e); box.innerHTML = `<div class="empty">Не удалось загрузить чаты.<br>Код ошибки: ${esc(e.message)}<br><br><button onclick="ycShow()">Повторить</button></div>`; }
 };
 if(location.hash.startsWith('#/chat')) ycShow();
 let tick = 0, lastPoll = 0, busy = false, invite = new URLSearchParams(location.search).get('friend');
