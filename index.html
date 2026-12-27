@@ -4098,7 +4098,6 @@ body.zen .topbar,body.zen .side,body.zen .side-scrim,body.qz-run .topbar,body.qz
 <div id="heroShade" hidden aria-hidden="true"></div>
 <header class="topbar" role="banner">
   <button class="icon-btn" id="sideOpen" type="button" aria-label="Открыть меню" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <b id="topTitle">Главная</b>
   <button class="icon-btn" id="topSearch" type="button" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </header>
 <div class="side-scrim" id="sideScrim"></div>
@@ -4120,8 +4119,8 @@ body.zen .topbar,body.zen .side,body.zen .side-scrim,body.qz-run .topbar,body.qz
       <a href="#/board" id="lnkBoard"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 9.5h4M8 14h8M15.5 8.5l1.5 1.5-1.5 1.5"/></svg><span class="lb">Холст</span></a>
     </nav>
     <div class="side-group">
+      <a href="#/profile" id="lnkProfile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.8 3.8-5.5 7.5-5.5s6.7 1.7 7.5 5.5"/></svg><span class="lb">Профиль</span></a>
       <a href="#/chat" id="lnkChat"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span class="lb">Чаты</span><span class="bdg" id="chatBadge" hidden></span></a>
-      <a href="#/profile" id="lnkProf"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg><span class="lb">Профиль</span></a>
       <a href="#/teams" id="lnkTeams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3c2 .5 3.2 2.1 3.5 4.7"/></svg><span class="lb">Команды</span></a>
       <a href="#/quiz" id="lnkQuiz"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 9h7M8.5 13h4"/><path d="M14.5 16.5l1.5 1.5 3-3.5"/></svg><span class="lb">Тесты</span></a>
     </div>
@@ -4163,7 +4162,7 @@ body.zen .topbar,body.zen .side,body.zen .side-scrim,body.qz-run .topbar,body.qz
   <section class="page" id="vSlides" hidden></section>
   <section class="page" id="vTeams" hidden></section>
   <section class="page" id="vChat" hidden></section>
-  <section class="page" id="vProf" hidden></section>
+  <section class="page" id="vProfile" hidden></section>
   <section class="page" id="vTables" hidden></section>
   <section class="page" id="vQuiz" hidden></section>
   <section class="dk-view" id="vDeck" hidden></section>
@@ -16284,18 +16283,20 @@ const deleteDraft = rec => trashDraft(rec, true);
 let prevView = null;
 function setView(v){
   view = v;
-  const map = {home: vHome, ed: vEd, files: vFiles, tasks: vTasks, cal: vCal, board: vBoard, slides: vSlides, deck: vDeck, teams: vTeams, tables: vTables, quiz: vQuiz, chat: document.getElementById('vChat'), profile: document.getElementById('vProf')};
+  const map = {home: vHome, ed: vEd, files: vFiles, tasks: vTasks, cal: vCal, board: vBoard, slides: vSlides, deck: vDeck, teams: vTeams, tables: vTables, quiz: vQuiz, chat: document.getElementById('vChat'), profile: document.getElementById('vProfile')};
   Object.keys(map).forEach(k => { map[k].hidden = k !== v; });
   const vv = (v === 'deck' || v === 'slides' || v === 'tables') ? 'files' : v === 'tasks' ? 'cal' : v;
-  const ln = {home: 'lnkHome', ed: 'lnkEd', files: 'lnkFiles', cal: 'lnkCal', board: 'lnkBoard', teams: 'lnkTeams', chat: 'lnkChat', profile: 'lnkProf', quiz: 'lnkQuiz'};
+  const ln = {home: 'lnkHome', ed: 'lnkEd', files: 'lnkFiles', cal: 'lnkCal', board: 'lnkBoard', teams: 'lnkTeams', chat: 'lnkChat', quiz: 'lnkQuiz', profile: 'lnkProfile'};
   Object.keys(ln).forEach(k => { const a = $('#' + ln[k]); if(!a) return; a.classList.toggle('act', k === vv); a.setAttribute('aria-current', k === vv ? 'page' : 'false'); });
   if(v !== 'ed'){ document.body.classList.remove('zen'); $('#btnZen').classList.remove('on'); }
+  document.body.classList.toggle('chat-mode', v === 'chat');
+  document.body.classList.toggle('prof-mode', v === 'profile');
   document.body.classList.toggle('board-mode', v === 'board');
   document.body.classList.toggle('on-home', v === 'home');
   document.body.classList.toggle('deck-mode', v === 'deck');
   updTrash(); applyWp(); msVis(); nvVis();
 }
-const TTL = {home: 'Главная', files: 'Файлы', tasks: 'Задачи', cal: 'Календарь', board: 'Холст', slides: 'Презентации', deck: 'Презентация', teams: 'Команды', tables: 'Таблицы', quiz: 'Тесты'};
+const TTL = {home: 'Главная', files: 'Файлы', tasks: 'Задачи', cal: 'Календарь', board: 'Холст', slides: 'Презентации', deck: 'Презентация', teams: 'Команды', tables: 'Таблицы', quiz: 'Тесты', chat: 'Чаты', profile: 'Профиль'};
 function setDocTitle(){ document.title = (view === 'files' && FX.cwd && fxFolder(FX.cwd)) ? fxFolder(FX.cwd).name + ' — yng desk' : TTL[view] ? TTL[view] + ' — yng desk' : ((cur && cur.title) || 'Без названия') + ' — yng desk'; }
 async function route(){
   closePop(); bubble.classList.remove('on');
@@ -16303,7 +16304,7 @@ async function route(){
   await flush();
   if(seg[0] === 'd' && DR[seg[1]] && isDeck(DR[seg[1]])){ seg = ['deck', seg[1]]; try{ history.replaceState(null, '', '#/deck/' + seg[1]); }catch(e){} }
   if(seg[0] === 'slides' || (seg[0] === 'tables' && !seg[1])){ seg = ['files']; try{ history.replaceState(null, '', '#/files'); }catch(e){} }
-  const name = ({files: 'files', tasks: 'tasks', cal: 'cal', board: 'board', slides: 'slides', deck: 'deck', teams: 'teams', chat: 'chat', profile: 'profile', tables: 'tables', quiz: 'quiz', d: 'ed', edit: 'ed'})[seg[0]] || 'home';
+  const name = ({files: 'files', tasks: 'tasks', cal: 'cal', board: 'board', slides: 'slides', deck: 'deck', teams: 'teams', chat: 'chat', tables: 'tables', quiz: 'quiz', profile: 'profile', u: 'profile', d: 'ed', edit: 'ed'})[seg[0]] || 'home';
   const changedView = prevView !== name;
   if(prevView === 'board' && name !== 'board') bdLeave();
   if(prevView === 'deck' && name !== 'deck') dkLeave();
@@ -16311,7 +16312,7 @@ async function route(){
   prevView = name;
   if(name !== 'ed'){
     setView(name);
-    ({home: renderHome, files: renderFiles, tasks: renderTasks, cal: renderCal, board: bdEnter, slides: renderSlides, teams: renderTeams, chat: () => window.ycShow && ycShow(), profile: () => window.ycProfile && ycProfile(seg[1]), tables: renderTables, quiz: renderQuiz, deck: () => dkEnter(seg[1])})[name]();
+    ({home: renderHome, files: renderFiles, tasks: renderTasks, cal: renderCal, board: bdEnter, slides: renderSlides, teams: renderTeams, chat: () => window.ycShow && ycShow(), profile: () => window.ypShow && ypShow(), tables: renderTables, quiz: renderQuiz, deck: () => dkEnter(seg[1])})[name]();
     setDocTitle(); badge(); taskBadge();
     if(changedView) window.scrollTo(0, 0);
     return;
@@ -19533,10 +19534,8 @@ setTimeout(go, 2500);
   let x = null, y = 0;
   addEventListener('touchstart', e => { const t = e.touches[0], open = body.classList.contains('side-open'); x = e.touches.length === 1 && open ? t.clientX : null; y = t.clientY; }, {passive:true});
   addEventListener('touchend', e => { if(x === null) return; const t = e.changedTouches[0], dx = t.clientX - x; if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(t.clientY - y) * 1.5) set(dx < 0 ? false : true); x = null; }, {passive:true});
-  /* заголовок верхней строки = текущий раздел */
-  const title = () => setTimeout(() => { const a = $('#side .side-group a.act .lb'); $('#topTitle').textContent = a ? a.textContent : 'yng desk'; }, 0);
-  addEventListener('hashchange', title); addEventListener('load', title);
-  $('#sideAcc').addEventListener('click', () => { set(false); window.yngAccountOpen(); });
+  $('#sideAcc').addEventListener('click', () => { set(false); if(yngAuthed() || !window.yngAccountOpen) location.hash = '#/profile'; else window.yngAccountOpen(); });
+  $('#sideAva').addEventListener('click', () => $('#sideAcc').click());
   /* профиль из Telegram */
   try{
     const u = window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user;
@@ -19572,7 +19571,7 @@ setTimeout(go, 2500);
     const a = yngAcc(), name = document.getElementById('sideName'), sub = document.getElementById('sideSub'), ava = document.getElementById('sideAva');
     if(!name) return;
     const u = TG && TG.initDataUnsafe && TG.initDataUnsafe.user;
-    if(a){ name.textContent = a.name; sub.textContent = a.login ? '@' + a.login : a.google || 'Аккаунт'; if(!ava.querySelector('img') || yngSes()) ava.textContent = a.name.charAt(0).toUpperCase(); }
+    if(a){ name.textContent = a.name; sub.textContent = a.login ? '@' + a.login : a.google || 'Аккаунт'; if(!ava.dataset.photo && (!ava.querySelector('img') || yngSes())) ava.textContent = a.name.charAt(0).toUpperCase(); }
     else if(!u){ name.textContent = 'Гость'; sub.textContent = 'Войти в аккаунт'; ava.textContent = 'Г'; }
   }
   /* вход выполнен: перезагрузка, чтобы все разделы перечитали данные */
@@ -19681,78 +19680,379 @@ setTimeout(go, 2500);
   if(yngAuthed()) call('auth.me', {}).then(j => store(j.account)).catch(() => {});
 })();
 </script>
-<style>
-#vChat{display:block;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:16px;height:calc(100dvh - var(--nav-h));color:var(--text);font-size:15px;line-height:1.4}
-#vChat[hidden],#chatBadge[hidden]{display:none}
+<style id="social-css">
+/* ===== шапка: прозрачная, только кнопки меню и поиска ===== */
+.topbar{justify-content:space-between;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;pointer-events:none}
+.topbar .icon-btn{pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--bg-elev) 55%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:0 2px 12px rgba(0,0,0,.08),inset 0 0 0 1px var(--line)}
+
+body.on-home main{padding-top:0}
+
+/* ===== чаты и профиль — на весь экран ===== */
+body.chat-mode,body.prof-mode{--nav-h:0px}
+body.chat-mode .topbar,body.prof-mode .topbar,body.chat-mode footer,body.prof-mode footer{display:none!important}
+body.chat-mode{overflow:hidden}
+#vChat,#vProfile{font-size:15px;line-height:1.4;color:var(--text)}
+#chatBadge[hidden],#vChat[hidden],#vProfile[hidden]{display:none!important}
 #chatBadge:not([hidden]){display:inline-block;margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;line-height:20px;text-align:center}
-#vChat .ycw{display:grid;grid-template-columns:340px minmax(0,1fr);height:100%;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg-elev)}
-#vChat .pane{display:flex;flex-direction:column;min-height:0;min-width:0}#vChat .list{background:var(--bg-alt);border-right:1px solid var(--line);padding:18px 12px 8px}
-#vChat h1{margin:0 8px 14px;font-size:30px;letter-spacing:-.02em}
-#vChat .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px}#vChat .grow{flex:1;min-width:0}
-#vChat button,#vChat input,#vChat select,#vChat textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--bg-elev);border-radius:12px;padding:8px 12px}
-#vChat button{cursor:pointer}#vChat .main{background:var(--accent);border-color:var(--accent);color:#fff}#vChat .tab.on{border-color:var(--accent);color:var(--accent)}
-#vChat :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-#vChat .scroll{flex:1;overflow:auto;min-height:0}
-#vChat .u{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;cursor:pointer}#vChat .u.on{background:var(--accent-soft)}
-#vChat .ava{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:600}
-#vChat small{color:var(--text-3)}#vChat summary{cursor:pointer;padding:8px;color:var(--text-2)}
-#vChat .head{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
-#vChat .msgs{display:flex;flex-direction:column;gap:5px;padding:16px}
-#vChat .day{align-self:center;color:var(--text-3);font-size:12px;margin:10px 0 4px}
-#vChat .m{align-self:flex-start;max-width:min(75%,520px);padding:8px 14px;border-radius:18px 18px 18px 5px;background:var(--bg-alt);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
-#vChat .m.me{align-self:flex-end;border-radius:18px 18px 5px 18px;background:var(--accent);color:#fff}#vChat .me button{color:var(--text)}
-#vChat .m small{color:inherit;opacity:.7;font-size:11px;margin-left:8px}#vChat .m a{color:inherit}
-#vChat blockquote{margin:0 0 4px;padding-left:8px;border-left:2px solid;opacity:.75;font-size:13px}
-#vChat .sp{filter:blur(5px)}#vChat .sp.on{filter:none}
-#vChat .compose{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--line)}#vChat textarea{resize:none}
-#vChat .ctx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px}#vChat .ctx[hidden]{display:none}
-#vChat .empty{margin:auto;padding:24px;text-align:center;color:var(--text-3)}#vChat .back{display:none}
-#vChat .ava,#vProf .ava{overflow:hidden}.ava img{width:100%;height:100%;object-fit:cover}
-#vChat .msgs{background:radial-gradient(var(--line-2) 1px,transparent 1.5px) 0 0/22px 22px var(--bg-alt)}
-#vChat .m{background:var(--bg-elev);box-shadow:0 1px 2px var(--line-2)}
-#vChat .m.me{background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--bg-elev);color:var(--text)}
-#vChat blockquote{border-color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:4px 10px;opacity:1}#vChat blockquote b{display:block;color:var(--accent)}
-#vChat .list{background:var(--bg-elev)}#vChat .u.on{background:var(--accent);color:#fff}#vChat .u.on .ava{background:#fff}#vChat .u.on small,#vChat .u.on b{color:#fff}
-#vChat .u small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vChat .u .ava{width:50px;height:50px}
-#vChat .who{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none}
-#vChat textarea{border-radius:22px}#vChat .round{width:42px;height:42px;padding:0;border-radius:50%;flex:none}
-#vChat textarea:placeholder-shown~.send,#vChat textarea:not(:placeholder-shown)~.mic{display:none}
-#vProf{display:block;box-sizing:border-box;max-width:620px;margin:0 auto;padding:12px;color:var(--text);font-size:15px}#vProf[hidden],#vProf .drawer[hidden]{display:none}
-#vProf .hero{position:relative;overflow:hidden;border-radius:24px;padding:12px;text-align:center;color:#fff;text-shadow:0 1px 3px #0008}
-#vProf .pat{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);place-items:center;opacity:.22;font-size:26px}
-#vProf .hero>:not(.pat){position:relative}#vProf .top{display:flex;justify-content:space-between}
-#vProf .hero .ava{display:grid;place-items:center;width:112px;height:112px;margin:0 auto;border-radius:50%;background:#fff3;font-size:44px}
-#vProf h1{margin:12px 0 2px;font-size:26px;overflow-wrap:anywhere}#vProf .acts{display:flex;gap:8px;margin-top:16px}#vProf .acts>*{flex:1;background:#0003;border-radius:16px;padding:12px 4px;cursor:pointer;line-height:1.5}
-#vProf button,#vProf .drawer label{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;text-shadow:inherit}#vProf .top button{font-size:22px;width:44px;height:44px}
-#vProf .card{margin-top:12px;background:var(--bg-card);border-radius:20px;padding:4px 18px}#vProf .f{padding:12px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}#vProf .f:last-child{border:0}#vProf small{color:var(--text-3)}
-#vProf .card label{display:block;margin:12px 0;color:var(--text-2)}#vProf .card input,#vProf .card textarea,#vProf .card select{display:block;box-sizing:border-box;width:100%;min-height:42px;margin-top:4px;font:inherit;color:var(--text);background:var(--bg-elev);border:1px solid var(--line-2);border-radius:12px;padding:8px 12px}
-#vProf .card button{background:var(--accent);color:#fff;text-shadow:none;border-radius:12px;padding:10px 20px;margin:4px 0 12px}
-#vProf .drawer{position:fixed;inset:0;z-index:950;background:#0006}#vProf nav{position:absolute;top:0;bottom:0;right:0;width:min(300px,85%);display:flex;flex-direction:column;background:var(--bg-elev);padding:24px 8px}#vProf nav>*{text-align:left;padding:14px 16px;cursor:pointer}
-@media (max-width:760px){#vProf{padding:0}#vProf .hero{border-radius:0 0 24px 24px}#vChat{padding:0}#vChat .ycw{display:block;border:0;border-radius:0}#vChat .pane{height:100%;box-sizing:border-box}
-#vChat .ycw:not(.open) .conv,#vChat .ycw.open .list{display:none}#vChat .back{display:block}}
+#vChat.page{position:fixed;inset:0;z-index:90;max-width:none;margin:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);min-height:0;background:var(--bg-elev)}
+#vProfile.page{max-width:none;margin:0;padding:0 0 40px;min-height:100dvh;background:var(--bg-alt)}
+.yx button,.yx input,.yx select,.yx textarea{font:inherit;color:inherit}
+.yx button{border:0;background:transparent;cursor:pointer;padding:0}
+.yx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.yx .ib{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;color:var(--text-2)}
+.yx .ib:hover{background:var(--accent-soft);color:var(--accent)}
+.yx .ava{flex:none;display:grid;place-items:center;overflow:hidden;width:50px;height:50px;border-radius:50%;background:linear-gradient(150deg,var(--c1,#8a9aa8),var(--c2,#5d6f7e));color:#fff;font-weight:600;font-size:19px}
+.yx .ava img{width:100%;height:100%;object-fit:cover}
+.yx .empty{margin:auto;padding:28px;text-align:center;color:var(--text-3);max-width:340px}
+.yx .pri{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600}
+
+.yc{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);height:100%}
+.yc-list,.yc-conv{display:flex;flex-direction:column;min-width:0;min-height:0}
+.yc-list{border-right:1px solid var(--line);position:relative}
+.yc-top{display:flex;align-items:center;gap:6px;padding:8px 10px}
+.yc-search{flex:1;min-width:0;height:42px;border:0;border-radius:999px;padding:0 16px;background:var(--bg-alt);outline:none}
+.yc-search:focus{box-shadow:inset 0 0 0 2px var(--accent)}
+.yc-top .ava{width:38px;height:38px;font-size:15px;cursor:pointer}
+.yc-tabs{display:flex;gap:4px;padding:0 10px 6px}
+.yc-tabs button{padding:6px 14px;border-radius:999px;color:var(--text-2);font-weight:600;font-size:14px}
+.yc-tabs button.on{background:var(--accent-soft);color:var(--accent)}
+.yc-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.yc-row{display:flex;gap:12px;align-items:center;padding:9px 12px;cursor:pointer;margin:0 6px;border-radius:14px}
+.yc-row:hover{background:var(--bg-alt)}
+.yc-row.on{background:var(--accent);color:#fff}
+.yc-row.on .sub,.yc-row.on time,.yc-row.on .yck{color:rgba(255,255,255,.82)}
+.yc-row .mid{flex:1;min-width:0}
+.yc-row .l1,.yc-row .l2{display:flex;align-items:center;gap:6px}
+.yc-row b,.yc-row .sub{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yc-row b{font-size:15.5px;font-weight:600}
+.yc-row .sub,.yc-row time{color:var(--text-3)}.yc-row time{font-size:12.5px;flex:none}
+.yc-row .yck{color:var(--accent);font-size:12px;letter-spacing:-3px;padding-right:3px}
+.yc-row .n{min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;line-height:21px;text-align:center}
+.yc-row.on .n{background:#fff;color:var(--accent)}
+.yc-row .dot{position:relative}
+.yc-dotw{position:relative;flex:none}
+.yc-dotw i{position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;border:2px solid var(--bg-elev);background:#34c759}
+.yc-dotw i.busy{background:#ff3b30}.yc-dotw i.away{background:#ff9f0a}
+.yc-row .acts{display:flex;gap:6px}
+.yc-row .acts button{padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:600}
+.yc-row .acts button[data-a=no]{background:var(--bg-alt);color:var(--text-2)}
+
+.yc-conv{position:relative;background:color-mix(in srgb,var(--accent) 7%,var(--bg-alt))}
+.yc-conv::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--text) 9%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px}
+.yc-conv>*{position:relative}
+.yc-head{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg-elev);border-bottom:1px solid var(--line);z-index:2}
+.yc-who{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;border-radius:12px}
+.yc-who .ava{width:42px;height:42px;font-size:16px}
+.yc-who>span:last-child{min-width:0}
+.yc-who b,.yc-who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yc-who b{font-size:16px}.yc-who small{color:var(--text-3);font-size:13px}
+.yc-who small.on{color:var(--accent)}
+.yc-back{display:none!important}
+.yc-msgs{display:flex;flex-direction:column;padding:12px max(12px,calc((100% - 820px)/2))}
+.yc-msgs>:first-child{margin-top:auto}
+.yc-day{align-self:center;margin:10px 0;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--bg-elev) 82%,transparent);color:var(--text-2);font-size:12.5px;font-weight:600}
+.yc-m{position:relative;align-self:flex-start;max-width:min(78%,540px);margin-top:3px;padding:7px 12px 6px;border-radius:18px;background:var(--bg-elev);box-shadow:0 1px 2px rgba(0,0,0,.12);overflow-wrap:anywhere;cursor:pointer;flex:none}
+.yc-m.me{align-self:flex-end;background:color-mix(in srgb,var(--accent) 17%,var(--bg-elev))}
+.yc-m.tail{border-bottom-left-radius:5px;margin-bottom:5px}
+.yc-m.me.tail{border-bottom-left-radius:18px;border-bottom-right-radius:5px}
+.yc-m .tx{white-space:pre-wrap}
+.yc-m .meta{float:right;margin:6px -2px -2px 10px;font-size:11.5px;color:var(--text-3);user-select:none;white-space:nowrap}
+.yc-m.me .meta .yck{color:var(--accent);letter-spacing:-3px;margin-left:3px;padding-right:3px}
+.yc-m .q{display:block;margin:1px 0 4px;padding:3px 8px;border-radius:7px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:13.5px;max-height:42px;overflow:hidden}
+.yc-m .q b{display:block;color:var(--accent);font-size:13px}
+.yc-m .rx{display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:999px;background:var(--accent-soft);font-size:14px}
+.yc-m img{display:block;max-width:100%;min-height:60px;max-height:360px;border-radius:12px;margin:1px 0 4px}
+.yc-m .fbtn{display:flex;align-items:center;gap:10px;margin:2px 0 4px;text-align:left;font-weight:600}
+.yc-m .fbtn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal}
+.yc-m audio{display:block;max-width:240px;margin:2px 0 4px}
+.yc-m code{font-family:var(--mono);font-size:13.5px}
+.yc-m .sp{filter:blur(5px)}.yc-m .sp.on{filter:none}
+.yc-ctx{display:flex;align-items:center;gap:10px;margin:0 max(10px,calc((100% - 820px)/2));padding:6px 8px 6px 12px;border-radius:14px;background:var(--bg-elev)}
+.yc-ctx[hidden]{display:none}
+.yc-ctx div{flex:1;min-width:0;border-left:3px solid var(--accent);padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.yc-ctx b{display:block;color:var(--accent)}
+.yc-compose{display:flex;align-items:flex-end;gap:8px;padding:8px max(10px,calc((100% - 820px)/2)) 10px}
+.yc-box{flex:1;min-width:0;display:flex;align-items:flex-end;border-radius:24px;background:var(--bg-elev);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.yc-box textarea{flex:1;min-width:0;resize:none;border:0;background:transparent;outline:none;padding:12px 6px 12px 0;line-height:20px;height:44px;max-height:140px}
+.yc-box label{cursor:pointer}
+.yc-compose .go{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.yc-compose .go.rec{background:#ff3b30}
+@media (max-width:760px){
+  .yc{display:block}.yc-list,.yc-conv{height:100%}
+  .yc:not(.open) .yc-conv,.yc.open .yc-list{display:none}
+  .yc-back{display:grid!important}
+  .yc-m{max-width:86%}
+}
+
+/* ===== меню, окна, подсказка ===== */
+.ym{position:fixed;z-index:9500;min-width:230px;max-width:calc(100vw - 16px);padding:6px;border-radius:16px;background:var(--bg-elev);box-shadow:0 12px 40px rgba(0,0,0,.25),inset 0 0 0 1px var(--line);animation:ymIn .14s ease}
+@keyframes ymIn{from{opacity:0;transform:scale(.96)}}
+.ym button{display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border-radius:10px;text-align:left;font-size:15px}
+.ym button:hover{background:var(--accent-soft)}
+.ym button.red{color:#e0342b}
+.yd{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)}
+.yd-box{width:min(420px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;padding:20px;border-radius:24px;background:var(--bg-elev);box-shadow:var(--shadow)}
+.yd-box h3{margin:0 0 14px;font-size:20px}
+.yd-box label{display:block;margin:0 0 12px;font-size:13px;color:var(--text-2)}
+.yd-box .in{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg-alt);font-size:16px;color:var(--text)}
+body:has(.yd) .np-pop{z-index:9600}
+.yd-box .sel-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg-alt);text-align:left;font-size:16px;color:var(--text)}
+.yd-box .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.yd-box .row button,.yd-box .wide{padding:10px 18px;border-radius:999px;background:var(--bg-alt);font-weight:600}
+.yd-box .row .pri{margin:0;background:var(--accent);color:#fff}
+.yd-box .wide{display:block;width:100%;margin-top:8px}
+.yd-sw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.yd-sw button{width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,var(--c1),var(--c2))}
+.yd-sw.em button{background:var(--bg-alt);font-size:20px}
+.yd-sw button.on{box-shadow:0 0 0 2px var(--bg-elev),0 0 0 4px var(--accent)}
+.yt{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9800;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;background:rgba(30,30,32,.92);color:#fff;font-size:14px;text-align:center}
+
+/* ===== страница профиля ===== */
+.yp-hero{position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 62px) 16px 18px;text-align:center;color:#fff;background:linear-gradient(170deg,var(--c1),var(--c2));border-radius:0 0 28px 28px}
+.yp-pat{position:absolute;left:50%;top:env(safe-area-inset-top,0px);width:420px;height:320px;margin-left:-210px;pointer-events:none}
+.yp-pat span{position:absolute;transform:translate(-50%,-50%);opacity:.28;filter:grayscale(1) brightness(1.6)}
+.yp-bar{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 8px);left:max(8px,calc(50% - 320px));right:max(8px,calc(50% - 320px));display:flex;justify-content:space-between}
+.yp-bar .ib{color:#fff;background:rgba(0,0,0,.14)}.yp-bar .ib:hover{color:#fff;background:rgba(0,0,0,.28)}
+.yp-hero>*:not(.yp-pat):not(.yp-bar){position:relative}
+.yp-hero .ava{width:132px;height:132px;margin:0 auto 12px;font-size:52px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.yp-hero h1{margin:0;font-size:26px;line-height:1.2;overflow-wrap:anywhere}
+.yp-st{margin-top:3px;opacity:.82}
+.yp-acts{display:flex;justify-content:center;gap:10px;margin:18px auto 0;max-width:520px}
+.yp-acts button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px;border-radius:18px;background:rgba(0,0,0,.16);color:#fff;font-weight:600;font-size:13px}
+.yp-acts button:hover{background:rgba(0,0,0,.27)}
+.yp-card{max-width:560px;margin:14px auto 0;border-radius:22px;background:var(--bg-elev);overflow:hidden;width:calc(100% - 24px)}
+.yx .yp-f{display:block;width:100%;text-align:left;padding:12px 18px;border-bottom:1px solid var(--line)!important}
+.yp-f:last-child{border-bottom:0!important}
+.yp-f span,.yp-f small{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.yp-f span{font-size:16px}.yp-f span.no{color:var(--text-3)}.yp-f small{color:var(--text-3);font-size:13px;margin-top:2px}
 </style>
 <script>
+/* ===== Профиль и чаты ===== */
 (() => {
-const box = document.getElementById('vChat');
+const box = document.getElementById('vChat'), pbox = document.getElementById('vProfile');
+box.classList.add('yx'); pbox.classList.add('yx');
+
 async function tmApi(action, data){
   let j; try{ const r = await fetch(YNG_SEND_URL, {method:'POST', headers:{'Content-Type':'application/json'}, signal: AbortSignal.timeout(15000), body: JSON.stringify(Object.assign({}, data, {action, initData: (TG && TG.initData) || '', session: yngSes()}))}); j = await r.json(); }catch(e){ throw new Error('network'); }
+  if(j.error === 'session') yngSessionLost();
   if(!j.ok) throw new Error(j.error || 'server');
   return j;
 }
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let seenN = Infinity, list = [], me = 0, priv = {}, peer = null, msgs = [], read = 0, tab = 'all', reply = null, edit = null, sel = null, last = '', lastList = '';
-const ERR = {too_big:'Файл больше 1 МБ', file_limit:'Лимит файлов исчерпан', not_found:'Пользователь не найден', closed:'Пользователь не принимает заявки', limit:'Слишком часто, попробуйте позже', network:'Нет сети', auth:'Войдите в аккаунт'};
-const say = e => alert(ERR[e.message] || 'Ошибка: ' + e.message);
-const draft = () => 'yc-draft-' + me + '-' + peer.id;
-const fmt = t => esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<i>$1</i>').replace(/~~(.+?)~~/g,'<s>$1</s>').replace(/\|\|(.+?)\|\|/g,'<span class="sp">$1</span>').replace(/https?:\/\/[^\s<]+/g,'<a href="$&" target="_blank" rel="noopener">$&</a>');
-const ST = {online:'🟢 в сети', busy:'⛔ занят', away:'🌙 отошёл'};
-let myStatus = '', changed = Date.now(), seenKey = '', rec = null;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ERR = {too_big:'Файл слишком большой (не больше 1 МБ)', file_limit:'Лимит файлов исчерпан', not_found:'Пользователь не найден', closed:'Пользователь не принимает заявки', limit:'Слишком часто, попробуйте позже', network:'Нет сети', auth:'Войдите в аккаунт', session:'Вход устарел — войдите снова', bad_input:'Проверьте заполненные поля', bad_action:'Сервер не обновлён: замените worker.js', no_db:'На сервере не подключена база данных', not_friends:'Вы не в друзьях'};
+
+const P = {
+  back:'M19 12H5M11 6l-6 6 6 6', more:'M12 5h.01M12 12h.01M12 19h.01', menu:'M4 7h16M4 12h16M4 17h16',
+  camera:'M4 8h3l2-3h6l2 3h3v11H4zM12 16a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z', edit:'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4',
+  gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.5-1.3.3-2.3 1.8-2.3H18a3 3 0 0 0 3-3C21 7.400 17 3 12 3zM7.5 12h.01M9.500 8h.01M14.500 8h.01',
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20c.8-3.800 3.800-5.500 7.500-5.500s6.700 1.700 7.500 5.500', copy:'M9 9h11v11H9zM5 15H4V4h11v1',
+  trash:'M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3', link:'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1',
+  clip:'M20 11.500l-8 8a5 5 0 0 1-7-7l8.500-8.500a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400l7.800-7.800',
+  mic:'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5 11a7 7 0 0 0 14 0M12 18v3', send:'M4 12l16-8-6 16-3-6.500z', stop:'M7 7h10v10H7z',
+  mute:'M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3zM10 20h4M3 3l18 18', reply:'M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7', heart:'M7 11v9H4v-9zM7 11l4-8a2.500 2.500 0 0 1 2.500 2.500V9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7', x:'M6 6l12 12M18 6L6 18', clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'
+};
+const ico = n => `<svg viewBox="0 0 24 24" aria-hidden="true"${n === 'more' ? ' style="stroke-width:3"' : ''}><path d="${P[n]}"/></svg>`;
+
+/* ---------- всплывающие окна ---------- */
+let toastT;
+function note(t){ let el = document.querySelector('.yt'); if(!el){ el = document.createElement('div'); el.className = 'yt'; el.setAttribute('role','status'); document.body.appendChild(el); } el.textContent = t; clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 3000); }
+const say = e => { console.error(e); note(ERR[e.message] || 'Ошибка: ' + e.message); };
+let menuEl = null;
+const closeMenu = () => { if(menuEl){ menuEl.remove(); menuEl = null; } };
+function menu(x, y, items){
+  closeMenu();
+  const m = menuEl = document.createElement('div'); m.className = 'ym yx';
+  m.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" class="${it[3] || ''}">${ico(it[0])}<span>${it[1]}</span></button>`).join('');
+  document.body.appendChild(m);
+  m.style.left = Math.max(8, Math.min(x, innerWidth - m.offsetWidth - 8)) + 'px';
+  m.style.top = Math.max(8, Math.min(y, innerHeight - m.offsetHeight - 8)) + 'px';
+  m.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if(!b) return; closeMenu(); Promise.resolve(items[+b.dataset.i][2]()).catch(say); });
+}
+document.addEventListener('pointerdown', e => { if(menuEl && !menuEl.contains(e.target)) closeMenu(); }, true);
+function sheet(html){
+  const ov = document.createElement('div'); ov.className = 'yd yx';
+  ov.innerHTML = `<div class="yd-box" role="dialog" aria-modal="true">${html}</div>`;
+  ov.addEventListener('click', e => { if(e.target === ov || e.target.closest('[data-close]')) ov.remove(); });
+  ov.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Escape') ov.remove(); });
+  document.body.appendChild(ov);
+  (ov.querySelector('input,textarea') || ov.querySelector('button')).focus();
+  return ov;
+}
+async function copy(text, done){ try{ await navigator.clipboard.writeText(text); note(done); }catch(e){ prompt('Скопируйте', text); } }
+
+/* ---------- цвета, аватарки, время ---------- */
+const COLORS = [['#7f929f','#566976'],['#5aa7e8','#2f6fc0'],['#5cc08b','#2c8a5f'],['#9b8cf0','#6250c4'],['#f08bb0','#c2477c'],['#f4a259','#d2612b'],['#e8686c','#b0343f'],['#3d4450','#14171d']];
+const EMOJI = ['', '🖤','🤍','❤️','✨','⭐','🌙','🔥','🌸','🍀','⚡','🎧','🎮','💻','🎨','🐾','👾','✝️'];
+const cv = c => { const x = COLORS[c] || COLORS[0]; return `--c1:${x[0]};--c2:${x[1]}`; };
+const photos = new Map(); /* id -> {av, url} */
+const safeImg = u => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u || '') ? u : '';
+const letter = n => esc(Array.from(String(n || '?').trim() || '?')[0].toUpperCase());
+function ava(id, name, color){
+  const p = photos.get(id), url = p && safeImg(p.url);
+  return `<span class="ava"${color != null ? ` style="${cv(color)}"` : ` style="${cv(Math.abs(id) % 7 + 1)}"`}>${url ? `<img src="${url}" alt="">` : letter(name)}</span>`;
+}
+const hm = ts => new Date(ts).toLocaleTimeString('ru', {hour:'2-digit', minute:'2-digit'});
+const short = ts => new Date(ts).toDateString() === new Date().toDateString() ? hm(ts) : new Date(ts).toLocaleDateString('ru', {day:'2-digit', month:'2-digit', year:'2-digit'});
+const ST = {online:'в сети', busy:'занят', away:'отошёл'};
+function presence(u){
+  const live = u.at && Date.now() - u.at < 100000;
+  if(u.status === 'busy' || u.status === 'away') return ST[u.status];
+  if(live || u.status === 'online') return 'в сети';
+  if(!u.at) return '';
+  const d = new Date(u.at), y = new Date(Date.now() - 86400000);
+  if(d.toDateString() === new Date().toDateString()) return 'был(а) сегодня в ' + hm(u.at);
+  if(d.toDateString() === y.toDateString()) return 'был(а) вчера в ' + hm(u.at);
+  return 'был(а) ' + d.toLocaleDateString('ru');
+}
+
+/* ---------- мой профиль ---------- */
+let mine = null;
+function paintSide(){
+  if(!mine) return;
+  const el = document.getElementById('sideAva'), url = safeImg(mine.avatar);
+  if(url){ const i = new Image(); i.alt = ''; i.src = url; el.replaceChildren(i); el.dataset.photo = '1'; }
+  else { delete el.dataset.photo; el.textContent = Array.from(mine.name || '?')[0].toUpperCase(); }
+  document.getElementById('sideName').textContent = mine.name;
+}
+async function loadMine(){
+  const j = await tmApi('profile.get');
+  mine = j.profile; photos.set(mine.id, {av: mine.av || 0, url: mine.avatar || ''}); paintSide();
+  return mine;
+}
+async function save(data){
+  await tmApi('profile.save', data);
+  if('name' in data){ const a = yngAcc(); if(a){ a.name = data.name.trim(); try{ localStorage.setItem('yng-acc', JSON.stringify(a)); }catch(e){} } }
+  await loadMine();
+  if(!pbox.hidden) ypShow();
+}
+
+/* ---------- страница профиля ---------- */
+const PAT = [[50,14],[27,30],[73,30],[10,62],[91,62],[33,80],[67,80],[5,112],[22,112],[78,112],[95,112],[19,160],[81,160],[9,210],[91,210],[29,226],[71,226]];
+function born(s){
+  if(!s) return '';
+  const [y, m, d] = s.split('-').map(Number), now = new Date();
+  let age = now.getFullYear() - y; if(now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
+  const w = age % 10 === 1 && age % 100 !== 11 ? 'год' : age % 10 >= 2 && age % 10 <= 4 && (age % 100 < 10 || age % 100 >= 20) ? 'года' : 'лет';
+  return new Date(y, m - 1, d).toLocaleDateString('ru', {day:'numeric', month:'long', year:'numeric'}).replace(' г.', '') + (age >= 0 ? ` (${age} ${w})` : '');
+}
+let shown = null, shownInfo = null, profileSeq = 0;
+function drawProfile(){
+  const u = shown, own = shownInfo.mine, c = u.color || 0;
+  const row = (val, label, act, empty) => (val || own) ? `<button type="button" class="yp-f" data-a="${act}"><span class="${val ? '' : 'no'}">${esc(val || empty)}</span><small>${label}</small></button>` : '';
+  const uname = u.login || u.username;
+  const act = (a, i, t) => `<button type="button" data-a="${a}">${ico(i)}<span>${t}</span></button>`;
+  const pat = u.emoji ? PAT.map(([x, y], i) => `<span style="left:${x}%;top:${y + 10}px;font-size:${i % 3 ? 22 : 30}px">${esc(u.emoji)}</span>`).join('') : '';
+  pbox.innerHTML = `<div class="yp-hero" style="${cv(c)}"><div class="yp-pat" aria-hidden="true">${pat}</div>
+    <div class="yp-bar"><button type="button" class="ib" data-a="back" aria-label="Назад">${ico('back')}</button><button type="button" class="ib" data-a="more" aria-label="Меню профиля">${ico('more')}</button></div>
+    ${ava(u.id, u.name, c)}<h1>${esc(u.name)}</h1><div class="yp-st">${esc(own ? (ST[u.status] || 'статус не указан') : presence(u) || (shownInfo.friend ? 'был(а) недавно' : 'не в друзьях'))}</div>
+    <div class="yp-acts">${own ? act('photo', 'camera', 'Выбрать фото') + act('edit', 'edit', 'Изменить') + act('settings', 'gear', 'Настройки') : (shownInfo.friend ? act('write', 'send', 'Написать') : '') + act('copyid', 'copy', 'Копировать ID')}</div></div>
+    <div class="yp-card">${row(u.phone, 'Телефон', own ? 'edit' : 'copy', 'Добавить номер')}${row(u.about, 'О себе', own ? 'edit' : 'copy', 'Расскажите о себе')}${uname ? `<button type="button" class="yp-f" data-a="copy"><span>@${esc(uname)}</span><small>Имя пользователя</small></button>` : ''}<button type="button" class="yp-f" data-a="copyid"><span>${u.id}</span><small>ID профиля — по нему вас можно найти</small></button>${row(born(u.birthday), 'День рождения', own ? 'edit' : 'copy', 'Указать дату')}</div>
+    <input type="file" id="ypFile" accept="image/jpeg,image/png,image/webp" hidden>`;
+  if(!own) pbox.querySelector('[data-a=copyid] small').textContent = 'ID профиля';
+}
+window.ypShow = async () => {
+  const seq = ++profileSeq, seg = location.hash.replace(/^#\/?/, '').split('/');
+  const back = '<div class="yp-bar" style="position:static;padding:8px"><button type="button" class="ib" data-a="back" aria-label="Назад">' + ico('back') + '</button></div>';
+  if(!yngAuthed()){ pbox.innerHTML = '<div class="empty">Войдите в аккаунт, чтобы заполнить профиль<br><button type="button" class="pri" data-a="login">Войти</button><br><button type="button" class="pri" data-a="back">Назад</button></div>'; return; }
+  const to = seg[0] === 'u' ? Number(seg[1]) : 0;
+  if(!shown || (to ? shown.id !== to : !shownInfo.mine)) pbox.innerHTML = '<div class="empty">Загрузка профиля…</div>';
+  try{
+    const j = await tmApi('profile.get', to ? {to} : {});
+    if(seq !== profileSeq) return;
+    shown = j.profile; shownInfo = j; photos.set(shown.id, {av: shown.av || 0, url: shown.avatar || ''});
+    if(j.mine){ mine = shown; paintSide(); }
+    drawProfile();
+  }catch(e){ if(seq !== profileSeq) return; shown = null; pbox.innerHTML = back + `<div class="empty">Не удалось открыть профиль.<br>${esc(ERR[e.message] || e.message)}</div>`; }
+};
+
+function editInfo(){
+  const ov = sheet(`<h3>Изменить информацию</h3><form><label>Телефон<input class="in" name="phone" type="tel" maxlength="32" value="${esc(mine.phone)}" autocomplete="tel"></label>
+    <label>О себе<textarea class="in" name="about" rows="3" maxlength="300">${esc(mine.about)}</textarea></label>
+    <label>День рождения<input class="in" name="birthday" type="date" min="1900-01-01" max="${new Date().toISOString().slice(0,10)}" value="${esc(mine.birthday)}"></label>
+    <div class="row"><button type="button" data-close>Отмена</button><button class="pri">Сохранить</button></div></form>`);
+  ov.querySelector('form').onsubmit = async e => { e.preventDefault(); try{ await save(Object.fromEntries(new FormData(e.target))); ov.remove(); note('Сохранено'); }catch(err){ say(err); } };
+}
+function editName(){
+  const ov = sheet(`<h3>Отображаемое имя</h3><form><label>Так вас увидят другие<input class="in" name="name" maxlength="60" required value="${esc(mine.name)}"></label><div class="row"><button type="button" data-close>Отмена</button><button class="pri">Сохранить</button></div></form>`);
+  ov.querySelector('form').onsubmit = async e => { e.preventDefault(); try{ await save({name: e.target.name.value}); ov.remove(); note('Имя изменено'); }catch(err){ say(err); } };
+}
+const swatches = (color, emoji) => `<label>Цвет фона</label><div class="yd-sw" data-g="color">${COLORS.map((c, i) => `<button type="button" data-v="${i}" class="${i === color ? 'on' : ''}" style="${cv(i)}" aria-label="Цвет ${i + 1}"></button>`).join('')}</div>
+  <label>Эмодзи на фоне</label><div class="yd-sw em" data-g="emoji">${EMOJI.map(x => `<button type="button" data-v="${x}" class="${x === emoji ? 'on' : ''}" aria-label="${x || 'Без эмодзи'}">${x || '∅'}</button>`).join('')}</div>
+  <label>Или свой эмодзи<input class="in" data-own maxlength="8" value="${EMOJI.includes(emoji) ? '' : esc(emoji)}"></label>`;
+function bindSwatches(ov){
+  const apply = async data => { try{ await save(data); }catch(e){ say(e); } };
+  ov.addEventListener('click', e => { const b = e.target.closest('.yd-sw button'); if(!b) return; const g = b.parentNode.dataset.g;
+    b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); apply({[g]: g === 'color' ? +b.dataset.v : b.dataset.v}); });
+  ov.querySelector('[data-own]').addEventListener('change', e => apply({emoji: e.target.value.trim()}));
+}
+function editColor(){ bindSwatches(sheet(`<h3>Цвет профиля</h3>${swatches(mine.color || 0, mine.emoji || '')}<div class="row"><button type="button" class="pri" data-close>Готово</button></div>`)); }
+async function settings(){
+  const j = await tmApi('chat.list'), pv = j.privacy;
+  const sel = (id, label, val, opts) => `<label>${label}<select class="in" id="${id}">${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+  const ov = sheet(`<h3>Настройки профиля</h3>
+    ${sel('ysSt', 'Мой статус', j.status, [['','не указан'],['online','в сети'],['busy','занят'],['away','отошёл']])}
+    ${swatches(mine.color || 0, mine.emoji || '')}
+    ${sel('ysR', 'Кто может отправлять заявки в друзья', pv.req, [['all','все'],['team','из моих команд'],['none','никто']])}
+    ${sel('ysS', 'Кто видит мой статус и время визита', pv.seen, [['all','все'],['friends','друзья'],['none','никто']])}
+    ${j.me > 0 ? `<label><input type="checkbox" id="ysT"${pv.tg ? ' checked' : ''}> Дублировать уведомления о сообщениях в Telegram</label>` : ''}
+    <button type="button" class="wide" data-bell>Включить уведомления в браузере</button>
+    <button type="button" class="wide" data-acc>Аккаунт: вход, пароль, Google, Telegram</button>
+    <div class="row"><button type="button" class="pri" data-close>Готово</button></div>`);
+  bindSwatches(ov);
+  ov.addEventListener('change', async e => {
+    try{
+      if(e.target.id === 'ysSt'){ await tmApi('chat.status', {status: e.target.value}); await loadMine(); if(!pbox.hidden) ypShow(); }
+      else if(['ysR','ysS','ysT'].includes(e.target.id)){ const t = ov.querySelector('#ysT'); await tmApi('chat.privacy', {req: ov.querySelector('#ysR').value, seen: ov.querySelector('#ysS').value, tg: t ? t.checked : !!pv.tg}); }
+    }catch(err){ say(err); }
+  });
+  ov.querySelector('[data-bell]').onclick = async () => { if(!window.Notification) return note('Этот браузер не поддерживает уведомления'); const r = await Notification.requestPermission(); note(r === 'granted' ? 'Уведомления включены' : 'Уведомления запрещены в настройках браузера'); };
+  ov.querySelector('[data-acc]').onclick = () => { ov.remove(); window.yngAccountOpen(); };
+}
+async function setPhoto(file){
+  const img = await createImageBitmap(file).catch(() => { throw new Error('bad_input'); });
+  const s = Math.min(img.width, img.height), size = Math.min(400, s), c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, size, size);
+  x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+  let q = .86, url = c.toDataURL('image/jpeg', q); while(url.length > 190000 && q > .3) url = c.toDataURL('image/jpeg', q -= .12);
+  await save({avatar: url}); note('Фотография обновлена');
+}
+const goBack = () => { if(history.length > 1) history.back(); else location.hash = '#/'; };
+pbox.addEventListener('change', e => { if(e.target.id === 'ypFile'){ const f = e.target.files[0]; e.target.value = ''; if(f) setPhoto(f).catch(say); } });
+pbox.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if(!el) return;
+  const a = el.dataset.a, pick = () => pbox.querySelector('#ypFile').click();
+  if(a === 'back') goBack();
+  else if(a === 'login') window.yngAccountOpen();
+  else if(a === 'photo') pick();
+  else if(a === 'edit') editInfo();
+  else if(a === 'settings') settings().catch(say);
+  else if(a === 'write') location.hash = '#/chat/' + shown.id;
+  else if(a === 'copyid') copy(String(shown.id), 'ID профиля скопирован');
+  else if(a === 'copy') copy(el.querySelector('span').textContent, 'Скопировано');
+  else if(a === 'more'){
+    const r = el.getBoundingClientRect();
+    const items = shownInfo.mine ? [
+      ['edit', 'Изменить информацию', editInfo], ['camera', 'Выбрать фотографию', pick], ['palette', 'Изменить цвет профиля', editColor],
+      ['user', 'Изменить отображаемое имя', editName], ['copy', 'Копировать ID профиля', () => copy(String(shown.id), 'ID профиля скопирован')],
+      ...(mine.avatar ? [['trash', 'Удалить фотографию', () => save({avatar: ''}), 'red']] : [])
+    ] : [['copy', 'Копировать ID профиля', () => copy(String(shown.id), 'ID профиля скопирован')]];
+    menu(r.right - 260, r.bottom + 6, items);
+  }
+});
+
+/* ---------- чаты ---------- */
+let seenN = Infinity, list = [], me = 0, peer = null, msgs = [], read = 0, tab = 'all', find = '', reply = null, edit = null;
+let lastMsgs = '', lastList = '', changed = Date.now(), seenKey = '', rec = null, opened = 0;
 const files = new Map();
-async function getFile(m){
+const draft = () => 'yc-draft-' + me + '-' + peer.id;
+const getDraft = () => { try{ return localStorage.getItem(draft()) || ''; }catch(e){ return ''; } };
+const putDraft = v => { try{ v ? localStorage.setItem(draft(), v) : localStorage.removeItem(draft()); }catch(e){} };
+const fmt = t => esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<i>$1</i>').replace(/~~(.+?)~~/g,'<s>$1</s>').replace(/\|\|(.+?)\|\|/g,'<span class="sp">$1</span>').replace(/https?:\/\/[^\s<]+/g,'<a href="$&" target="_blank" rel="noopener">$&</a>');
+function getFile(m){
   if(!files.has(m.id)) files.set(m.id, tmApi('chat.file', {to:peer.id, id:m.id}).then(j => 'data:' + (/^(image\/(png|jpeg|gif|webp)|audio\/[\w.+-]+)$/.test(m.ftype) ? m.ftype : 'application/octet-stream') + ';base64,' + j.data).catch(e => { files.delete(m.id); throw e; }));
   return files.get(m.id);
 }
-const fileHtml = m => !m.fname ? '' : /^image\//.test(m.ftype) ? `<img data-img="${m.id}" alt="${esc(m.fname)}" style="display:block;max-width:100%;min-height:40px;border-radius:10px">` : `<button data-a="file">${/^audio\//.test(m.ftype) ? '▶ Слушать' : '⬇ Скачать'}</button><br>`;
+const fileHtml = m => !m.fname ? '' : /^image\//.test(m.ftype) ? `<img data-img="${m.id}" alt="${esc(m.fname)}">` : `<button type="button" class="fbtn" data-a="file"><i>${/^audio\//.test(m.ftype) ? '▶' : '↓'}</i><span>${esc(m.fname)}</span></button>`;
 async function sendFile(blob, name){
   if(/^image\/(jpeg|png|webp)$/.test(blob.type)){
     const img = await createImageBitmap(blob), k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
@@ -19764,166 +20064,204 @@ async function sendFile(blob, name){
   const url = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
   await chat('chat.send', {file:{name, type:(blob.type.split(';')[0]) || 'application/octet-stream', data:url.slice(url.indexOf(',') + 1)}});
 }
-async function voice(btn){
+async function voice(){
   if(rec) return rec.stop();
-  const stream = await navigator.mediaDevices.getUserMedia({audio:true}), parts = [], to = peer.id;
+  const stream = await navigator.mediaDevices.getUserMedia({audio:true}).catch(() => null); if(!stream) return note('Нет доступа к микрофону');
+  const parts = [], to = peer.id;
   rec = new MediaRecorder(stream, {audioBitsPerSecond:32000});
   rec.ondataavailable = e => parts.push(e.data);
-  rec.onstop = () => { const type = rec.mimeType; rec = null; btn.textContent = '🎤'; stream.getTracks().forEach(t => t.stop());
-    if(peer && peer.id === to) sendFile(new Blob(parts, {type}), 'Голосовое').catch(say); };
-  rec.start(); btn.textContent = '⏹';
+  rec.onstop = () => { const type = rec.mimeType; rec = null; goIcon(); stream.getTracks().forEach(t => t.stop());
+    if(peer && peer.id === to) sendFile(new Blob(parts, {type}), 'Голосовое сообщение').catch(say); };
+  rec.start(); goIcon(); note('Идёт запись — нажмите «стоп», чтобы отправить');
   const cur = rec; setTimeout(() => { if(rec === cur) cur.stop(); }, 180000);
 }
+async function loadPhotos(){
+  const need = list.filter(u => u.av && (!photos.get(u.id) || photos.get(u.id).av !== u.av)).map(u => u.id).slice(0, 40);
+  list.filter(u => u.av === 0).forEach(u => photos.delete(u.id));
+  if(!need.length) return;
+  const j = await tmApi('profile.avatars', {ids: need});
+  j.list.forEach(p => photos.set(p.id, {av: p.av, url: p.avatar || ''}));
+  lastList = ''; paintList(); paintHead(true);
+}
 async function load(){
-  const j = await tmApi('chat.list'); myStatus = j.status; list = j.list;
-  const k = JSON.stringify(j.list); if(k !== seenKey){ seenKey = k; changed = Date.now(); } me = j.me; priv = j.privacy;
+  const j = await tmApi('chat.list', {visible: !document.hidden}); list = j.list;
+  const k = JSON.stringify(j.list.map(u => [u.id, u.unread, u.ok, u.last && u.last.id, u.status])); if(k !== seenKey){ seenKey = k; changed = Date.now(); } me = j.me;
   const n = list.reduce((s,u) => s + (u.ok ? u.unread : u.sender !== me), 0);
   if(n > seenN && (document.hidden || box.hidden) && window.Notification && Notification.permission === 'granted'){ try{ new Notification('YNG Desk', {body:'Новое сообщение или заявка', tag:'yc'}); }catch(e){} }
   seenN = n;
   const bd = document.getElementById('chatBadge'); bd.textContent = n; bd.hidden = !n;
+  loadPhotos().catch(e => console.error(e));
 }
-const photos = new Map();
-const ava = u => `<span class="ava" ${u.pv ? `data-ph="${u.id}" data-pv="${u.pv}"` : ''}>${esc(Array.from(u.name || '?')[0].toUpperCase())}</span>`;
-function hydrate(root){
-  root.querySelectorAll('[data-ph]').forEach(async el => {
-    const key = el.dataset.ph + ':' + el.dataset.pv;
-    if(!photos.has(key)) photos.set(key, tmApi('chat.profile', {to:+el.dataset.ph}).then(j => j.p.photo).catch(() => { photos.delete(key); return ''; }));
-    const d = await photos.get(key); if(d) el.innerHTML = `<img src="data:image/jpeg;base64,${esc(d)}" alt="">`;
-  });
-}
-const page = document.getElementById('vProf');
-let prof = null, mine = false;
-window.ycProfile = async id => {
-  if(!yngAuthed()){ page.innerHTML = '<p>Войдите в аккаунт, чтобы открыть профиль</p>'; return; }
-  page.innerHTML = '<p>Загрузка профиля…</p>';
-  try{ const j = await tmApi('chat.profile', {to:Number(id) || 0}); prof = j.p; mine = j.mine; me = j.me; draw(); }catch(e){ page.innerHTML = `<p>Не удалось открыть профиль: ${esc(ERR[e.message] || e.message)}</p>`; }
-};
-function draw(panel){
-  const p = prof, born = p.birth ? new Date(p.birth + 'T00:00').toLocaleDateString('ru', {day:'numeric', month:'long', year:'numeric'}) : '';
-  const rows = [[p.phone,'Телефон'], [p.about,'О себе'], [p.username && '@' + p.username,'Имя пользователя'], [p.id,'ID профиля'], [born,'День рождения']].filter(r => mine || r[0]);
-  const forms = {
-    info:`<label>Телефон<input id="pf-phone" maxlength="30" value="${esc(p.phone)}"></label><label>О себе<textarea id="pf-about" maxlength="200">${esc(p.about)}</textarea></label><label>День рождения<input id="pf-birth" type="date" value="${esc(p.birth)}"></label><button data-p="save">Сохранить</button>`,
-    name:`<label>Отображаемое имя<input id="pf-name" maxlength="40" value="${esc(p.name)}"></label><button data-p="save">Сохранить</button>`,
-    color:`<label>Цвет фона<input id="pf-color" type="color" value="${esc(p.color)}"></label><label>Эмодзи на фоне<input id="pf-emoji" maxlength="8" value="${esc(p.emoji)}"></label><label>Статус<select id="pf-status"><option value="">не указан</option><option value="online">в сети</option><option value="busy">занят</option><option value="away">отошёл</option></select></label><button data-p="save">Сохранить</button>`};
-  page.innerHTML = `<div class="hero" style="background:${esc(p.color)}"><div class="pat" aria-hidden="true">${`<span>${esc(p.emoji)}</span>`.repeat(24)}</div>
-    <div class="top"><button data-p="back" aria-label="Назад">←</button>${mine ? '<button data-p="menu" aria-label="Меню">⋮</button>' : ''}</div>
-    ${ava(p)}<h1>${esc(p.name)}</h1><div>${ST[p.status] || 'статус не указан'}</div>
-    <div class="acts">${mine ? '<label>📷<br>Выбрать фото<input type="file" id="pf-photo" accept="image/*" hidden></label><button data-p="info">✏️<br>Изменить</button><button data-p="color">⚙️<br>Настройки</button>' : '<button data-p="write">💬<br>Написать</button>'}</div></div>
-    ${panel ? `<div class="card">${forms[panel]}</div>` : ''}
-    <div class="card">${rows.map(r => `<div class="f"><div>${esc(r[0] || 'не заполнено')}</div><small>${r[1]}</small></div>`).join('')}</div>
-    <div class="drawer" hidden><nav><button data-p="info">Изменить информацию</button><label>Выбрать фотографию<input type="file" id="pf-photo2" accept="image/*" hidden></label><button data-p="color">Изменить цвет профиля</button><button data-p="name">Изменить отображаемое имя</button><button data-p="copy">Копировать ID профиля</button></nav></div>`;
-  if(panel === 'color') page.querySelector('#pf-status').value = p.status;
-  hydrate(page);
-}
-const save = data => tmApi('chat.profile.save', data).then(() => ycProfile()).catch(say);
-page.addEventListener('click', async e => {
-  if(e.target.classList.contains('drawer')) return e.target.hidden = true;
-  const a = e.target.closest('[data-p]')?.dataset.p; if(!a) return;
-  if(a === 'menu') page.querySelector('.drawer').hidden = false;
-  else if(a === 'back') history.length > 1 ? history.back() : location.hash = '#/';
-  else if(a === 'write'){ const id = prof.id; await load(); peer = list.find(x => x.id === id && x.ok) || null; msgs = []; location.hash = '#/chat'; }
-  else if(a === 'copy'){ const id = String(prof.id); page.querySelector('.drawer').hidden = true; navigator.clipboard.writeText(id).then(() => alert('ID скопирован'), () => prompt('Ваш ID', id)); }
-  else if(a === 'save'){ const d = {}; page.querySelectorAll('[id^="pf-"]:not([type=file])').forEach(i => d[i.id.slice(3)] = i.value); save(d); }
-  else { draw(a); window.scrollTo(0, 0); }
-});
-page.addEventListener('change', async e => {
-  const f = e.target.type === 'file' && e.target.files[0]; if(!f) return;
-  try{ const img = await createImageBitmap(f), s = Math.min(img.width, img.height), c = document.createElement('canvas');
-    c.width = c.height = 320; c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 320, 320);
-    save({photo:c.toDataURL('image/jpeg', .75).split(',')[1]});
-  }catch(err){ alert('Не удалось открыть это изображение'); }
-});
-if(location.hash.startsWith('#/profile')) ycProfile(location.hash.split('/')[2]);
 function shell(){
-  last = lastList = '';
-  const conv = peer ? `<div class="head"><button class="back" data-a="back">Назад</button><a class="who grow" href="#/profile/${peer.id}">${ava(peer)}<span><b>${esc(peer.name)}</b><br><small id="ycOn"></small></span></a></div>
-    <div class="scroll msgs" id="ycBody"></div><div class="ctx" id="ycCtx" hidden></div>
-    <div class="compose"><label title="Файл до 1 МБ" style="cursor:pointer;padding:8px 2px">📎<input type="file" id="ycFile" hidden></label><textarea class="grow" id="ycText" rows="1" placeholder="Сообщение"></textarea><button data-a="silent" title="Отправить без звука в Telegram">🔕</button><button class="main round send" data-a="send" aria-label="Отправить">➤</button><button class="round mic" data-a="voice" title="Голосовое">🎤</button></div>`
-    : '<div class="empty">Выберите друга, чтобы начать переписку</div>';
-  box.innerHTML = `<div class="ycw ${peer ? 'open' : ''}"><div class="pane list"><h1>Чаты</h1>
-    <div class="bar"><input class="grow" id="ycKey" placeholder="@username, логин или ID"><button class="main" data-a="add">Добавить</button></div>
-    <div class="bar"><button class="tab" data-a="all">Друзья</button><button class="tab" data-a="req" id="ycReq">Запросы</button><span class="grow"></span><button data-a="invite">Моя ссылка</button></div>
-    <div class="scroll" id="ycList"></div>
-    <details><summary>Статус и приватность (версия 6.3)</summary>
-    <div class="bar"><small class="grow">Мой статус</small><select id="ycSt"><option value="">не указан</option><option value="online">в сети</option><option value="busy">занят</option><option value="away">отошёл</option></select></div>
-    <div class="bar"><small class="grow">Заявки</small><select id="ycR"><option value="all">от всех</option><option value="team">из моих команд</option><option value="none">никто</option></select></div>
-    <div class="bar"><small class="grow">Статус видят</small><select id="ycS"><option value="all">все</option><option value="friends">друзья</option><option value="none">никто</option></select></div>
-    <div class="bar"><button data-a="bell">Уведомления в браузере</button></div>${me > 0 ? '<label><input type="checkbox" id="ycT"> дублировать в Telegram</label>' : ''}</details></div>
-    <div class="pane conv">${conv}</div></div>`;
-  box.querySelector('#ycSt').value = myStatus; box.querySelector('#ycR').value = priv.req; box.querySelector('#ycS').value = priv.seen;
-  if(me > 0) box.querySelector('#ycT').checked = !!priv.tg;
-  if(peer) box.querySelector('#ycText').value = localStorage.getItem(draft()) || '';
-  paint(); hydrate(box);
+  lastMsgs = lastList = ''; closeMenu();
+  const conv = peer ? `<div class="yc-head"><button type="button" class="ib yc-back" data-a="back" aria-label="Назад">${ico('back')}</button>
+      <button type="button" class="yc-who" data-a="profile" title="Открыть профиль" id="ycWho"></button>
+      <button type="button" class="ib" data-a="peermenu" aria-label="Меню чата">${ico('more')}</button></div>
+    <div class="yc-scroll yc-msgs" id="ycBody"><div class="empty">Загрузка…</div></div>
+    <div class="yc-ctx" id="ycCtx" hidden></div>
+    <div class="yc-compose"><div class="yc-box"><label class="ib" title="Файл до 1 МБ">${ico('clip')}<input type="file" id="ycFile" hidden></label><textarea id="ycText" rows="1" placeholder="Сообщение" maxlength="4000" aria-label="Сообщение"></textarea><button type="button" class="ib" data-a="silent" id="ycSilent" title="Отправить без звука в Telegram" aria-label="Отправить без звука" hidden>${ico('mute')}</button></div><button type="button" class="go" data-a="go" id="ycGo"></button></div>`
+    : '<div class="empty">Выберите чат, чтобы начать переписку</div>';
+  box.innerHTML = `<div class="yc ${peer ? 'open' : ''}"><div class="yc-list">
+    <div class="yc-top"><button type="button" class="ib" data-a="drawer" aria-label="Открыть меню">${ico('menu')}</button><input class="yc-search" id="ycFind" type="search" placeholder="Поиск" autocomplete="off" aria-label="Поиск по чатам" value="${esc(find)}">
+      <span data-a="me" title="Мой профиль" id="ycMe"></span><button type="button" class="ib" data-a="listmenu" aria-label="Меню чатов">${ico('more')}</button></div>
+    <div class="yc-tabs"><button type="button" data-a="all">Чаты</button><button type="button" data-a="req" id="ycReq">Запросы</button></div>
+    <div class="yc-scroll" id="ycList"></div></div>
+    <div class="yc-conv">${conv}</div></div>`;
+  if(peer){ box.querySelector('#ycText').value = getDraft(); grow(); paintHead(true); }
+  paint();
+}
+let headKey = '';
+function paintHead(force){
+  const who = box.querySelector('#ycWho'), m = box.querySelector('#ycMe');
+  if(m && mine) m.innerHTML = ava(mine.id, mine.name, mine.color || 0);
+  if(!who || !peer) return;
+  const st = presence(peer), key = JSON.stringify([peer.name, st, peer.av]); if(key === headKey && !force) return; headKey = key;
+  who.innerHTML = `${ava(peer.id, peer.name)}<span><b>${esc(peer.name)}</b><small class="${st === 'в сети' ? 'on' : ''}">${esc(st || (peer.username ? '@' + peer.username : 'был(а) недавно'))}</small></span>`;
 }
 function paintList(){
   const el = box.querySelector('#ycList'); if(!el) return;
-  const key = JSON.stringify([list, tab, peer && peer.id]); if(key === lastList) return; lastList = key;
+  const key = JSON.stringify([list, tab, find, peer && peer.id, new Date().getDate()]); if(key === lastList) return; lastList = key;
   const n = list.filter(u => !u.ok && u.sender !== me).length;
-  box.querySelector('#ycReq').textContent = 'Запросы' + (n ? ' ' + n : '');
-  box.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.a === tab));
-  el.innerHTML = list.filter(u => tab === 'req' ? !u.ok : u.ok).map(u => `<div class="u ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}">${ava(u)}<div class="grow"><b>${esc(u.name)}</b><br><small>${u.ok ? (u.lt ? esc(u.lt) : ST[u.status] || 'в друзьях') : u.sender === me ? 'заявка отправлена' : 'хочет добавить вас'}</small></div>${u.ok ? `<small>${u.lts ? new Date(u.lts).toLocaleDateString('ru') === new Date().toLocaleDateString('ru') ? new Date(u.lts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}) : new Date(u.lts).toLocaleDateString('ru',{day:'numeric',month:'short'}) : ''}<b style="display:block;text-align:right">${u.unread || ''}</b></small>` : (u.sender !== me ? '<button data-a="yes">Принять</button>' : '') + `<button data-a="no" aria-label="Отклонить">✕</button>`}</div>`).join('') || `<div class="empty">${tab === 'req' ? 'Новых заявок нет' : 'Добавьте друга по логину или отправьте ему свою ссылку'}</div>`;
-  hydrate(el);
+  box.querySelector('#ycReq').textContent = 'Запросы' + (n ? ' · ' + n : '');
+  box.querySelectorAll('.yc-tabs button').forEach(t => t.classList.toggle('on', t.dataset.a === tab));
+  const f = find.trim().toLowerCase();
+  const rows = list.filter(u => (tab === 'req' ? !u.ok : u.ok) && (!f || (u.name + ' ' + (u.username || '') + ' ' + u.id).toLowerCase().includes(f)))
+    .sort((a, b) => ((b.last && b.last.ts) || 0) - ((a.last && a.last.ts) || 0) || a.name.localeCompare(b.name, 'ru'));
+  el.innerHTML = rows.map(u => {
+    const l = u.last, my = l && l.sender === me;
+    const sub = !u.ok ? (u.sender === me ? 'заявка отправлена' : 'хочет добавить вас') : l ? (my ? 'Вы: ' : '') + l.text.replace(/\|\|.+?\|\|/g, '▒▒▒') : 'Пока нет сообщений';
+    const dot = u.ok && presence(u) && (presence(u) === 'в сети' || u.status === 'busy' || u.status === 'away') ? `<i class="${u.status}"></i>` : '';
+    return `<div class="yc-row ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}" tabindex="0"><span class="yc-dotw">${ava(u.id, u.name)}${dot}</span><div class="mid">
+      <div class="l1"><b>${esc(u.name)}</b>${u.ok && l ? `${my ? `<span class="yck">${l.id <= u.peer_read ? '✓✓' : '✓'}</span>` : ''}<time>${short(l.ts)}</time>` : ''}</div>
+      <div class="l2"><span class="sub">${esc(sub)}</span>${u.ok && u.unread ? `<span class="n">${u.unread}</span>` : ''}${u.ok ? '' : `<span class="acts">${u.sender !== me ? '<button type="button" data-a="yes">Принять</button>' : ''}<button type="button" data-a="no" aria-label="Отклонить">✕</button></span>`}</div></div></div>`;
+  }).join('') || `<div class="empty">${f ? 'Ничего не найдено<br><button type="button" class="pri" data-a="addfound">Добавить «' + esc(find.trim()) + '»</button>' : tab === 'req' ? 'Новых заявок нет' : 'Здесь появятся ваши чаты<br><button type="button" class="pri" data-a="add">Добавить друга</button>'}</div>`;
 }
 function paint(){
-  paintList();
-  const body = box.querySelector('#ycBody'); if(!body || !peer) return;
-  const key = JSON.stringify([msgs, read, peer.status]); if(key === last) return; last = key;
-  const down = body.scrollHeight - body.scrollTop - body.clientHeight < 80 || !body.children.length;
-  box.querySelector('#ycOn').textContent = ST[peer.status] || '';
+  paintList(); paintHead();
+  const body = box.querySelector('#ycBody'); if(!body || !peer || opened !== peer.id) return;
+  const key = JSON.stringify([msgs, read]); if(key === lastMsgs) return;
+  const first = !lastMsgs; lastMsgs = key;
+  const down = first || body.scrollHeight - body.scrollTop - body.clientHeight < 80;
   let day = '';
-  body.innerHTML = msgs.map(m => { const r = msgs.find(x => x.id === m.reply), my = m.sender === me, d = new Date(m.ts).toLocaleDateString('ru', {day:'numeric', month:'long'}), sep = d === day ? '' : `<div class="day">${day = d}</div>`;
-    return `${sep}<div class="m ${my ? 'me' : ''}" data-m="${m.id}">${r ? '<blockquote><b>' + esc(r.sender === me ? 'Вы' : peer.name) + '</b>' + fmt(r.text.slice(0,80)) + '</blockquote>' : ''}${fileHtml(m)}${fmt(m.text)} ${m.react || ''}<small>${m.edited ? 'изм. ' : ''}${new Date(m.ts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})} ${my ? (m.id <= read ? '✓✓' : '✓') : ''}</small></div>`; }).join('') || '<div class="empty">Сообщений пока нет. Напишите первым.</div>';
-  body.querySelectorAll('[data-img]').forEach(img => getFile(msgs.find(x => x.id === +img.dataset.img)).then(u => { img.onload = () => { if(down) body.scrollTop = body.scrollHeight; }; img.src = u; }).catch(() => {}));
-  if(down) body.scrollTop = body.scrollHeight;
+  body.innerHTML = msgs.map((m, i) => {
+    const r = msgs.find(x => x.id === m.reply), my = m.sender === me, d = new Date(m.ts).toLocaleDateString('ru', {day:'numeric', month:'long'}), sep = d === day ? '' : `<div class="yc-day">${day = d}</div>`;
+    const next = msgs[i + 1], tail = !next || next.sender !== m.sender || new Date(next.ts).toDateString() !== new Date(m.ts).toDateString();
+    const text = m.fname && m.text === '📎 ' + m.fname ? '' : fmt(m.text);
+    return `${sep}<div class="yc-m ${my ? 'me' : ''} ${tail ? 'tail' : ''}" data-m="${m.id}">${r ? `<span class="q"><b>${esc(r.sender === me ? 'Вы' : peer.name)}</b>${esc(r.text.slice(0, 80))}</span>` : ''}${fileHtml(m)}<span class="tx">${text}</span>${m.react ? `<span class="rx">${esc(m.react)}</span>` : ''}<span class="meta">${m.edited ? 'изменено ' : ''}${hm(m.ts)}${my ? `<span class="yck">${m.id <= read ? '✓✓' : '✓'}</span>` : ''}</span></div>`;
+  }).join('') || '<div class="empty">Сообщений пока нет. Напишите первым.</div>';
+  const bottom = () => { if(down) body.scrollTop = body.scrollHeight; };
+  body.querySelectorAll('[data-img]').forEach(img => getFile(msgs.find(x => x.id === +img.dataset.img)).then(u => { img.onload = bottom; img.src = u; }).catch(() => {}));
+  bottom();
 }
 async function chat(action, data){
   const id = peer.id, j = await tmApi(action || 'chat.open', {to:id, ...data});
-  if(peer && peer.id === id){ if(JSON.stringify([msgs, read]) !== JSON.stringify([j.msgs, j.read])) changed = Date.now(); msgs = j.msgs; read = j.read; paint(); }
+  if(peer && peer.id === id){ if(JSON.stringify([msgs, read]) !== JSON.stringify([j.msgs, j.read])) changed = Date.now(); msgs = j.msgs; read = j.read; opened = id; const u = list.find(x => x.id === id); if(u) u.unread = 0; paint(); }
 }
+const touch = () => matchMedia('(pointer: coarse)').matches;
+function goIcon(){
+  const b = box.querySelector('#ycGo'), t = box.querySelector('#ycText'); if(!b || !t) return;
+  const has = !!t.value.trim(), mode = rec ? 'stop' : has || edit ? 'send' : 'mic';
+  b.innerHTML = ico(mode); b.classList.toggle('rec', mode === 'stop'); b.setAttribute('aria-label', mode === 'mic' ? 'Записать голосовое' : mode === 'stop' ? 'Остановить и отправить' : 'Отправить');
+  box.querySelector('#ycSilent').hidden = !has || !!edit;
+}
+function grow(){ const t = box.querySelector('#ycText'); if(!t) return; t.style.height = '44px'; t.style.height = Math.min(140, t.scrollHeight) + 'px'; goIcon(); }
 function ctx(){
-  const c = box.querySelector('#ycCtx'); c.hidden = !sel && !reply && !edit;
-  c.innerHTML = sel ? `<button data-a="reply">Ответить</button><button data-a="like">👍</button>${sel.sender === me ? '<button data-a="edit">Изменить</button><button data-a="delAll">Удалить у всех</button>' : ''}<button data-a="delMe">Удалить у меня</button>${sel.hist ? '<button data-a="hist">История</button>' : ''}<button data-a="cancel">✕</button>`
-    : `<small class="grow">${edit ? 'Редактирование' : 'Ответ'}: ${esc((edit || reply || {}).text?.slice(0,60) || '')}</small><button data-a="cancel">✕</button>`;
+  const c = box.querySelector('#ycCtx'); if(!c) return; c.hidden = !reply && !edit;
+  if(!c.hidden) c.innerHTML = `${ico(edit ? 'edit' : 'reply')}<div><b>${edit ? 'Редактирование' : esc(reply.sender === me ? 'Вы' : peer.name)}</b>${esc((edit || reply).text.slice(0, 80))}</div><button type="button" class="ib" data-a="cancel" aria-label="Отменить">${ico('x')}</button>`;
+  goIcon();
 }
-box.addEventListener('input', e => { if(e.target.id === 'ycText' && !edit) localStorage.setItem(draft(), e.target.value); });
-box.addEventListener('change', e => { if(e.target.id === 'ycSt') return tmApi('chat.status', {status:e.target.value}).then(load).catch(say);
-  if(e.target.id === 'ycFile'){ const f = e.target.files[0]; e.target.value = ''; if(f) sendFile(f, f.name).catch(say); return; }
-  if(e.target.tagName === 'SELECT' || e.target.id === 'ycT'){ const t = box.querySelector('#ycT'); tmApi('chat.privacy', {req:box.querySelector('#ycR').value, seen:box.querySelector('#ycS').value, tg:t ? t.checked : !!priv.tg}).then(load).catch(say); } });
-box.addEventListener('dblclick', e => { const m = e.target.closest('[data-m]'); if(m) chat('chat.react', {id:+m.dataset.m}).catch(say); });
+async function send(silent){
+  const t = box.querySelector('#ycText'), text = t.value; if(!text.trim()) return;
+  const e = edit, r = reply;
+  await chat(e ? 'chat.edit' : 'chat.send', {text, id: e?.id, reply: r?.id, silent});
+  if(box.querySelector('#ycText') !== t) return;
+  t.value = e ? getDraft() : ''; if(!e) putDraft(''); edit = reply = null; ctx(); grow();
+}
+let sending = false;
+const submit = silent => { if(sending) return; sending = true; send(silent).catch(say).finally(() => sending = false); };
+function msgMenu(x, y, m){
+  const my = m.sender === me;
+  menu(x, y, [
+    ['reply', 'Ответить', () => { reply = m; edit = null; ctx(); box.querySelector('#ycText').focus(); }],
+    ['heart', m.react ? 'Убрать реакцию' : 'Реакция 👍', () => chat('chat.react', {id: m.id})],
+    ...(m.fname && m.text === '📎 ' + m.fname ? [] : [['copy', 'Копировать текст', () => copy(m.text, 'Скопировано')]]),
+    ...(my ? [['edit', 'Изменить', () => { edit = m; reply = null; box.querySelector('#ycText').value = m.text; ctx(); grow(); box.querySelector('#ycText').focus(); }]] : []),
+    ...(m.hist ? [['clock', 'История изменений', () => { sheet(`<h3>История изменений</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.hist)}</p><div class="row"><button type="button" data-close>Закрыть</button></div>`); }]] : []),
+    ['trash', 'Удалить у меня', () => chat('chat.delete', {id: m.id, all: false}), 'red'],
+    ...(my ? [['trash', 'Удалить у всех', () => chat('chat.delete', {id: m.id, all: true}), 'red']] : [])
+  ]);
+}
+async function addFriend(key){
+  await tmApi('chat.add', {key}); find = ''; const f = box.querySelector('#ycFind'); if(f) f.value = '';
+  await load(); paint(); note('Готово: заявка отправлена');
+}
+function addSheet(){
+  const ov = sheet(`<h3>Добавить друга</h3><form><label>ID профиля, логин или @username<input class="in" name="key" required autocomplete="off" autocapitalize="off"></label><div class="row"><button type="button" data-close>Отмена</button><button class="pri">Отправить заявку</button></div></form>`);
+  ov.querySelector('form').onsubmit = async e => { e.preventDefault(); try{ await addFriend(e.target.key.value); ov.remove(); }catch(err){ say(err); } };
+}
+async function openPeer(id){
+  const p = list.find(x => x.id === id && x.ok);
+  if(!p){ if(peer){ peer = null; shell(); } return; }
+  if(!peer || peer.id !== id){ peer = p; msgs = []; opened = 0; reply = edit = null; headKey = ''; shell(); }
+  else { peer = p; if(!box.querySelector('#ycWho')) shell(); else { lastList = ''; paint(); } }
+  await chat();
+}
+box.addEventListener('input', e => {
+  if(e.target.id === 'ycText'){ if(!edit) putDraft(e.target.value); grow(); }
+  else if(e.target.id === 'ycFind'){ find = e.target.value; paintList(); }
+});
+box.addEventListener('change', e => { if(e.target.id === 'ycFile'){ const f = e.target.files[0]; e.target.value = ''; if(f) sendFile(f, f.name).catch(say); } });
+box.addEventListener('keydown', e => {
+  if(e.target.id === 'ycText' && e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch()){ e.preventDefault(); submit(false); }
+  else if(e.key === 'Enter' && e.target.classList.contains('yc-row')) e.target.click();
+});
+box.addEventListener('dblclick', e => { const m = e.target.closest('[data-m]'); if(m){ closeMenu(); chat('chat.react', {id:+m.dataset.m}).catch(say); } });
+box.addEventListener('contextmenu', e => { const el = e.target.closest('[data-m]'); if(!el || e.target.closest('a')) return; const m = msgs.find(x => x.id === +el.dataset.m); if(m){ e.preventDefault(); msgMenu(e.clientX, e.clientY, m); } });
 box.addEventListener('click', async e => {
-  const a = e.target.closest('[data-a]')?.dataset.a, u = e.target.closest('[data-u]'), m = e.target.closest('[data-m]');
+  const el = e.target.closest('[data-a]'), a = el?.dataset.a, u = e.target.closest('[data-u]'), m = e.target.closest('[data-m]');
   if(e.target.classList.contains('sp')) return e.target.classList.toggle('on');
-  if(e.target.closest('a')) return;
+  if(e.target.closest('a,audio')) return;
   try{
-    if(a === 'bell'){ if(!window.Notification) return alert('Этот браузер не поддерживает уведомления'); const r = await Notification.requestPermission(); alert(r === 'granted' ? 'Уведомления включены' : 'Уведомления запрещены в настройках браузера'); }
+    if(a === 'drawer') document.getElementById('sideOpen').click();
+    else if(a === 'me') location.hash = '#/profile';
     else if(a === 'all' || a === 'req'){ tab = a; paint(); }
-    else if(a === 'invite'){ const url = location.origin + location.pathname + '?friend=' + me; await navigator.clipboard.writeText(url).then(() => alert('Ссылка скопирована'), () => prompt('Ваша ссылка', url)); }
-    else if(a === 'add'){ await tmApi('chat.add', {key:box.querySelector('#ycKey').value}); box.querySelector('#ycKey').value = ''; await load(); paint(); alert('Готово'); }
+    else if(a === 'add') addSheet();
+    else if(a === 'addfound') await addFriend(find);
+    else if(a === 'listmenu'){ const r = el.getBoundingClientRect(); menu(r.left, r.bottom + 6, [
+      ['user', 'Добавить друга', addSheet], ['link', 'Моя ссылка-приглашение', () => copy(location.origin + location.pathname + '?friend=' + me, 'Ссылка скопирована')],
+      ['copy', 'Копировать мой ID', () => copy(String(me), 'ID профиля скопирован')], ['gear', 'Мой профиль и настройки', () => location.hash = '#/profile']]); }
     else if(a === 'yes' || a === 'no'){ await tmApi('chat.answer', {to:+u.dataset.u, yes:a === 'yes'}); await load(); paint(); }
-    else if(u){ const p = list.find(x => x.id === +u.dataset.u); if(p.ok){ peer = p; msgs = []; sel = reply = edit = null; shell(); await chat(); } }
-    else if(a === 'back'){ peer = null; await load(); shell(); }
-    else if(a === 'voice') await voice(e.target);
+    else if(u){ const p = list.find(x => x.id === +u.dataset.u); if(p && p.ok) location.hash = '#/chat/' + p.id; else if(p) location.hash = '#/u/' + p.id; }
+    else if(a === 'back') location.hash = '#/chat';
+    else if(a === 'profile') location.hash = '#/u/' + peer.id;
+    else if(a === 'peermenu'){ const r = el.getBoundingClientRect(); menu(r.right - 240, r.bottom + 6, [['user', 'Открыть профиль', () => location.hash = '#/u/' + peer.id], ['copy', 'Копировать ID профиля', () => copy(String(peer.id), 'ID профиля скопирован')]]); }
+    else if(a === 'go'){ if(rec || (!box.querySelector('#ycText').value.trim() && !edit)) await voice(); else submit(false); }
+    else if(a === 'silent') submit(true);
+    else if(a === 'cancel'){ if(edit){ box.querySelector('#ycText').value = getDraft(); } reply = edit = null; ctx(); grow(); }
     else if(a === 'file'){ const x = msgs.find(v => v.id === +m.dataset.m), url = await getFile(x);
-      if(/^audio\//.test(x.ftype)){ const p = new Audio(url); p.controls = true; e.target.replaceWith(p); p.play().catch(() => {}); }
+      if(/^audio\//.test(x.ftype)){ const p = new Audio(url); p.controls = true; el.replaceWith(p); p.play().catch(() => {}); }
       else { const l = document.createElement('a'); l.href = url; l.download = x.fname; l.click(); } }
-    else if(m){ sel = msgs.find(x => x.id === +m.dataset.m); ctx(); }
-    else if(a === 'send' || a === 'silent'){ const t = box.querySelector('#ycText'); if(!t.value.trim()) return;
-      const text = t.value; await chat(edit ? 'chat.edit' : 'chat.send', {text, id:edit?.id, reply:reply?.id, silent:a === 'silent'});
-      t.value = ''; t.focus(); localStorage.removeItem(draft()); edit = reply = null; ctx(); }
-    else if(a === 'reply'){ reply = sel; sel = null; ctx(); }
-    else if(a === 'edit'){ edit = sel; box.querySelector('#ycText').value = sel.text; sel = null; ctx(); }
-    else if(a === 'like' || a === 'delAll' || a === 'delMe'){ const id = sel.id; sel = null; ctx(); await chat(a === 'like' ? 'chat.react' : 'chat.delete', {id, all:a === 'delAll'}); }
-    else if(a === 'hist') alert(sel.hist);
-    else if(a === 'cancel'){ if(edit) box.querySelector('#ycText').value = localStorage.getItem(draft()) || ''; sel = reply = edit = null; ctx(); }
+    else if(m && !getSelection().toString()){ const x = msgs.find(v => v.id === +m.dataset.m); if(x && e.detail < 2) msgMenu(e.clientX + 6, e.clientY + 6, x); }
   }catch(err){ say(err); }
 });
+let showSeq = 0;
 window.ycShow = async () => {
-  if(!yngAuthed()){ box.innerHTML = '<div class="empty">Войдите в аккаунт, чтобы открыть чаты</div>'; return; }
-  box.innerHTML = '<div class="empty">Загрузка чатов… (версия 6.2.3)</div>';
-  try{ await load(); shell(); if(peer) await chat(); }catch(e){ console.error(e); box.innerHTML = `<div class="empty">Не удалось загрузить чаты.<br>Код ошибки: ${esc(e.message)}<br><br><button onclick="ycShow()">Повторить</button></div>`; }
+  if(!yngAuthed()){ box.innerHTML = `<div class="empty" style="margin-top:30vh">Войдите в аккаунт, чтобы открыть чаты<br><button type="button" class="pri" onclick="yngAccountOpen()">Войти</button><br><a href="#/">На главную</a></div>`; return; }
+  const seq = ++showSeq, id = Number(location.hash.split('/')[2]) || 0;
+  const ready = () => { if(id) return openPeer(id); peer = null; shell(); };
+  try{
+    if(me){ await ready(); await load(); paint(); return; }
+    box.innerHTML = '<div class="empty" style="margin-top:30vh">Загрузка чатов…</div>';
+    await load(); if(seq !== showSeq) return;
+    if(!mine) await loadMine().catch(e => console.error(e));
+    if(seq !== showSeq) return;
+    await ready();
+  }catch(e){ console.error(e); if(seq === showSeq) box.innerHTML = `<div class="empty" style="margin-top:30vh">Не удалось загрузить чаты.<br>${esc(ERR[e.message] || e.message)}<br><button type="button" class="pri" onclick="ycShow()">Повторить</button><br><a href="#/">На главную</a></div>`; }
 };
-if(location.hash.startsWith('#/chat')) ycShow();
-let tick = 0, lastPoll = 0, busy = false, invite = new URLSearchParams(location.search).get('friend');
+if(/^#\/chat/.test(location.hash)) ycShow();
+if(/^#\/(profile|u\/)/.test(location.hash)) ypShow();
+if(yngAuthed()) loadMine().catch(e => console.error(e));
+let lastPoll = 0, busy = false, invite = new URLSearchParams(location.search).get('friend');
 async function poll(){
   if(!yngAuthed() || busy) return;
   const gap = box.hidden || document.hidden ? 60000 : Date.now() - changed > 60000 ? 15000 : 5000;
@@ -19931,9 +20269,9 @@ async function poll(){
   lastPoll = Date.now();
   busy = true;
   try{
-    if(invite){ const key = invite; invite = null; history.replaceState(null, '', location.pathname + location.hash); await tmApi('chat.add', {key}).then(() => alert('Заявка в друзья отправлена'), say); }
+    if(invite){ const key = invite; invite = null; history.replaceState(null, '', location.pathname + location.hash); await tmApi('chat.add', {key}).then(() => note('Заявка в друзья отправлена'), say); }
     await load();
-    if(!box.hidden && !document.hidden){ if(peer){ peer = list.find(x => x.id === peer.id && x.ok) || null; if(peer) await chat(); else shell(); } paint(); }
+    if(!box.hidden && !document.hidden){ if(peer){ const p = list.find(x => x.id === peer.id && x.ok); if(p){ peer = p; await chat(); } else { peer = null; location.hash = '#/chat'; } } paint(); }
   }catch(e){} finally{ busy = false; }
 }
 setInterval(poll, 5000); poll();
