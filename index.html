@@ -19505,10 +19505,73 @@ document.addEventListener('keydown', e => {
 /* ссылка из Telegram: t.me/бот?startapp=q_КЛЮЧ */
 try{ const sp = TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param; if(sp && /^q_[A-Za-z0-9]{8}$/.test(sp) && !/#\/quiz\/k\//.test(location.hash)) location.hash = '#/quiz/k/' + sp.slice(2).toUpperCase(); }catch(e){}
 
+/* ===== Отправка файлов приложения в чат (резервная копия .json) ===== */
+let shareOk; const shareReady = new Promise(r => { shareOk = r; setTimeout(r, 4000); });
+window.yngShare = (() => {
+  const count = r => isDeck(r) ? fxNum((r.deck.slides || []).length, 'слайд', 'слайда', 'слайдов') : fxNum(info(r).w, 'слово', 'слова', 'слов');
+  const size = t => (t.R || 0) + ' × ' + (t.C || 0);
+  const fname = (title, ext) => slug(title).slice(0, 60) + ext;
+  async function list(){
+    await shareReady; await flush();
+    let tbl = []; try{ tbl = await tbAll(); }catch(e){}
+    return Object.values(DR).filter(r => !isMus(r)).map(r => ({key: 'r:' + r.id, type: fxType(r), title: r.title || 'Без названия', updated: r.updated, meta: count(r)}))
+      .concat(tbl.map(t => ({key: 't:' + t.id, type: 'table', title: t.title || 'Без названия', updated: t.updated, meta: size(t)})))
+      .sort((a, b) => b.updated - a.updated);
+  }
+  async function pack(key){
+    const id = key.slice(2); let name, data;
+    if(key[0] === 't'){
+      const t = (await tbAll()).find(x => x.id === id); if(!t) throw new Error('not_found');
+      data = Object.assign({}, t, {folder: null}); name = fname(t.title, '.yngtable.json');
+    } else {
+      const r = DR[id]; if(!r) throw new Error('not_found');
+      const media = await dkMediaOf([r]);
+      if(isDeck(r)){ data = {app: 'yng-text-deck', version: 1, exported: new Date().toISOString(), updated: r.updated, title: r.title || 'Презентация', deck: r.deck, media}; name = fname(r.title, '.yngdeck.json'); }
+      else { data = {app: 'yng-text', version: 1, exported: new Date().toISOString(), drafts: [Object.assign(recOut(r), {folder: null})], media}; name = fname(r.title, '.yng.json'); }
+    }
+    return {name, blob: new Blob([JSON.stringify(data)], {type: 'application/json'})};
+  }
+  /* разбор присланной копии: null, если это не файл приложения. Чужие данные проходят те же проверки, что и при импорте */
+  function read(text){
+    try{
+      const o = JSON.parse(text); if(!o || typeof o !== 'object' || Array.isArray(o)) return null;
+      if(o.app === 'yng-text-deck' && o.deck){
+        const deck = dkFixDeck(o.deck); if(!deck) return null;
+        return {type: 'deck', title: String(o.title || 'Презентация').slice(0, 160), prev: plain(dkSummaryHtml(deck)).slice(0, 170), updated: +o.updated || Date.parse(o.exported) || 0, meta: fxNum(deck.slides.length, 'слайд', 'слайда', 'слайдов'),
+          save: async () => { const r = await dkRestoreObj(o); if(!r) throw new Error('bad_file'); badge(); return '#/d/' + r.id; }};
+      }
+      if(o.app === 'yng-text' && Array.isArray(o.drafts) && o.drafts.length === 1){
+        const r = normBackup(o)[0]; if(!r) return null;
+        delete r.music; if(r.page === 'music') r.page = null;
+        const txt = plain(r.html);
+        return {type: r.deck ? 'deck' : 'text', title: r.title || 'Без названия', prev: txt.slice(0, 170), updated: r.updated, meta: count(r),
+          save: async () => {
+            await shareReady;
+            const n = Object.assign({}, r, {id: uid(), folder: null, pinned: false, hist: []});
+            if(o.media && typeof o.media === 'object'){ const map = await dkRestoreMedia(o.media); if(n.deck) dkRemapVideos(n.deck, map); }
+            DR[n.id] = n; await dbPut(n); badge(); return '#/d/' + n.id;
+          }};
+      }
+      const tb = o.cells && fxTblFromJson(o);
+      if(tb && tb.length) return {type: 'table', title: tb[0].title, prev: fxTblPrev(tb[0]), updated: +o.updated || 0, meta: size(tb[0]),
+        save: async () => { const t = tb[0]; t.folder = null; await tbPut(t); await fxLoadTables(); return '#/tables/' + t.id; }};
+    }catch(e){ /* не файл приложения */ }
+    return null;
+  }
+  const icon = type => fxi(FXT[type].ic);
+  const color = type => FXT[type].c;
+  /* плитка — та же разметка, что и во вкладке «Файлы» */
+  const tile = x => `<div class="fx-file" style="--tc:${color(x.type)}"><div class="fxd"><div class="fxd-in"><span class="fxd-fold"></span>
+    <div class="fxd-h"><span class="fxd-ic">${icon(x.type)}</span><span class="fxd-ty">${FXT[x.type].one}</span></div>
+    <b class="fxd-t">${esc(x.title)}</b><p class="fxd-p">${esc(x.prev) || '<em>Пустой файл</em>'}</p>
+    <div class="fxd-f"><span>${esc(fxDate(x.updated))}</span><span>${esc(x.meta)}</span></div></div></div></div>`;
+  return {list, pack, read, tile, icon, color};
+})();
+
 applyView();
 const go = () => { if(started) return; started = true; route(); };
 initStore().catch(() => {}).then(() => loadMeta().catch(() => {}).then(() => wpLoad()).then(() => bdLoad()).then(() => { bdBuild(); bdWire(); })).then(() => {
-  badge(); taskBadge(); updTrash();
+  badge(); taskBadge(); updTrash(); shareOk();
   setTag(M.tag);
   if(started){ if(cur && cur.transient && !dirty) cur = null; route(); } else go();
   checkReminders();
@@ -19754,17 +19817,41 @@ body.chat-mode{overflow:hidden}
 .yc-msgs>:first-child{margin-top:auto}
 .yc-day{align-self:center;margin:10px 0;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--bg-elev) 82%,transparent);color:var(--text-2);font-size:12.5px;font-weight:600}
 .yc-m{position:relative;align-self:flex-start;max-width:min(78%,540px);margin-top:3px;padding:7px 12px 6px;border-radius:18px;background:var(--bg-elev);box-shadow:0 1px 2px rgba(0,0,0,.12);overflow-wrap:anywhere;cursor:pointer;flex:none}
+.yc-m{padding:8px 12px;line-height:1.35}
 .yc-m.me{align-self:flex-end;background:color-mix(in srgb,var(--bub,var(--accent)) 22%,var(--bg-elev))}
 .yc-m.tail{border-bottom-left-radius:5px;margin-bottom:5px}
 .yc-m.me.tail{border-bottom-left-radius:18px;border-bottom-right-radius:5px}
-.yc-m .tx{white-space:pre-wrap;font-size:var(--msg,15px)}
-.yc-m .meta{float:right;margin:6px -2px -2px 10px;font-size:11.5px;color:var(--text-3);user-select:none;white-space:nowrap}
+.yc-m .tx{white-space:pre-wrap;font-size:var(--msg,15px);line-height:1.35}
+.yc-m .meta{float:right;position:relative;top:4px;margin:2px 0 0 10px;font-size:11.5px;line-height:16px;color:var(--text-3);user-select:none;white-space:nowrap}
 .yc-m.me .meta .yck{color:var(--accent);letter-spacing:-3px;margin-left:3px;padding-right:3px}
 .yc-m .q{display:block;margin:1px 0 4px;padding:3px 8px;border-radius:7px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:13.5px;max-height:42px;overflow:hidden}
 .yc-m .q b{display:block;color:var(--accent);font-size:13px}
-.yc-m .rxs{display:inline-flex;flex-wrap:wrap;gap:4px;margin:4px 6px 0 0;vertical-align:bottom}
-.yx .yc-m .rx{padding:1px 8px;border-radius:999px;background:var(--accent-soft);font-size:14px;line-height:22px;color:var(--text)}
+.yc-m .ft{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.yc-m .ft .meta{float:none;top:2px;margin:0 0 0 auto}
+.yc-m .rxs{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.yx .yc-m .rx{display:flex;align-items:center;gap:5px;height:30px;padding:0 4px 0 9px;border-radius:999px;background:var(--accent-soft);font-size:15px;line-height:1;color:var(--text)}
 .yx .yc-m .rx.mine{background:var(--accent);color:#fff}
+.yx .yc-m .rx .ava{width:22px;height:22px;font-size:11px}
+.yx .yc-m .rx .ava+.ava{margin-left:-12px}
+.yx .yc-m .rx:not(:has(.ava)){padding-right:9px}
+/* файл приложения в сообщении */
+.yc-m .ycf{display:block;position:relative;width:210px;max-width:100%;margin:2px 0 4px}
+.yc-m .ycf .fx-file:hover .fxd{transform:none}
+.yx .ycf .fxd-ic svg{width:15px;height:15px}
+.yx .ycf .ydl{position:absolute;top:7px;right:7px;z-index:2;background:color-mix(in srgb,var(--accent) 16%,var(--bg-elev))}
+.yc-m .ycf .fxd-p{flex:none}
+.yc-m .ycf .fxd-f{margin-top:auto}
+.ycf-wait{display:block;aspect-ratio:200/236;border-radius:18px;background:var(--bg-alt)}
+.yx .yc-m .ycf-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px;height:34px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13.5px}
+.yx .yc-m .ycf-add svg{width:17px;height:17px}
+/* выбор файла из приложения */
+.yx .ycp-list{max-height:min(46vh,420px);overflow:auto;margin:10px 0}
+.yx .ycp{display:flex;align-items:center;gap:12px;width:100%;padding:8px 6px;border-radius:14px;text-align:left}
+.yx .ycp:hover{background:var(--accent-soft)}
+.yx .ycp i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;flex:none;color:var(--tc);background:color-mix(in srgb,var(--tc) 15%,transparent)}
+.yx .ycp span{min-width:0}
+.yx .ycp b,.yx .ycp small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yx .ycp small{color:var(--text-3);font-size:12.5px}
 .yc-m .yimg{display:block;position:relative;margin:1px 0 4px}
 .yc-m .yimg img{display:block;max-width:100%;min-width:120px;min-height:60px;max-height:360px;border-radius:12px;cursor:zoom-in}
 .yx .ydl{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;background:var(--accent-soft);color:var(--accent)}
@@ -19772,7 +19859,7 @@ body.chat-mode{overflow:hidden}
 .yx .yimg .ydl{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.5);color:#fff}
 .yc-m .yfile{display:flex;align-items:center;gap:10px;margin:2px 0 4px;min-width:200px}
 .yx .yfi{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none;background:var(--accent);color:#fff}
-.yc-m .yfn{flex:1;min-width:0;text-align:left;font-weight:600;overflow-wrap:anywhere}
+.yc-m .yfn{flex:1;min-width:0;text-align:left;font-weight:600;overflow-wrap:anywhere;color:inherit;text-decoration:none}
 .yc-m .yfn b,.yc-m .yfn small{display:block}.yc-m .yfn small{font-weight:400;color:var(--text-3);font-size:12.5px}
 .yc-m audio{display:block;max-width:220px;width:100%}
 .yc-m code{font-family:var(--mono);font-size:13.5px}
@@ -19974,7 +20061,7 @@ async function tmApi(action, data){
   return j;
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ERR = {too_big:'Файл слишком большой (не больше 1 МБ)', file_limit:'Лимит файлов исчерпан', not_found:'Пользователь не найден', closed:'Пользователь не принимает заявки', limit:'Слишком часто, попробуйте позже', network:'Нет сети', auth:'Войдите в аккаунт', session:'Вход устарел — войдите снова', bad_input:'Проверьте заполненные поля', bad_action:'Сервер не обновлён: замените worker.js', no_db:'На сервере не подключена база данных', not_friends:'Вы не в друзьях'};
+const ERR = {drive_denied:'Доступ к Google Диску не выдан', drive_popup:'Браузер заблокировал окно входа. Разрешите всплывающие окна и повторите', drive_full:'На Google Диске не хватает места', drive_off:'В проекте Google не включён Google Drive API', drive_share:'Google не разрешил открыть доступ по ссылке', bad_file:'Не удалось прочитать файл', too_big:'Файл слишком большой (не больше 1 МБ)', file_limit:'Лимит файлов исчерпан', not_found:'Пользователь не найден', closed:'Пользователь не принимает заявки', limit:'Слишком часто, попробуйте позже', network:'Нет сети', auth:'Войдите в аккаунт', session:'Вход устарел — войдите снова', bad_input:'Проверьте заполненные поля', bad_action:'Сервер не обновлён: замените worker.js', no_db:'На сервере не подключена база данных', not_friends:'Вы не в друзьях'};
 
 const P = {
   back:'M19 12H5M11 6l-6 6 6 6', more:'M12 5h.01M12 12h.01M12 19h.01', menu:'M4 7h16M4 12h16M4 17h16',
@@ -19982,7 +20069,7 @@ const P = {
   gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.5-1.3.3-2.3 1.8-2.3H18a3 3 0 0 0 3-3C21 7.400 17 3 12 3zM7.5 12h.01M9.500 8h.01M14.500 8h.01',
   user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20c.8-3.800 3.800-5.500 7.500-5.500s6.700 1.700 7.500 5.500', copy:'M9 9h11v11H9zM5 15H4V4h11v1',
   trash:'M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3', link:'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1',
-  clip:'M20 11.500l-8 8a5 5 0 0 1-7-7l8.500-8.500a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400l7.800-7.800',
+  folder:'M3 6h6l2 2h10v11H3z', upload:'M12 16V5M7 10l5-5 5 5M5 20h14', clip:'M20 11.500l-8 8a5 5 0 0 1-7-7l8.500-8.500a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400l7.800-7.800',
   mic:'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5 11a7 7 0 0 0 14 0M12 18v3', send:'M4 12l16-8-6 16-3-6.500z', stop:'M7 7h10v10H7z',
   mute:'M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3zM10 20h4M3 3l18 18', reply:'M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7', heart:'M7 11v9H4v-9zM7 11l4-8a2.500 2.500 0 0 1 2.500 2.500V9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7', x:'M6 6l12 12M18 6L6 18', bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', lock:'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11', shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
   logout:'M14 4H5v16h9M10 12h11M17 8l4 4-4 4', download:'M12 4v11M7 11l5 5 5-5M5 20h14', image:'M4 5h16v14H4zM4 16l5-5 6 6M14 14l2-2 4 4M15.5 9h.01', play:'M8 5l11 7-11 7z', zoom:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4M8 11h6M11 8v6', clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'
@@ -20198,7 +20285,11 @@ function setLook(data){
   const nav = pbox.querySelector('.ys-me .ava'); if(nav) nav.outerHTML = ava(mine.id, mine.name, mine.color || 0);
   lookQueue = lookQueue.then(() => tmApi('profile.save', data)).catch(say);
 }
-const goBack = () => { if(history.length > 1) history.back(); else location.hash = '#/'; };
+/* «назад» из профиля ведёт туда, откуда в него вошли, а не в настройки */
+const isProfilePage = h => /^#\/(profile|settings|u\/)/.test(h);
+let returnTo = isProfilePage(location.hash) ? '#/' : location.hash || '#/';
+addEventListener('hashchange', e => { const old = new URL(e.oldURL).hash; if(!isProfilePage(old)) returnTo = old || '#/'; });
+const goBack = () => location.replace(returnTo);
 const copyId = id => copy(String(id), 'ID профиля скопирован');
 pbox.addEventListener('change', e => {
   if(e.target.id === 'ypFile'){ const f = e.target.files[0]; e.target.value = ''; if(f) setPhoto(f).catch(say); return; }
@@ -20232,7 +20323,7 @@ pbox.addEventListener('click', e => {
   const el = e.target.closest('[data-a]'); if(!el) return;
   const a = el.dataset.a, pick = () => pbox.querySelector('#ypFile').click();
   if(a === 'back') goBack();
-  else if(a === 'setback'){ const sub = location.hash.split('/')[2]; location.hash = sub && !wide() && mine ? '#/settings' : mine ? '#/profile' : '#/'; }
+  else if(a === 'setback'){ const sub = location.hash.split('/')[2]; location.replace(sub && !wide() && mine ? '#/settings' : mine ? '#/profile' : returnTo); }
   else if(a === 'photo') pick();
   else if(a === 'nophoto') save({avatar: ''}).catch(say);
   else if(a === 'edit') location.hash = '#/settings/info';
@@ -20265,11 +20356,176 @@ function getFile(m){
   return files.get(m.id);
 }
 const dlBtn = `<button type="button" class="ydl" data-a="download" title="Скачать" aria-label="Скачать файл">${ico('download')}</button>`;
+/* файлы приложения: резервная копия .json показывается плиткой, как во вкладке «Файлы» */
+const docs = new Map(), added = new Map();
+/* ===== Большие файлы: загрузка в Google Диск пользователя и отправка ссылки ===== */
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file'; /* доступ только к файлам, созданным приложением */
+const DRIVE_MSG = /^📎 (.+) · ([\d.,]+ [КМГ]?Б)\n(https:\/\/(?:drive|docs)\.google\.com\/[^\s"<>]+)$/;
+const sizeText = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' ГБ' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' МБ' : Math.ceil(n / 1e3) + ' КБ';
+let driveReady = null, driveToken = null;
+/* id клиента берём из worker (тот же, что для «Входа через Google»), библиотеку Google грузим заранее: окно входа открывается только прямо из нажатия */
+function driveInit(){
+  return driveReady || (driveReady = (async () => {
+    const id = (await tmApi('auth.config')).google; if(!id) return '';
+    if(!window.google?.accounts?.oauth2) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.onload = ok; sc.onerror = () => { sc.remove(); no(new Error('network')); }; document.head.appendChild(sc); });
+    return id;
+  })().catch(e => { driveReady = null; throw e; }));
+}
+function driveAuth(clientId){
+  if(driveToken && driveToken.until > Date.now() && driveToken.user === me) return Promise.resolve(driveToken.value);
+  return new Promise((ok, no) => {
+    google.accounts.oauth2.initTokenClient({client_id: clientId, scope: DRIVE_SCOPE,
+      callback: r => {
+        if(!r.access_token || !google.accounts.oauth2.hasGrantedAllScopes(r, DRIVE_SCOPE)) return no(new Error('drive_denied'));
+        driveToken = {value: r.access_token, until: Date.now() + (r.expires_in - 120) * 1000, user: me}; ok(r.access_token);
+      },
+      error_callback: e => no(new Error(e && e.type === 'popup_failed_to_open' ? 'drive_popup' : 'drive_denied'))
+    }).requestAccessToken();
+  });
+}
+async function driveFail(r){
+  const t = await r.text().catch(() => ''); console.error('drive', r.status, t);
+  if(r.status === 401) driveToken = null;
+  throw new Error(/storageQuotaExceeded/.test(t) ? 'drive_full' : /accessNotConfigured|SERVICE_DISABLED/.test(t) ? 'drive_off' : 'drive_fail');
+}
+async function driveUpload(token, blob, name, progress, signal){
+  const auth = {Authorization: 'Bearer ' + token}, type = blob.type || 'application/octet-stream', api = 'https://www.googleapis.com/drive/v3/files';
+  const start = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,webContentLink', {method: 'POST', signal,
+    headers: {...auth, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': type}, body: JSON.stringify({name})});
+  if(!start.ok) await driveFail(start);
+  const session = start.headers.get('Location'); if(!session) throw new Error('drive_fail');
+  const res = await new Promise((ok, no) => { /* XHR ради полосы загрузки */
+    const x = new XMLHttpRequest(); x.open('PUT', session); x.setRequestHeader('Content-Type', type);
+    x.upload.onprogress = e => { if(e.lengthComputable) progress(e.loaded / e.total); };
+    x.onload = () => ok(new Response(x.responseText, {status: x.status})); x.onerror = () => no(new Error('network')); x.onabort = () => no(new Error('cancelled'));
+    signal.addEventListener('abort', () => x.abort()); x.send(blob);
+  });
+  if(!res.ok) await driveFail(res);
+  const file = await res.json();
+  try{
+    const share = await fetch(`${api}/${file.id}/permissions`, {method: 'POST', signal, headers: {...auth, 'Content-Type': 'application/json'}, body: JSON.stringify({role: 'reader', type: 'anyone'})});
+    if(!share.ok){ console.error('drive share', share.status, await share.text()); throw new Error('drive_share'); }
+  }catch(e){ fetch(`${api}/${file.id}`, {method: 'DELETE', headers: auth}).catch(() => {}); throw e; } /* без доступа ссылка бесполезна */
+  return file.webContentLink || 'https://drive.google.com/uc?export=download&id=' + file.id;
+}
+async function sendLink(to, name, size, link){
+  await tmApi('chat.send', {to, text: `📎 ${name.replace(/\s+/g, ' ').slice(0, 120)} · ${sizeText(size)}\n${link}`});
+  if(peer && peer.id === to) await chat();
+}
+/* окно «файл больше 1 МБ» */
+async function offerDrive(blob, name, to){
+  const who = list.find(u => u.id === to)?.name || '';
+  const head = `<h3>Файл больше 1 МБ</h3><p class="ys-hint" style="overflow-wrap:anywhere">«${esc(name)}» — ${sizeText(blob.size)}. Получатель: ${esc(who)}.</p>`;
+  const ov = sheet(`${head}<p class="ys-hint">Проверяем Google Диск…</p><div class="row"><button type="button" data-close>Отмена</button></div>`);
+  const inTg = TG && /^(ios|android|android_x|macos|tdesktop)$/.test(TG.platform);
+  let clientId = '';
+  if(!inTg) try{ clientId = await driveInit(); }catch(e){ console.error(e); }
+  if(!ov.isConnected) return;
+  const boxEl = ov.querySelector('.yd-box');
+  if(!clientId){
+    /* вход в Google здесь недоступен — пользователь загружает файл сам и вставляет ссылку */
+    boxEl.innerHTML = `${head}<p class="ys-hint">${inTg ? 'Внутри Telegram войти в Google нельзя.' : 'Вход в Google сейчас недоступен.'} Сохраните файл, загрузите его в Google Диск, откройте доступ «Всем, у кого есть ссылка» и вставьте ссылку сюда.</p>
+      <button type="button" class="ys-btn wide" data-save>${ico('download')}Сохранить файл</button>
+      <form><input class="in" name="link" type="url" placeholder="https://drive.google.com/…" aria-label="Ссылка на файл" autocomplete="off" required><div class="row"><button type="button" data-close>Отмена</button><button class="pri">Отправить ссылку</button></div></form>`;
+    boxEl.querySelector('[data-save]').onclick = () => yngSave(blob, name).catch(say);
+    boxEl.querySelector('form').onsubmit = async e => {
+      e.preventDefault(); const link = e.target.link.value.trim();
+      if(!/^https:\/\/(drive|docs)\.google\.com\/[^\s"<>]+$/.test(link)) return note('Нужна ссылка на Google Диск');
+      try{ await sendLink(to, name, blob.size, link); ov.remove(); }catch(err){ say(err); }
+    };
+    return;
+  }
+  boxEl.innerHTML = `${head}<p class="ys-hint">Загрузим его в ваш Google Диск и отправим ссылку. Скачать файл сможет любой, у кого есть эта ссылка.</p>
+    <progress max="1" value="0" hidden style="width:100%"></progress><p class="ys-hint" data-status role="status"></p>
+    <div class="row"><button type="button" data-close>Отмена</button><button type="button" class="pri" data-go>Отправить</button></div>`;
+  const go = boxEl.querySelector('[data-go]'), bar = boxEl.querySelector('progress'), status = boxEl.querySelector('[data-status]');
+  go.onclick = async () => {
+    const stop = new AbortController(), watch = new MutationObserver(() => { if(!ov.isConnected) stop.abort(); });
+    watch.observe(document.body, {childList: true});
+    go.disabled = true; status.textContent = 'Войдите в Google в открывшемся окне…';
+    let link = '';
+    try{
+      const token = await driveAuth(clientId);
+      if(!ov.isConnected) return;
+      bar.hidden = false; bar.value = 0; status.textContent = 'Загружаем…';
+      link = await driveUpload(token, blob, name, v => { bar.value = v; status.textContent = `Загружаем… ${Math.round(v * 100)}%`; }, stop.signal);
+      if(stop.signal.aborted) return;
+      status.textContent = 'Отправляем ссылку…';
+      await sendLink(to, name, blob.size, link);
+      ov.remove(); note('Ссылка отправлена');
+    }catch(err){
+      if(stop.signal.aborted) return;
+      console.error(err); bar.hidden = true; go.disabled = false;
+      status.textContent = ERR[err.message] || 'Не удалось загрузить файл. Проверьте сеть и повторите.';
+      if(link){ status.textContent = 'Файл загружен, но сообщение не ушло.'; go.textContent = 'Отправить ещё раз';
+        go.onclick = async () => { try{ await sendLink(to, name, blob.size, link); ov.remove(); }catch(e){ say(e); } }; }
+    }finally{ watch.disconnect(); }
+  };
+}
+function driveHtml(m){
+  const d = !m.fname && DRIVE_MSG.exec(m.text); if(!d) return '';
+  const [, name, size, link] = d;
+  return `<span class="yfile"><a class="yfi" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Скачать ${esc(name)}">${ico('download')}</a><a class="yfn" href="${esc(link)}" target="_blank" rel="noopener"><b>${esc(name)}</b><small>${esc(size)} · Google Диск</small></a></span>`;
+}
+const isDoc = m => !!m.fname && /\.json$/i.test(m.fname);
+const pretty = t => String(t).replace(/^(📎 .+?) · [\d.,]+ [КМГ]?Б\nhttps:[\s\S]*$/, '$1').replace(/^📎 (.+?)\.(yng|yngdeck|yngtable)\.json$/, (_, n, k) => ({yng: '📄 ', yngdeck: '📽 ', yngtable: '📊 '})[k] + n);
+function docHtml(m){
+  const x = docs.get(m.id);
+  const mineBtn = m.sender === me ? '' : `<button type="button" class="ycf-add" data-a="addmine">${ico('folder')}${added.has(m.id) ? 'Открыть' : 'Добавить в «Файлы»'}</button>`;
+  return `<span class="ycf" data-doc="${m.id}">${x ? window.yngShare.tile(x) + dlBtn + mineBtn : '<span class="ycf-wait" aria-label="Загрузка файла"></span>'}</span>`;
+}
+async function loadDoc(m){
+  if(!docs.has(m.id)){
+    const url = await getFile(m), x = window.yngShare.read(await (await fetch(url)).text());
+    docs.set(m.id, x);
+  }
+}
+/* подгрузка плиток: меняем только сам блок, чтобы не сбивать прокрутку */
+function fillDocs(body, bottom){
+  body.querySelectorAll('.ycf-wait').forEach(w => {
+    const m = msgs.find(x => x.id === +w.closest('[data-doc]').dataset.doc); if(!m) return;
+    loadDoc(m).then(() => { const el = body.querySelector(`[data-doc="${m.id}"]`); if(!el) return; el.outerHTML = docs.get(m.id) ? docHtml(m) : fileRowHtml(m); bottom(); })
+      .catch(e => { console.error(e); const el = body.querySelector(`[data-doc="${m.id}"]`); if(el) el.outerHTML = fileRowHtml(m); });
+  });
+}
+async function addMine(m){
+  if(added.has(m.id)){ location.hash = added.get(m.id); return; }
+  await loadDoc(m); const x = docs.get(m.id); if(!x) throw new Error('bad_file');
+  const job = x.save(); added.set(m.id, '#/files');   /* от повторного нажатия, пока идёт сохранение */
+  try{ added.set(m.id, await job); }catch(e){ added.delete(m.id); throw e; }
+  const b = box.querySelector(`[data-doc="${m.id}"] .ycf-add`); if(b) b.innerHTML = ico('folder') + 'Открыть';
+  note('Файл добавлен в «Файлы»');
+}
+/* «скрепка»: файл из приложения или с устройства */
+async function pickApp(){
+  const to = peer.id, items = await window.yngShare.list();
+  if(!peer || peer.id !== to) return;
+  const ov = sheet(`<h3>Отправить из приложения</h3>${items.length ? '<input class="in" type="search" placeholder="Поиск" aria-label="Поиск по файлам" autocomplete="off">' : ''}<div class="ycp-list"></div><p class="ys-hint">Файл уйдёт резервной копией .json. Больше 1 МБ — через ваш Google Диск.</p><div class="row"><button type="button" data-close>Отмена</button></div>`);
+  const el = ov.querySelector('.ycp-list'), q = ov.querySelector('input');
+  const draw = () => {
+    const f = q ? q.value.trim().toLowerCase() : '';
+    el.innerHTML = items.filter(x => x.title.toLowerCase().includes(f)).map(x => `<button type="button" class="ycp" data-key="${esc(x.key)}" style="--tc:${window.yngShare.color(x.type)}"><i>${window.yngShare.icon(x.type)}</i><span><b>${esc(x.title)}</b><small>${new Date(x.updated).toLocaleDateString('ru-RU')} · ${esc(x.meta)}</small></span></button>`).join('')
+      || `<p class="ys-hint">${items.length ? 'Ничего не найдено' : 'Во вкладке «Файлы» пока пусто'}</p>`;
+  };
+  draw(); if(q) q.addEventListener('input', draw);
+  el.addEventListener('click', async e => {
+    const b = e.target.closest('[data-key]'); if(!b) return;
+    ov.remove();
+    try{
+      const f = await window.yngShare.pack(b.dataset.key);
+      if(!peer || peer.id !== to) return;
+      if(f.blob.size <= 1e6) note('Отправляем файл…');
+      if(await sendFile(f.blob, f.name)) note('Файл отправлен');
+    }catch(err){ say(err); }
+  });
+}
+const fileRowHtml = m => `<span class="yfile"><button type="button" class="yfi" data-a="download" aria-label="Скачать">${ico('download')}</button><button type="button" class="yfn" data-a="download"><b>${esc(m.fname)}</b><small>Скачать файл</small></button></span>`;
 function fileHtml(m){
   if(!m.fname) return '';
+  if(isDoc(m)) return docs.has(m.id) && !docs.get(m.id) ? fileRowHtml(m) : docHtml(m);
   if(/^image\//.test(m.ftype)) return `<span class="yimg"><img data-img="${m.id}" data-a="view" alt="${esc(m.fname)}">${dlBtn}</span>`;
   if(/^audio\//.test(m.ftype)) return `<span class="yfile"><button type="button" class="yfi" data-a="play" aria-label="Слушать">${ico('play')}</button><span class="yfn">${esc(m.fname)}</span>${dlBtn}</span>`;
-  return `<span class="yfile"><button type="button" class="yfi" data-a="download" aria-label="Скачать">${ico('download')}</button><button type="button" class="yfn" data-a="download"><b>${esc(m.fname)}</b><small>Скачать файл</small></button></span>`;
+  return fileRowHtml(m);
 }
 const EXT = {'audio/webm':'.webm', 'audio/mp4':'.m4a', 'audio/ogg':'.ogg', 'audio/mpeg':'.mp3', 'audio/wav':'.wav'};
 async function download(m){
@@ -20306,21 +20562,25 @@ function viewer(id){
 function reactions(m){
   if(!m.react) return '';
   let r; try{ r = m.react[0] === '{' ? JSON.parse(m.react) : {0: m.react}; }catch(e){ return ''; }
-  const all = {}; Object.entries(r).forEach(([u, x]) => { const o = all[x] || (all[x] = {n: 0, mine: false}); o.n++; if(+u === me) o.mine = true; });
-  return '<span class="rxs">' + Object.entries(all).map(([x, o]) => `<button type="button" class="rx ${o.mine ? 'mine' : ''}" data-r="${esc(x)}">${esc(x)}${o.n > 1 ? ' ' + o.n : ''}</button>`).join('') + '</span>';
+  const all = {}; Object.entries(r).forEach(([u, x]) => { (all[x] || (all[x] = [])).push(+u); });
+  const who = u => u === me && mine ? ava(mine.id, mine.name, mine.color || 0) : peer && u === peer.id ? ava(peer.id, peer.name) : '';
+  return '<span class="rxs">' + Object.entries(all).map(([x, us]) => `<button type="button" class="rx ${us.includes(me) ? 'mine' : ''}" data-r="${esc(x)}" aria-label="Реакция ${esc(x)}">${esc(x)}${us.map(who).join('')}</button>`).join('') + '</span>';
 }
 const myReaction = m => { try{ return JSON.parse(m.react)[me]; }catch(e){ return ''; } };
 const react = (id, emoji) => chat('chat.react', {id, emoji});
 async function sendFile(blob, name){
+  const to = peer.id;
   if(/^image\/(jpeg|png|webp)$/.test(blob.type)){
     const img = await createImageBitmap(blob), k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
     c.width = img.width * k; c.height = img.height * k;
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
     blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .8)); name = name.replace(/\.\w+$/, '') + '.jpg';
   }
-  if(blob.size > 1e6) throw new Error('too_big');
+  if(blob.size > 1e6){ await offerDrive(blob, name, to); return false; }
   const url = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
+  if(!peer || peer.id !== to) return false;
   await chat('chat.send', {file:{name, type:(blob.type.split(';')[0]) || 'application/octet-stream', data:url.slice(url.indexOf(',') + 1)}});
+  return true;
 }
 async function voice(){
   if(rec) return rec.stop();
@@ -20339,7 +20599,7 @@ async function loadPhotos(){
   if(!need.length) return;
   const j = await tmApi('profile.avatars', {ids: need});
   j.list.forEach(p => photos.set(p.id, {av: p.av, url: p.avatar || ''}));
-  lastList = ''; paintList(); paintHead(true);
+  lastList = ''; paint(); paintHead(true);
 }
 async function load(){
   const j = await tmApi('chat.list', {visible: !document.hidden}); list = j.list;
@@ -20357,7 +20617,7 @@ function shell(){
       <button type="button" class="ib" data-a="peermenu" aria-label="Меню чата">${ico('more')}</button></div>
     <div class="yc-scroll yc-msgs" id="ycBody"><div class="empty">Загрузка…</div></div>
     <div class="yc-ctx" id="ycCtx" hidden></div>
-    <div class="yc-compose"><div class="yc-box"><label class="ib" title="Файл до 1 МБ">${ico('clip')}<input type="file" id="ycFile" hidden></label><textarea id="ycText" rows="1" placeholder="Сообщение" maxlength="4000" aria-label="Сообщение"></textarea><button type="button" class="ib" data-a="silent" id="ycSilent" title="Отправить без звука в Telegram" aria-label="Отправить без звука" hidden>${ico('mute')}</button></div><button type="button" class="go" data-a="go" id="ycGo"></button></div>`
+    <div class="yc-compose"><div class="yc-box"><button type="button" class="ib" data-a="attach" title="Прикрепить файл" aria-label="Прикрепить файл">${ico('clip')}</button><input type="file" id="ycFile" hidden><textarea id="ycText" rows="1" placeholder="Сообщение" maxlength="4000" aria-label="Сообщение"></textarea><button type="button" class="ib" data-a="silent" id="ycSilent" title="Отправить без звука в Telegram" aria-label="Отправить без звука" hidden>${ico('mute')}</button></div><button type="button" class="go" data-a="go" id="ycGo"></button></div>`
     : '<div class="empty">Выберите чат, чтобы начать переписку</div>';
   box.innerHTML = `<div class="yc ${peer ? 'open' : ''}"><div class="yc-list">
     <div class="yc-top"><button type="button" class="ib" data-a="drawer" aria-label="Открыть меню">${ico('menu')}</button><input class="yc-search" id="ycFind" type="search" placeholder="Поиск" autocomplete="off" aria-label="Поиск по чатам" value="${esc(find)}">
@@ -20387,28 +20647,31 @@ function paintList(){
     .sort((a, b) => ((b.last && b.last.ts) || 0) - ((a.last && a.last.ts) || 0) || a.name.localeCompare(b.name, 'ru'));
   el.innerHTML = rows.map(u => {
     const l = u.last, my = l && l.sender === me;
-    const sub = !u.ok ? (u.sender === me ? 'заявка отправлена' : 'хочет добавить вас') : l ? (my ? 'Вы: ' : '') + l.text.replace(/\|\|.+?\|\|/g, '▒▒▒') : 'Пока нет сообщений';
+    const sub = !u.ok ? (u.sender === me ? 'заявка отправлена' : 'хочет добавить вас') : l ? (my ? 'Вы: ' : '') + pretty(l.text).replace(/\|\|.+?\|\|/g, '▒▒▒') : 'Пока нет сообщений';
     const dot = u.ok && presence(u) && (presence(u) === 'в сети' || u.status === 'busy' || u.status === 'away') ? `<i class="${u.status}"></i>` : '';
     return `<div class="yc-row ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}" tabindex="0"><span class="yc-dotw">${ava(u.id, u.name)}${dot}</span><div class="mid">
       <div class="l1"><b>${esc(u.name)}</b>${u.ok && l ? `${my ? `<span class="yck">${l.id <= u.peer_read ? '✓✓' : '✓'}</span>` : ''}<time>${short(l.ts)}</time>` : ''}</div>
       <div class="l2"><span class="sub">${esc(sub)}</span>${u.ok && u.unread ? `<span class="n">${u.unread}</span>` : ''}${u.ok ? '' : `<span class="acts">${u.sender !== me ? '<button type="button" data-a="yes">Принять</button>' : ''}<button type="button" data-a="no" aria-label="Отклонить">✕</button></span>`}</div></div></div>`;
   }).join('') || `<div class="empty">${f ? 'Ничего не найдено<br><button type="button" class="pri" data-a="addfound">Добавить «' + esc(find.trim()) + '»</button>' : tab === 'req' ? 'Новых заявок нет' : 'Здесь появятся ваши чаты<br><button type="button" class="pri" data-a="add">Добавить друга</button>'}</div>`;
 }
+/* с реакцией — отдельная строка под текстом: реакции слева, время справа */
+const foot = (rx, meta) => rx ? `<span class="ft">${rx}${meta}</span>` : meta;
 function paint(){
   paintList(); paintHead();
   const body = box.querySelector('#ycBody'); if(!body || !peer || opened !== peer.id) return;
-  const key = JSON.stringify([msgs, read]); if(key === lastMsgs) return;
+  const key = JSON.stringify([msgs, read, photos.get(me)?.av, photos.get(peer.id)?.av]); if(key === lastMsgs) return;
   const first = !lastMsgs; lastMsgs = key;
   const down = first || body.scrollHeight - body.scrollTop - body.clientHeight < 80;
   let day = '';
   body.innerHTML = msgs.map((m, i) => {
     const r = msgs.find(x => x.id === m.reply), my = m.sender === me, d = new Date(m.ts).toLocaleDateString('ru', {day:'numeric', month:'long'}), sep = d === day ? '' : `<div class="yc-day">${day = d}</div>`;
     const next = msgs[i + 1], tail = !next || next.sender !== m.sender || new Date(next.ts).toDateString() !== new Date(m.ts).toDateString();
-    const text = m.fname && m.text === '📎 ' + m.fname ? '' : fmt(m.text);
-    return `${sep}<div class="yc-m ${my ? 'me' : ''} ${tail ? 'tail' : ''}" data-m="${m.id}">${r ? `<span class="q"><b>${esc(r.sender === me ? 'Вы' : peer.name)}</b>${esc(r.text.slice(0, 80))}</span>` : ''}${fileHtml(m)}<span class="tx">${text}</span>${reactions(m)}<span class="meta">${m.edited ? 'изменено ' : ''}${hm(m.ts)}${my ? `<span class="yck">${m.id <= read ? '✓✓' : '✓'}</span>` : ''}</span></div>`;
+    const drive = driveHtml(m), text = drive || (m.fname && m.text === '📎 ' + m.fname) ? '' : fmt(m.text);
+    return `${sep}<div class="yc-m ${my ? 'me' : ''} ${tail ? 'tail' : ''}" data-m="${m.id}">${r ? `<span class="q"><b>${esc(r.sender === me ? 'Вы' : peer.name)}</b>${esc(pretty(r.text).slice(0, 80))}</span>` : ''}${fileHtml(m)}${drive}<span class="tx">${text}</span>${foot(reactions(m), `<span class="meta">${m.edited ? 'изменено ' : ''}${hm(m.ts)}${my ? `<span class="yck">${m.id <= read ? '✓✓' : '✓'}</span>` : ''}</span>`)}</div>`;
   }).join('') || '<div class="empty">Сообщений пока нет. Напишите первым.</div>';
   const bottom = () => { if(down) body.scrollTop = body.scrollHeight; };
   body.querySelectorAll('[data-img]').forEach(img => getFile(msgs.find(x => x.id === +img.dataset.img)).then(u => { img.onload = bottom; img.src = u; }).catch(() => {}));
+  fillDocs(body, bottom);
   bottom();
 }
 async function chat(action, data){
@@ -20425,7 +20688,7 @@ function goIcon(){
 function grow(){ const t = box.querySelector('#ycText'); if(!t) return; t.style.height = '44px'; t.style.height = Math.min(140, t.scrollHeight) + 'px'; goIcon(); }
 function ctx(){
   const c = box.querySelector('#ycCtx'); if(!c) return; c.hidden = !reply && !edit;
-  if(!c.hidden) c.innerHTML = `${ico(edit ? 'edit' : 'reply')}<div><b>${edit ? 'Редактирование' : esc(reply.sender === me ? 'Вы' : peer.name)}</b>${esc((edit || reply).text.slice(0, 80))}</div><button type="button" class="ib" data-a="cancel" aria-label="Отменить">${ico('x')}</button>`;
+  if(!c.hidden) c.innerHTML = `${ico(edit ? 'edit' : 'reply')}<div><b>${edit ? 'Редактирование' : esc(reply.sender === me ? 'Вы' : peer.name)}</b>${esc(pretty((edit || reply).text).slice(0, 80))}</div><button type="button" class="ib" data-a="cancel" aria-label="Отменить">${ico('x')}</button>`;
   goIcon();
 }
 async function send(silent){
@@ -20442,6 +20705,7 @@ function msgMenu(x, y, m){
   menu(x, y, [
     ['reply', 'Ответить', () => { reply = m; edit = null; ctx(); box.querySelector('#ycText').focus(); }],
     ...(m.fname ? [['download', 'Скачать', () => download(m)]] : []),
+    ...(isDoc(m) && docs.get(m.id) ? [['folder', added.has(m.id) ? 'Открыть в «Файлах»' : 'Добавить в «Файлы»', () => addMine(m)]] : []),
     ...(m.fname && /^image\//.test(m.ftype) ? [['image', 'Открыть фото', () => viewer(m.id)]] : []),
     ...(m.fname && m.text === '📎 ' + m.fname ? [] : [['copy', 'Копировать текст', () => copy(m.text, 'Скопировано')]]),
     ...(my ? [['edit', 'Изменить', () => { edit = m; reply = null; box.querySelector('#ycText').value = m.text; ctx(); grow(); box.querySelector('#ycText').focus(); }]] : []),
@@ -20531,6 +20795,8 @@ box.addEventListener('click', async e => {
     else if(a === 'peermenu'){ const r = el.getBoundingClientRect(); menu(r.right - 240, r.bottom + 6, [['user', 'Открыть профиль', () => location.hash = '#/u/' + peer.id], ['image', 'Фон и вид чата', () => chatLook()], ['copy', 'Копировать ID профиля', () => copy(String(peer.id), 'ID профиля скопирован')], ['trash', 'Удалить чат', () => deleteChat(peer), 'red']]); }
     else if(a === 'go'){ if(rec || (!box.querySelector('#ycText').value.trim() && !edit)) await voice(); else submit(false); }
     else if(a === 'silent') submit(true);
+    else if(a === 'attach'){ const r = el.getBoundingClientRect(); menu(r.left, r.top - 110, [['folder', 'Из приложения', pickApp], ['upload', 'С устройства', () => box.querySelector('#ycFile').click()]]); }
+    else if(a === 'addmine') await addMine(msgs.find(v => v.id === +m.dataset.m));
     else if(a === 'cancel'){ if(edit){ box.querySelector('#ycText').value = getDraft(); } reply = edit = null; ctx(); grow(); }
     else if(a === 'view') viewer(+m.dataset.m);
     else if(a === 'download') await download(msgs.find(v => v.id === +m.dataset.m));
