@@ -5103,6 +5103,7 @@ const FPAT = {
   incognito:["Инкогнито","<path d=\"M21 17.5C21 19.433 19.433 21 17.5 21C15.567 21 14 19.433 14 17.5C14 15.567 15.567 14 17.5 14C19.433 14 21 15.567 21 17.5Z\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2 11H22\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M4 11L4.6138 8.54479C5.15947 6.36211 5.43231 5.27077 6.24609 4.63538C7.05988 4 8.1848 4 10.4347 4H13.5653C15.8152 4 16.9401 4 17.7539 4.63538C18.5677 5.27077 18.8405 6.36211 19.3862 8.54479L20 11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M10 17.5C10 19.433 8.433 21 6.5 21C4.567 21 3 19.433 3 17.5C3 15.567 4.567 14 6.5 14C8.433 14 10 15.567 10 17.5Z\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 17.4999L10.6584 17.1707C11.5029 16.7484 12.4971 16.7484 13.3416 17.1707L14 17.4999\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"],
   square:["Квадрат","<path d=\"M9.78272 3.49965C11.2037 2.83345 12.7962 2.83345 14.2172 3.49965L20.9084 6.63664C22.3639 7.31899 22.3639 9.68105 20.9084 10.3634L14.2173 13.5004C12.7963 14.1665 11.2038 14.1665 9.78281 13.5004L3.0916 10.3634C1.63613 9.68101 1.63614 7.31895 3.0916 6.63659L9.78272 3.49965Z\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2 8.5V14\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M19 11.5V16.6254C19 17.6334 18.4965 18.5772 17.6147 19.0656C16.1463 19.8787 13.796 21 12 21C10.204 21 7.8537 19.8787 6.38533 19.0656C5.5035 18.5772 5 17.6334 5 16.6254V11.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"]
 };
+window.YNG_FPAT = FPAT;
 const fpKey = k => FPAT[k] ? k : '';
 const patIco = k => FPAT[k] ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' + FPAT[k][1] + '</svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M6.7 17.3l10.6-10.6"/></svg>';
 /* x, y, размер, поворот, прозрачность — одна плитка 150×88, дальше она тиражируется */
@@ -16304,7 +16305,7 @@ async function route(){
   await flush();
   if(seg[0] === 'd' && DR[seg[1]] && isDeck(DR[seg[1]])){ seg = ['deck', seg[1]]; try{ history.replaceState(null, '', '#/deck/' + seg[1]); }catch(e){} }
   if(seg[0] === 'slides' || (seg[0] === 'tables' && !seg[1])){ seg = ['files']; try{ history.replaceState(null, '', '#/files'); }catch(e){} }
-  const name = ({files: 'files', tasks: 'tasks', cal: 'cal', board: 'board', slides: 'slides', deck: 'deck', teams: 'teams', chat: 'chat', tables: 'tables', quiz: 'quiz', profile: 'profile', u: 'profile', d: 'ed', edit: 'ed'})[seg[0]] || 'home';
+  const name = ({files: 'files', tasks: 'tasks', cal: 'cal', board: 'board', slides: 'slides', deck: 'deck', teams: 'teams', chat: 'chat', tables: 'tables', quiz: 'quiz', profile: 'profile', u: 'profile', settings: 'profile', d: 'ed', edit: 'ed'})[seg[0]] || 'home';
   const changedView = prevView !== name;
   if(prevView === 'board' && name !== 'board') bdLeave();
   if(prevView === 'deck' && name !== 'deck') dkLeave();
@@ -19579,36 +19580,38 @@ setTimeout(go, 2500);
   const toastErr = t => { const el = document.querySelector('.acc-err'); if(el) el.textContent = t; };
   window.yngAccountRefresh = paint;
 
-  let ov = null, mode = 'login', cfg = null, gsi = null;
-  const close = () => { if(ov){ ov.remove(); ov = null; } };
-  const field = (n, label, type, ac) => '<label>' + label + '<input class="qz-in" name="' + n + '" type="' + type + '" autocomplete="' + ac + '" autocapitalize="off" spellcheck="false"' + (n === 'login' ? ' maxlength="32"' : '') + '></label>';
-  const btn = (t, cls) => '<button type="submit" class="btn small wide ' + (cls || '') + '">' + t + '</button>';
-  const link = (m, t) => '<button type="button" class="btn small neutral wide" data-mode="' + m + '">' + t + '</button>';
-  const codeBlock = () => '<p class="acc-note">1. Откройте <a href="https://t.me/' + BOT + '?start=code" target="_blank" rel="noopener">бота @' + BOT + '</a> и отправьте /code.<br>2. Введите полученный код.</p>' + field('code', 'Код из бота', 'text', 'one-time-code');
+  let ov = null, mode = 'login', cfg = null, gsi = null, root = null;
+  const field = (n, label, type, ac) => '<label class="ys-f"><span>' + label + '</span><span class="ys-inw"><input name="' + n + '" type="' + type + '" autocomplete="' + ac + '" autocapitalize="off" spellcheck="false"' + (n === 'login' ? ' maxlength="32"' : '') + '>' + (type === 'password' ? '<button type="button" class="ys-eye" data-eye aria-label="Показать пароль">Показать</button>' : '') + '</span></label>';
+  const btn = (t, cls) => '<button type="submit" class="ys-save ' + (cls || '') + '">' + t + '</button>';
+  const link = (m, t) => '<button type="button" class="ys-link" data-mode="' + m + '">' + t + '</button>';
+  const codeBlock = () => '<ol class="ys-steps"><li>Откройте <a href="https://t.me/' + BOT + '?start=code" target="_blank" rel="noopener">бота @' + BOT + '</a> и отправьте /code</li><li>Введите полученный код</li></ol>' + field('code', 'Код из бота', 'text', 'one-time-code');
+  const way = (key, icon, title, state, ok, body) => '<details class="ys-way" data-way="' + key + '"><summary><i class="ys-i ys-w-' + key + '">' + icon + '</i><span><b>' + title + '</b><small>' + state + '</small></span>' + (ok ? '<em class="ys-ok">✓</em>' : '<em>›</em>') + '</summary><div class="ys-way-b">' + body + '</div></details>';
 
   function view(){
-    const a = yngAcc(), tg = inTg();
+    if(!root || !root.isConnected) return;
+    const a = yngAcc(), tg = inTg(), logged = a && yngAuthed();
     let h = '';
-    if(a && mode !== 'login' && mode !== 'register'){
-      h = '<h3>' + esc(a.name) + '</h3><p class="sub">' + (a.login ? 'Логин: ' + esc(a.login) : 'Логин ещё не задан') + '</p>';
-      h += '<div class="acc-sec"><b>Telegram</b>' + (a.tg ? '<p class="acc-note">Привязан' + (a.tgUsername ? ' — @' + esc(a.tgUsername) : '') + '</p>'
-        : '<form data-f="tg">' + (tg ? '' : codeBlock()) + btn('Привязать Telegram') + '</form>') + '</div>';
-      h += '<div class="acc-sec"><b>Google</b>' + (a.google ? '<p class="acc-note">' + esc(a.google) + '</p>' : tg ? '<p class="acc-note">Привязать Google можно на сайте в обычном браузере.</p>' : '<div class="acc-g" data-g="link"></div>') + '</div>';
-      h += '<div class="acc-sec"><b>' + (a.hasPass ? 'Сменить пароль' : 'Задать логин и пароль') + '</b><form data-f="password">' +
-        (a.hasPass ? field('old', 'Текущий пароль', 'password', 'current-password') : field('login', 'Логин', 'text', 'username')) +
-        field('password', 'Новый пароль', 'password', 'new-password') + btn('Сохранить', 'neutral') + '</form></div>';
-      if(yngSes()) h += '<div class="acc-sec"><button type="button" class="btn small danger wide" data-out>Выйти из аккаунта</button></div>';
-    } else if(mode === 'reset'){
-      h = '<h3>Новый пароль</h3><p class="sub">Работает, если к аккаунту привязан Telegram.</p><form data-f="reset">' + field('login', 'Логин', 'text', 'username') + codeBlock() + field('password', 'Новый пароль', 'password', 'new-password') + btn('Сменить и войти') + '</form>' + link('login', 'Назад ко входу');
-    } else if(mode === 'register'){
-      h = '<h3>Регистрация</h3><p class="sub">' + (tg ? 'Ваши команды из Telegram сохранятся в новом аккаунте.' : 'Логин: латиница, цифры, точка и _, от 3 символов.') + '</p><form data-f="register">' +
-        field('name', 'Имя', 'text', 'name') + field('login', 'Логин', 'text', 'username') + field('password', 'Пароль (от 8 символов)', 'password', 'new-password') + field('again', 'Пароль ещё раз', 'password', 'new-password') +
-        btn('Создать аккаунт') + '</form>' + (tg ? '' : '<div class="acc-g" data-g="login"></div>') + link('login', 'У меня уже есть аккаунт');
+    if(logged){
+      const open = [...root.querySelectorAll('details[open]')].map(d => d.dataset.way);
+      h = '<div class="ys-card ys-id"><span class="ys-idava">' + esc(a.name.charAt(0).toUpperCase()) + '</span><div><b>' + esc(a.name) + '</b><small>' + (a.login ? '@' + esc(a.login) : 'Логин ещё не задан') + '</small></div></div>';
+      h += '<h2 class="ys-h">Способы входа</h2><div class="ys-card">';
+      h += way('pw', '🔑', 'Логин и пароль', a.hasPass ? 'Пароль задан' : 'Не настроено', a.hasPass, '<form data-f="password">' + (a.hasPass ? field('old', 'Текущий пароль', 'password', 'current-password') : field('login', 'Логин', 'text', 'username')) + field('password', 'Новый пароль (от 8 символов)', 'password', 'new-password') + btn(a.hasPass ? 'Сменить пароль' : 'Сохранить') + '</form>');
+      h += way('g', 'G', 'Google', a.google ? esc(a.google) : 'Не привязан', !!a.google, a.google ? '<p class="ys-hint">Можно входить одной кнопкой Google.</p>' : tg ? '<p class="ys-hint">Привязать Google можно на сайте в обычном браузере.</p>' : '<div class="acc-g" data-g="link"></div>');
+      h += way('tg', '✈', 'Telegram', a.tg ? (a.tgUsername ? '@' + esc(a.tgUsername) : 'Привязан') : 'Не привязан', a.tg, a.tg ? '<p class="ys-hint">Уведомления приходят в бота, а пароль можно восстановить по коду.</p>' : '<form data-f="tg">' + (tg ? '' : codeBlock()) + btn('Привязать Telegram') + '</form>');
+      h += '</div><div class="acc-err" role="alert"></div><p class="ys-hint">Черновики пока хранятся только на этом устройстве.</p>';
+      if(yngSes() && !document.querySelector('.ys-nav')) h += '<button type="button" class="ys-btn red wide" data-out>Выйти из аккаунта</button>';
+      root.innerHTML = h;
+      open.forEach(k => { const d = root.querySelector('[data-way="' + k + '"]'); if(d) d.open = true; });
     } else {
-      h = '<h3>Вход</h3><form data-f="login">' + field('login', 'Логин', 'text', 'username') + field('password', 'Пароль', 'password', 'current-password') + btn('Войти') + '</form>' +
-        (tg ? '' : '<div class="acc-g" data-g="login"></div>') + link('register', 'Создать аккаунт') + link('reset', 'Забыли пароль?');
+      if(mode === 'account') mode = 'login';
+      const tabs = '<div class="ys-seg">' + [['login','Вход'],['register','Регистрация']].map(([m, t]) => '<button type="button" data-mode="' + m + '" class="' + (mode === m ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
+      h = '<div class="ys-card ys-auth"><div class="ys-logo">yng desk</div>';
+      if(mode === 'reset') h += '<h2>Новый пароль</h2><p class="ys-hint">Работает, если к аккаунту привязан Telegram.</p><form data-f="reset">' + field('login', 'Логин', 'text', 'username') + codeBlock() + field('password', 'Новый пароль', 'password', 'new-password') + btn('Сменить и войти') + '</form>' + link('login', 'Назад ко входу');
+      else if(mode === 'register') h += tabs + (tg ? '<p class="ys-hint">Ваши команды из Telegram сохранятся в новом аккаунте.</p>' : '') + '<form data-f="register">' + field('name', 'Имя', 'text', 'name') + field('login', 'Логин (латиница, цифры, . и _)', 'text', 'username') + field('password', 'Пароль (от 8 символов)', 'password', 'new-password') + field('again', 'Пароль ещё раз', 'password', 'new-password') + btn('Создать аккаунт') + '</form>';
+      else h += tabs + '<form data-f="login">' + field('login', 'Логин', 'text', 'username') + field('password', 'Пароль', 'password', 'current-password') + btn('Войти') + '</form>' + link('reset', 'Забыли пароль?');
+      h += (tg || mode === 'reset' ? '' : '<div class="ys-or">или</div><div class="acc-g" data-g="login"></div>') + '<div class="acc-err" role="alert"></div></div>';
+      root.innerHTML = h;
     }
-    ov.querySelector('.np-dlg').innerHTML = h + '<div class="acc-err" role="alert"></div><p class="acc-note">Черновики пока хранятся только на этом устройстве.</p><button type="button" class="btn small neutral wide" data-close>Закрыть</button>';
     google();
   }
   async function google(){
@@ -19650,30 +19653,23 @@ setTimeout(go, 2500);
     }
   }
 
-  window.yngAccountOpen = async function(){
-    close();
-    ov = document.createElement('div'); ov.className = 'np-modal';
-    ov.innerHTML = '<div class="np-dlg acc-dlg" role="dialog" aria-modal="true" aria-label="Аккаунт"><p>Загрузка…</p></div>';
-    document.body.appendChild(ov);
-    const me = ov;
-    ov.addEventListener('click', async e => {
-      if(e.target === ov || e.target.closest('[data-close]')) return close();
+  window.yngAccountOpen = () => { if(location.hash === '#/settings/account') return; location.hash = '#/settings/account'; };
+  window.yngAccountMount = async function(box){
+    root = box; mode = yngAcc() ? 'account' : inTg() ? 'register' : 'login';
+    box.addEventListener('click', async e => {
       const m = e.target.closest('[data-mode]'); if(m){ mode = m.dataset.mode; return view(); }
-      if(e.target.closest('[data-out]')){ try{ await call('auth.logout', {}); }catch(err){} yngSessionLost(); location.reload(); }
+      const eye = e.target.closest('[data-eye]'); if(eye){ const i = eye.previousElementSibling, show = i.type === 'password'; i.type = show ? 'text' : 'password'; eye.textContent = show ? 'Скрыть' : 'Показать'; return; }
+      if(e.target.closest('[data-out]')){ try{ await call('auth.logout', {}); }catch(err){} yngSessionLost(); location.hash = '#/'; location.reload(); }
     });
-    ov.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Escape') close(); });
-    ov.addEventListener('submit', async e => {
+    box.addEventListener('submit', async e => {
       e.preventDefault();
       const b = e.target.querySelector('[type=submit]'); if(b.disabled) return;
       b.disabled = true; toastErr('');
       try{ await submit(e.target); }catch(err){ toastErr(ERR[err.message] || (/[а-я]/i.test(err.message) ? err.message : 'Ошибка сервера')); }
       finally{ b.disabled = false; }
     });
-    let offline = '';
-    if(yngAuthed()){ try{ store((await call('auth.me', {})).account); }catch(e){ offline = ERR[e.message] || 'Ошибка сервера'; } }
-    if(ov !== me) return;
-    mode = yngAcc() ? 'account' : inTg() ? 'register' : 'login';
-    view(); if(offline) toastErr(offline);
+    view();
+    if(yngAuthed()){ try{ const before = JSON.stringify(yngAcc()); store((await call('auth.me', {})).account); if(JSON.stringify(yngAcc()) !== before && root === box) view(); }catch(e){ toastErr(ERR[e.message] || 'Ошибка сервера'); } }
   };
 
   paint();
@@ -19703,6 +19699,7 @@ body.chat-mode{overflow:hidden}
 .yx .ib:hover{background:var(--accent-soft);color:var(--accent)}
 .yx .ava{flex:none;display:grid;place-items:center;overflow:hidden;width:50px;height:50px;border-radius:50%;background:linear-gradient(150deg,var(--c1,#8a9aa8),var(--c2,#5d6f7e));color:#fff;font-weight:600;font-size:19px}
 .yx .ava img{width:100%;height:100%;object-fit:cover}
+.yx .yp-pat svg,.yx .ys-icons svg{fill:none;stroke:none;stroke-width:1.5}
 .yx .empty{margin:auto;padding:28px;text-align:center;color:var(--text-3);max-width:340px}
 .yx .pri{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600}
 
@@ -19738,7 +19735,12 @@ body.chat-mode{overflow:hidden}
 .yc-row .acts button[data-a=no]{background:var(--bg-alt);color:var(--text-2)}
 
 .yc-conv{position:relative;background:color-mix(in srgb,var(--accent) 7%,var(--bg-alt))}
-.yc-conv::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--text) 9%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px}
+.yc-bg{position:absolute!important;inset:0;overflow:hidden;pointer-events:none}
+.yc-bg>div{position:absolute;inset:0}
+.yc-bg>div:first-child{inset:-40px}
+.yc-bg:not(.none)~*{z-index:1}
+.yc-bg.none>div:first-child{background-image:radial-gradient(color-mix(in srgb,var(--text) 9%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px}
+
 .yc-conv>*{position:relative}
 .yc-head{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg-elev);border-bottom:1px solid var(--line);z-index:2}
 .yc-who{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;border-radius:12px}
@@ -19752,19 +19754,27 @@ body.chat-mode{overflow:hidden}
 .yc-msgs>:first-child{margin-top:auto}
 .yc-day{align-self:center;margin:10px 0;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--bg-elev) 82%,transparent);color:var(--text-2);font-size:12.5px;font-weight:600}
 .yc-m{position:relative;align-self:flex-start;max-width:min(78%,540px);margin-top:3px;padding:7px 12px 6px;border-radius:18px;background:var(--bg-elev);box-shadow:0 1px 2px rgba(0,0,0,.12);overflow-wrap:anywhere;cursor:pointer;flex:none}
-.yc-m.me{align-self:flex-end;background:color-mix(in srgb,var(--accent) 17%,var(--bg-elev))}
+.yc-m.me{align-self:flex-end;background:color-mix(in srgb,var(--bub,var(--accent)) 22%,var(--bg-elev))}
 .yc-m.tail{border-bottom-left-radius:5px;margin-bottom:5px}
 .yc-m.me.tail{border-bottom-left-radius:18px;border-bottom-right-radius:5px}
-.yc-m .tx{white-space:pre-wrap}
+.yc-m .tx{white-space:pre-wrap;font-size:var(--msg,15px)}
 .yc-m .meta{float:right;margin:6px -2px -2px 10px;font-size:11.5px;color:var(--text-3);user-select:none;white-space:nowrap}
 .yc-m.me .meta .yck{color:var(--accent);letter-spacing:-3px;margin-left:3px;padding-right:3px}
 .yc-m .q{display:block;margin:1px 0 4px;padding:3px 8px;border-radius:7px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:13.5px;max-height:42px;overflow:hidden}
 .yc-m .q b{display:block;color:var(--accent);font-size:13px}
-.yc-m .rx{display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:999px;background:var(--accent-soft);font-size:14px}
-.yc-m img{display:block;max-width:100%;min-height:60px;max-height:360px;border-radius:12px;margin:1px 0 4px}
-.yc-m .fbtn{display:flex;align-items:center;gap:10px;margin:2px 0 4px;text-align:left;font-weight:600}
-.yc-m .fbtn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal}
-.yc-m audio{display:block;max-width:240px;margin:2px 0 4px}
+.yc-m .rxs{display:inline-flex;flex-wrap:wrap;gap:4px;margin:4px 6px 0 0;vertical-align:bottom}
+.yx .yc-m .rx{padding:1px 8px;border-radius:999px;background:var(--accent-soft);font-size:14px;line-height:22px;color:var(--text)}
+.yx .yc-m .rx.mine{background:var(--accent);color:#fff}
+.yc-m .yimg{display:block;position:relative;margin:1px 0 4px}
+.yc-m .yimg img{display:block;max-width:100%;min-width:120px;min-height:60px;max-height:360px;border-radius:12px;cursor:zoom-in}
+.yx .ydl{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;background:var(--accent-soft);color:var(--accent)}
+.yx .ydl svg{width:18px;height:18px}
+.yx .yimg .ydl{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.5);color:#fff}
+.yc-m .yfile{display:flex;align-items:center;gap:10px;margin:2px 0 4px;min-width:200px}
+.yx .yfi{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none;background:var(--accent);color:#fff}
+.yc-m .yfn{flex:1;min-width:0;text-align:left;font-weight:600;overflow-wrap:anywhere}
+.yc-m .yfn b,.yc-m .yfn small{display:block}.yc-m .yfn small{font-weight:400;color:var(--text-3);font-size:12.5px}
+.yc-m audio{display:block;max-width:220px;width:100%}
 .yc-m code{font-family:var(--mono);font-size:13.5px}
 .yc-m .sp{filter:blur(5px)}.yc-m .sp.on{filter:none}
 .yc-ctx{display:flex;align-items:center;gap:10px;margin:0 max(10px,calc((100% - 820px)/2));padding:6px 8px 6px 12px;border-radius:14px;background:var(--bg-elev)}
@@ -19809,11 +19819,13 @@ body:has(.yd) .np-pop{z-index:9600}
 
 /* ===== страница профиля ===== */
 .yp-hero{position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 62px) 16px 18px;text-align:center;color:#fff;background:linear-gradient(170deg,var(--c1),var(--c2));border-radius:0 0 28px 28px}
-.yp-pat{position:absolute;left:50%;top:env(safe-area-inset-top,0px);width:420px;height:320px;margin-left:-210px;pointer-events:none}
-.yp-pat span{position:absolute;transform:translate(-50%,-50%);opacity:.28;filter:grayscale(1) brightness(1.6)}
+.yp-pat{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 128px);width:0;height:0;pointer-events:none;color:#fff}
+.yp-pat span{position:absolute;display:block;transform:translate(-50%,-50%)}
+.yp-pat svg{display:block;width:100%;height:100%;stroke:none;stroke-width:1.5}
 .yp-bar{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 8px);left:max(8px,calc(50% - 320px));right:max(8px,calc(50% - 320px));display:flex;justify-content:space-between}
 .yp-bar .ib{color:#fff;background:rgba(0,0,0,.14)}.yp-bar .ib:hover{color:#fff;background:rgba(0,0,0,.28)}
 .yp-hero>*:not(.yp-pat):not(.yp-bar){position:relative}
+.yx .yp-pat svg{width:100%;height:100%}
 .yp-hero .ava{width:132px;height:132px;margin:0 auto 12px;font-size:52px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 .yp-hero h1{margin:0;font-size:26px;line-height:1.2;overflow-wrap:anywhere}
 .yp-st{margin-top:3px;opacity:.82}
@@ -19825,6 +19837,129 @@ body:has(.yd) .np-pop{z-index:9600}
 .yp-f:last-child{border-bottom:0!important}
 .yp-f span,.yp-f small{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
 .yp-f span{font-size:16px}.yp-f span.no{color:var(--text-3)}.yp-f small{color:var(--text-3);font-size:13px;margin-top:2px}
+
+/* ===== реакции, удаление, просмотр фото ===== */
+.ym-rx{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.ym-rx span{display:grid;place-items:center;height:34px;min-width:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.ym-rx span:hover{background:var(--accent-soft)}.ym-rx span.on{background:var(--accent)}
+.yc-row,.yc-m{-webkit-touch-callout:none}
+@media (pointer:coarse){.yc-row,.yc-m{user-select:none;-webkit-user-select:none}}
+.yx .yd-box .wide.danger-soft{color:#e0342b}
+.yx .yd-box .wide.danger-fill,.yx .yd-box .row .danger,.yx .pri.danger{background:#e0342b;color:#fff}
+.yd-box .yd-chk{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--text)}
+.yd-chk input{width:18px;height:18px;accent-color:var(--accent)}
+.yv{position:fixed;inset:0;z-index:9600;display:flex;flex-direction:column;background:rgba(0,0,0,.94);color:#fff;outline:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.yv header{display:flex;align-items:center;gap:6px;padding:8px 10px}
+.yv header div{flex:1;min-width:0}.yv header b,.yv header small{display:block}.yv header small{opacity:.6;font-size:12.5px}
+.yx.yv .ib{color:#fff;background:rgba(255,255,255,.1)}
+.yv-stage{flex:1;min-height:0;display:flex;overflow:auto;padding:8px}
+.yv-stage img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.yv.zoomed .yv-stage img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+.yv-prev,.yv-next{position:absolute;top:50%;font-size:30px}.yv-prev{left:10px}.yv-next{right:10px}
+.yv [hidden]{display:none!important}
+
+/* ===== панель «фон и вид чата» ===== */
+.yl{position:fixed;z-index:8500;top:0;right:0;bottom:0;width:360px;display:flex;flex-direction:column;background:var(--bg-elev);color:var(--text);box-shadow:-12px 0 40px rgba(0,0,0,.18);font-size:15px;line-height:1.4;padding-top:env(safe-area-inset-top,0px)}
+.yl header{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 18px;border-bottom:1px solid var(--line);font-size:17px}
+.yl-scroll{flex:1;overflow-y:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+.yl .ys-seg{margin-bottom:8px}
+.yl h4{margin:18px 0 8px;font-size:14px}
+.yl-l{margin:10px 0 6px;font-size:13px;color:var(--text-2)}
+.yl-r{display:block;margin:10px 0}.yl-r span{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2)}.yl-r b{color:var(--text)}
+.yl-r input{width:100%;accent-color:var(--accent)}
+.yl-img{height:120px;border-radius:14px;margin-bottom:8px;background:var(--bg-alt) center/cover;display:grid;place-items:center;color:var(--text-3);font-size:13px}
+.yl-own{width:36px;height:36px;border-radius:50%;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:pointer}
+.yl-own input{opacity:0;width:100%;height:100%;cursor:pointer}
+@media (max-width:760px){.yl{top:auto;left:0;width:auto;height:58dvh;border-radius:22px 22px 0 0;padding-top:0;box-shadow:0 -12px 40px rgba(0,0,0,.22)}}
+
+/* ===== настройки ===== */
+.ys{max-width:980px;margin:0 auto;padding:env(safe-area-inset-top,0px) 14px 0}
+.ys.solo{max-width:520px}
+.ys-head{display:flex;align-items:center;gap:10px;padding:10px 0 14px}
+.ys-head h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.ys-t-sub{display:none}
+.ys-cols{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+.ys.solo .ys-cols{display:block}
+.ys-card{border-radius:22px;background:var(--bg-elev);overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.ys-pad{padding:16px 18px}
+.ys-card h2,.ys-h{margin:0 0 12px;font-size:15px}
+.ys-h{margin:4px 6px 8px;color:var(--text-2)}
+.ys-me{display:flex;align-items:center;gap:14px;padding:2px 6px 14px}
+.ys-me .ava{width:60px;height:60px;font-size:24px}
+.ys-me b,.ys-me small{display:block;overflow-wrap:anywhere}.ys-me b{font-size:18px}.ys-me small{color:var(--text-3);font-size:12.5px}
+.yx .ys-item{display:flex;align-items:center;gap:14px;width:100%;padding:11px 14px;text-align:left;color:var(--text);text-decoration:none}
+.ys-item+.ys-item{border-top:1px solid var(--line)!important}
+.ys-item:hover,.ys-item.on{background:var(--accent-soft)}
+.ys-item span,.ys-way summary span{flex:1;min-width:0}.ys-item b,.ys-item small,.ys-way b,.ys-way small{display:block}
+.ys-item b,.ys-way b{font-weight:600;font-size:15px}.ys-item small,.ys-way small{color:var(--text-3);font-size:12.5px;overflow-wrap:anywhere}
+.ys-item em,.ys-way summary em{font-style:normal;font-size:22px;color:var(--text-3)}
+.yx .ys-item.red{color:#e0342b}
+.ys-i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;flex:none;background:var(--bg-alt);color:var(--text-2);font-style:normal;font-weight:700;font-size:17px}
+.ys-i svg{width:20px;height:20px}
+.ys-info,.ys-w-tg{background:#2f86e6;color:#fff}.ys-look{background:#8b6fe0;color:#fff}.ys-status{background:#f08a3c;color:#fff}.ys-privacy{background:#34a866;color:#fff}.ys-account,.ys-w-pw{background:#5b6b7a;color:#fff}.ys-w-g{background:#fff;color:#4285f4;box-shadow:inset 0 0 0 1px var(--line)}
+.ys-photo{display:flex;align-items:center;gap:18px;padding:18px}
+.ys-photo .ava{width:92px;height:92px;font-size:36px}
+.ys-photo>div{display:flex;flex-wrap:wrap;gap:8px}
+.yx .ys-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.yx .ys-btn.red{background:rgba(224,52,43,.1);color:#e0342b}
+.yx .ys-btn.wide{display:flex;width:100%;margin-top:8px}
+.ys-form{padding:6px 18px 18px}
+.ys-f{display:block;margin-top:12px}
+.ys-f>span:first-child{display:block;margin:0 0 5px 4px;font-size:12.5px;font-weight:600;color:var(--text-2)}
+.ys-inw{display:flex;align-items:center;position:relative}
+.yx .ys-f input,.yx .ys-f textarea{display:block;box-sizing:border-box;width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-alt);color:var(--text);font-size:16px;outline:none;resize:vertical}
+.yx .ys-f input:focus,.yx .ys-f textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.yx .ys-eye{position:absolute;right:12px;color:var(--accent);font-size:13px;font-weight:600}
+.yx .ys-save{display:block;width:100%;margin-top:16px;padding:13px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600}
+.yx .ys-save:disabled{opacity:.45;cursor:default}
+.ys-hint{margin:6px 6px 12px;font-size:13px;color:var(--text-3)}.ys-hint.warn{color:var(--warn)}
+.yx .ys-link{display:block;margin:12px auto 0;color:var(--accent);font-weight:600;font-size:14px}
+.ys-seg{display:flex;gap:3px;padding:3px;border-radius:14px;background:var(--bg-alt)}
+.yx .ys-seg button{flex:1;min-width:0;padding:8px 4px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--text-2)}
+.yx .ys-seg button.on{background:var(--bg-elev);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.yx .ys-tg{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer}
+.ys-tg+.ys-tg{border-top:1px solid var(--line)}
+.ys-tg span{flex:1}.ys-tg b,.ys-tg small{display:block}.ys-tg small{font-size:12.5px;color:var(--text-3)}
+.ys-tg input{position:absolute;opacity:0;width:1px;height:1px}
+.ys-tg i{position:relative;width:48px;height:29px;border-radius:999px;background:var(--line-2);flex:none;transition:background .2s}
+.ys-tg i::after{content:'';position:absolute;top:2px;left:2px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.ys-tg input:checked+i{background:#34c759}.ys-tg input:checked+i::after{transform:translateX(19px)}
+.ys-tg input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+.ys-colors{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.yx .ys-colors button{width:36px;height:36px;border-radius:50%;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px var(--line)}
+.yx .ys-colors button.on{box-shadow:0 0 0 2px var(--bg-elev),0 0 0 4px var(--accent)}
+.ys-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:250px;overflow-y:auto}
+.ys-icons.small{max-height:150px;grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
+.yx .ys-icons button{display:grid;place-items:center;aspect-ratio:1;border-radius:13px;background:var(--bg-alt);font-size:19px}
+.yx .ys-icons svg{width:23px;height:23px}
+.yx .ys-icons button.on{background:var(--accent);color:#fff}
+.yp-hero.ys-preview{border-radius:22px;margin-bottom:14px;padding:22px 16px 18px}
+.yp-hero.ys-preview .yp-pat{top:80px}
+.yp-hero.ys-preview .ava{width:104px;height:104px;font-size:40px}
+.ys-id{display:flex;align-items:center;gap:14px;padding:18px}
+.ys-idava{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(150deg,#7f929f,#566976);color:#fff;font-size:22px;font-weight:600;flex:none}
+.ys-id b,.ys-id small{display:block}.ys-id b{font-size:18px}.ys-id small{color:var(--text-3)}
+.ys-way+.ys-way{border-top:1px solid var(--line)}
+.ys-way summary{display:flex;align-items:center;gap:14px;padding:12px 14px;cursor:pointer;list-style:none}
+.ys-way summary::-webkit-details-marker{display:none}
+.ys-way[open] summary em:not(.ys-ok){transform:rotate(90deg)}
+.ys-way summary em.ys-ok{color:#34a866;font-size:18px}
+.ys-way-b{padding:0 16px 16px}
+.ys-steps{margin:8px 0 0;padding-left:22px;font-size:13.5px;color:var(--text-2)}
+.ys-auth{padding:24px 20px}
+.ys-logo{text-align:center;font-size:24px;font-weight:700;letter-spacing:-.03em;margin-bottom:16px}
+.ys-auth h2{text-align:center;font-size:18px}
+.ys-or{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:var(--text-3);font-size:13px}
+.ys-or::before,.ys-or::after{content:'';flex:1;height:1px;background:var(--line)}
+.acc-g{display:flex;justify-content:center;min-height:1px}
+.acc-err{color:#d70015;font-size:13.5px;margin:8px 6px 0;text-align:center}
+@media (max-width:860px){
+  .ys{max-width:560px}
+  .ys-cols{display:block}
+  .ys.sub .ys-nav{display:none}
+  .ys:not(.sub):not(.solo) .ys-body{display:none}
+  .ys.sub .ys-t-root{display:none}.ys.sub .ys-t-sub{display:inline}
+}
 </style>
 <script>
 /* ===== Профиль и чаты ===== */
@@ -19849,7 +19984,8 @@ const P = {
   trash:'M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3', link:'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1',
   clip:'M20 11.500l-8 8a5 5 0 0 1-7-7l8.500-8.500a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400l7.800-7.800',
   mic:'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5 11a7 7 0 0 0 14 0M12 18v3', send:'M4 12l16-8-6 16-3-6.500z', stop:'M7 7h10v10H7z',
-  mute:'M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3zM10 20h4M3 3l18 18', reply:'M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7', heart:'M7 11v9H4v-9zM7 11l4-8a2.500 2.500 0 0 1 2.500 2.500V9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7', x:'M6 6l12 12M18 6L6 18', clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'
+  mute:'M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3zM10 20h4M3 3l18 18', reply:'M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7', heart:'M7 11v9H4v-9zM7 11l4-8a2.500 2.500 0 0 1 2.500 2.500V9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7', x:'M6 6l12 12M18 6L6 18', bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', lock:'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11', shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  logout:'M14 4H5v16h9M10 12h11M17 8l4 4-4 4', download:'M12 4v11M7 11l5 5 5-5M5 20h14', image:'M4 5h16v14H4zM4 16l5-5 6 6M14 14l2-2 4 4M15.5 9h.01', play:'M8 5l11 7-11 7z', zoom:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4M8 11h6M11 8v6', clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'
 };
 const ico = n => `<svg viewBox="0 0 24 24" aria-hidden="true"${n === 'more' ? ' style="stroke-width:3"' : ''}><path d="${P[n]}"/></svg>`;
 
@@ -19859,10 +19995,10 @@ function note(t){ let el = document.querySelector('.yt'); if(!el){ el = document
 const say = e => { console.error(e); note(ERR[e.message] || 'Ошибка: ' + e.message); };
 let menuEl = null;
 const closeMenu = () => { if(menuEl){ menuEl.remove(); menuEl = null; } };
-function menu(x, y, items){
+function menu(x, y, items, head){
   closeMenu();
   const m = menuEl = document.createElement('div'); m.className = 'ym yx';
-  m.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" class="${it[3] || ''}">${ico(it[0])}<span>${it[1]}</span></button>`).join('');
+  m.innerHTML = (head || '') + items.map((it, i) => `<button type="button" data-i="${i}" class="${it[3] || ''}">${ico(it[0])}<span>${it[1]}</span></button>`).join('');
   document.body.appendChild(m);
   m.style.left = Math.max(8, Math.min(x, innerWidth - m.offsetWidth - 8)) + 'px';
   m.style.top = Math.max(8, Math.min(y, innerHeight - m.offsetHeight - 8)) + 'px';
@@ -19881,8 +20017,10 @@ function sheet(html){
 async function copy(text, done){ try{ await navigator.clipboard.writeText(text); note(done); }catch(e){ prompt('Скопируйте', text); } }
 
 /* ---------- цвета, аватарки, время ---------- */
+const FP = () => window.YNG_FPAT || {};
+const patSvg = k => FP()[k] ? `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${FP()[k][1]}</svg>` : '';
+const REACTIONS = ['👍','❤️','🔥','😂','😮','😢','🙏','👎','🎉','🤝','😍','🤔','👏','💯'];
 const COLORS = [['#7f929f','#566976'],['#5aa7e8','#2f6fc0'],['#5cc08b','#2c8a5f'],['#9b8cf0','#6250c4'],['#f08bb0','#c2477c'],['#f4a259','#d2612b'],['#e8686c','#b0343f'],['#3d4450','#14171d']];
-const EMOJI = ['', '🖤','🤍','❤️','✨','⭐','🌙','🔥','🌸','🍀','⚡','🎧','🎮','💻','🎨','🐾','👾','✝️'];
 const cv = c => { const x = COLORS[c] || COLORS[0]; return `--c1:${x[0]};--c2:${x[1]}`; };
 const photos = new Map(); /* id -> {av, url} */
 const safeImg = u => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u || '') ? u : '';
@@ -19919,15 +20057,25 @@ async function loadMine(){
   mine = j.profile; photos.set(mine.id, {av: mine.av || 0, url: mine.avatar || ''}); paintSide();
   return mine;
 }
-async function save(data){
+async function save(data, quiet){
   await tmApi('profile.save', data);
   if('name' in data){ const a = yngAcc(); if(a){ a.name = data.name.trim(); try{ localStorage.setItem('yng-acc', JSON.stringify(a)); }catch(e){} } }
   await loadMine();
-  if(!pbox.hidden) ypShow();
+  if(!pbox.hidden && !quiet) ypShow();
 }
 
 /* ---------- страница профиля ---------- */
-const PAT = [[50,14],[27,30],[73,30],[10,62],[91,62],[33,80],[67,80],[5,112],[22,112],[78,112],[95,112],[19,160],[81,160],[9,210],[91,210],[29,226],[71,226]];
+/* значки расходятся кольцами от аватарки и гаснут к краям */
+const RINGS = [[96,9,26,.55,8],[142,13,22,.36,0],[192,17,21,.23,11],[246,21,19,.13,3],[304,26,18,.07,0]];
+function patHtml(key){
+  const svg = patSvg(key); if(!svg) return '';
+  return RINGS.map(([r, n, size, op, shift]) => Array.from({length: n}, (_, i) => {
+    const a = (i * 360 / n + shift - 90) * Math.PI / 180;
+    const x = Math.cos(a) * r * 1.18, y = Math.sin(a) * r * .92;
+    if(y > 118 || (y > 56 && Math.abs(x) < 118)) return ''; /* под именем и кнопками пусто */
+    return `<span style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${size}px;height:${size}px;opacity:${op}">${svg}</span>`;
+  }).join('')).join('');
+}
 function born(s){
   if(!s) return '';
   const [y, m, d] = s.split('-').map(Number), now = new Date();
@@ -19936,25 +20084,80 @@ function born(s){
   return new Date(y, m - 1, d).toLocaleDateString('ru', {day:'numeric', month:'long', year:'numeric'}).replace(' г.', '') + (age >= 0 ? ` (${age} ${w})` : '');
 }
 let shown = null, shownInfo = null, profileSeq = 0;
+const heroBody = (u, status) => `<div class="yp-pat" aria-hidden="true">${patHtml(u.emoji)}</div>${ava(u.id, u.name, u.color || 0)}<h1>${esc(u.name)}</h1><div class="yp-st">${esc(status)}</div>`;
 function drawProfile(){
-  const u = shown, own = shownInfo.mine, c = u.color || 0;
+  const u = shown, own = shownInfo.mine;
   const row = (val, label, act, empty) => (val || own) ? `<button type="button" class="yp-f" data-a="${act}"><span class="${val ? '' : 'no'}">${esc(val || empty)}</span><small>${label}</small></button>` : '';
   const uname = u.login || u.username;
   const act = (a, i, t) => `<button type="button" data-a="${a}">${ico(i)}<span>${t}</span></button>`;
-  const pat = u.emoji ? PAT.map(([x, y], i) => `<span style="left:${x}%;top:${y + 10}px;font-size:${i % 3 ? 22 : 30}px">${esc(u.emoji)}</span>`).join('') : '';
-  pbox.innerHTML = `<div class="yp-hero" style="${cv(c)}"><div class="yp-pat" aria-hidden="true">${pat}</div>
+  pbox.innerHTML = `<div class="yp-hero" style="${cv(u.color || 0)}">
     <div class="yp-bar"><button type="button" class="ib" data-a="back" aria-label="Назад">${ico('back')}</button><button type="button" class="ib" data-a="more" aria-label="Меню профиля">${ico('more')}</button></div>
-    ${ava(u.id, u.name, c)}<h1>${esc(u.name)}</h1><div class="yp-st">${esc(own ? (ST[u.status] || 'статус не указан') : presence(u) || (shownInfo.friend ? 'был(а) недавно' : 'не в друзьях'))}</div>
+    ${heroBody(u, own ? (ST[u.status] || 'статус не указан') : presence(u) || (shownInfo.friend ? 'был(а) недавно' : 'не в друзьях'))}
     <div class="yp-acts">${own ? act('photo', 'camera', 'Выбрать фото') + act('edit', 'edit', 'Изменить') + act('settings', 'gear', 'Настройки') : (shownInfo.friend ? act('write', 'send', 'Написать') : '') + act('copyid', 'copy', 'Копировать ID')}</div></div>
-    <div class="yp-card">${row(u.phone, 'Телефон', own ? 'edit' : 'copy', 'Добавить номер')}${row(u.about, 'О себе', own ? 'edit' : 'copy', 'Расскажите о себе')}${uname ? `<button type="button" class="yp-f" data-a="copy"><span>@${esc(uname)}</span><small>Имя пользователя</small></button>` : ''}<button type="button" class="yp-f" data-a="copyid"><span>${u.id}</span><small>ID профиля — по нему вас можно найти</small></button>${row(born(u.birthday), 'День рождения', own ? 'edit' : 'copy', 'Указать дату')}</div>
+    <div class="yp-card">${row(u.phone, 'Телефон', own ? 'edit' : 'copy', 'Добавить номер')}${row(u.about, 'О себе', own ? 'edit' : 'copy', 'Расскажите о себе')}${uname ? `<button type="button" class="yp-f" data-a="copy"><span>@${esc(uname)}</span><small>Имя пользователя</small></button>` : ''}<button type="button" class="yp-f" data-a="copyid"><span>${u.id}</span><small>${own ? 'ID профиля — по нему вас можно найти' : 'ID профиля'}</small></button>${row(born(u.birthday), 'День рождения', own ? 'edit' : 'copy', 'Указать дату')}</div>
     <input type="file" id="ypFile" accept="image/jpeg,image/png,image/webp" hidden>`;
-  if(!own) pbox.querySelector('[data-a=copyid] small').textContent = 'ID профиля';
+}
+
+/* ---------- настройки: отдельные страницы ---------- */
+const SECT = [['info', 'user', 'Мой профиль', 'Фото, имя, контакты'], ['look', 'palette', 'Оформление профиля', 'Цвет и значки фона'], ['status', 'bell', 'Статус и уведомления', 'Что видят друзья'], ['privacy', 'lock', 'Приватность', 'Заявки и время визита'], ['account', 'shield', 'Аккаунт и вход', 'Пароль, Google, Telegram']];
+const wide = () => matchMedia('(min-width: 861px)').matches;
+function setShell(sec, body){
+  const current = sec || (wide() ? 'info' : '');
+  const title = current ? SECT.find(x => x[0] === current)[2] : 'Настройки';
+  const nav = mine ? `<aside class="ys-nav"><div class="ys-me">${ava(mine.id, mine.name, mine.color || 0)}<div><b>${esc(mine.name)}</b><small>ID ${mine.id}</small></div></div>
+    <div class="ys-card">${SECT.map(([k, i, t, d]) => `<a class="ys-item ${k === current ? 'on' : ''}" href="#/settings/${k}"><i class="ys-i ys-${k}">${ico(i)}</i><span><b>${t}</b><small>${d}</small></span><em>›</em></a>`).join('')}</div>
+    <div class="ys-card"><button type="button" class="ys-item" data-a="copyid"><i class="ys-i">${ico('copy')}</i><span><b>Копировать ID профиля</b></span></button>${yngSes() ? `<button type="button" class="ys-item red" data-a="logout"><i class="ys-i">${ico('logout')}</i><span><b>Выйти из аккаунта</b></span></button>` : ''}</div></aside>` : '';
+  pbox.innerHTML = `<div class="ys ${sec ? 'sub' : ''} ${mine ? '' : 'solo'}">
+    <header class="ys-head"><button type="button" class="ib" data-a="setback" aria-label="Назад">${ico('back')}</button><h1>${mine ? `<span class="ys-t-root">Настройки</span><span class="ys-t-sub">${title}</span>` : 'Аккаунт'}</h1></header>
+    <div class="ys-cols">${nav}<section class="ys-body">${body}</section></div></div><input type="file" id="ypFile" accept="image/jpeg,image/png,image/webp" hidden>`;
+}
+const seg = (name, val, opts) => `<div class="ys-seg" data-seg="${name}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${String(v) === String(val) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+const toggle = (name, on, title, sub) => `<label class="ys-tg"><span><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-tg="${name}"${on ? ' checked' : ''}><i></i></label>`;
+function infoHtml(){
+  const f = (label, html) => `<label class="ys-f"><span>${label}</span>${html}</label>`;
+  return `<div class="ys-card ys-photo">${ava(mine.id, mine.name, mine.color || 0)}<div><button type="button" class="ys-btn" data-a="photo">${ico('camera')}Выбрать фотографию</button>${mine.avatar ? `<button type="button" class="ys-btn red" data-a="nophoto">${ico('trash')}Удалить фото</button>` : ''}</div></div>
+  <form class="ys-card ys-form" id="ysInfo">${f('Отображаемое имя', `<input name="name" maxlength="60" required value="${esc(mine.name)}">`)}
+    ${f('Телефон', `<input name="phone" type="tel" maxlength="32" autocomplete="tel" placeholder="+7 (000) 000-00-00" value="${esc(mine.phone)}">`)}
+    ${f('О себе', `<textarea name="about" rows="3" maxlength="300" placeholder="Расскажите о себе">${esc(mine.about)}</textarea>`)}
+    ${f('День рождения', `<input name="birthday" type="date" min="1900-01-01" max="${new Date().toISOString().slice(0,10)}" value="${esc(mine.birthday)}">`)}
+    <button class="ys-save" disabled>Сохранить изменения</button></form>
+  <p class="ys-hint">Телефон и дату рождения видят только друзья.</p>`;
+}
+const previewHtml = () => `<div class="yp-hero ys-preview" style="${cv(mine.color || 0)}">${heroBody(mine, ST[mine.status] || 'так выглядит ваш профиль')}</div>`;
+function lookHtml(){
+  const keys = Object.keys(FP());
+  return `<div id="ysPrev">${previewHtml()}</div>
+  <div class="ys-card ys-pad"><h2>Цвет фона</h2><div class="ys-colors">${COLORS.map((c, i) => `<button type="button" data-color="${i}" class="${i === (mine.color || 0) ? 'on' : ''}" style="${cv(i)}" aria-label="Цвет ${i + 1}"></button>`).join('')}</div></div>
+  <div class="ys-card ys-pad"><h2>Значки на фоне</h2><div class="ys-icons"><button type="button" data-pat="" class="${FP()[mine.emoji] ? '' : 'on'}" title="Без значков" aria-label="Без значков">∅</button>${keys.map(k => `<button type="button" data-pat="${k}" class="${mine.emoji === k ? 'on' : ''}" title="${esc(FP()[k][0])}" aria-label="${esc(FP()[k][0])}">${patSvg(k)}</button>`).join('')}</div></div>`;
+}
+const statusHtml = (j) => `<div class="ys-card ys-pad"><h2>Мой статус</h2>${seg('status', j.status, [['','Не указан'],['online','В сети'],['busy','Занят'],['away','Отошёл']])}</div>
+  <div class="ys-card">${toggle('bell', !!(window.Notification && Notification.permission === 'granted'), 'Уведомления в браузере', 'О новых сообщениях, пока вкладка открыта')}${j.me > 0 ? toggle('tg', !!j.privacy.tg, 'Дублировать в Telegram', 'Бот напишет о первом непрочитанном сообщении') : ''}</div>`;
+const privacyHtml = (j) => `<div class="ys-card ys-pad"><h2>Кто может отправлять заявки в друзья</h2>${seg('req', j.privacy.req, [['all','Все'],['team','Мои команды'],['none','Никто']])}</div>
+  <div class="ys-card ys-pad"><h2>Кто видит мой статус и время визита</h2>${seg('seen', j.privacy.seen, [['all','Все'],['friends','Друзья'],['none','Никто']])}</div>`;
+let setData = null;
+async function settingsShow(sec){
+  const seq = ++profileSeq;
+  if(!yngAuthed()){ mine = null; setShell('account', '<div id="ysAcc"></div>'); window.yngAccountMount(pbox.querySelector('#ysAcc')); return; }
+  if(!mine) pbox.innerHTML = '<div class="empty">Загрузка настроек…</div>';
+  try{
+    if(!mine) await loadMine();
+    const cur = sec || (wide() ? 'info' : '');
+    if(cur === 'status' || cur === 'privacy') setData = await tmApi('chat.list');
+    if(seq !== profileSeq) return;
+    setShell(sec, cur === 'info' ? infoHtml() : cur === 'look' ? lookHtml() : cur === 'status' ? statusHtml(setData) : cur === 'privacy' ? privacyHtml(setData) : cur === 'account' ? '<div id="ysAcc"></div>' : '');
+    if(cur === 'account') window.yngAccountMount(pbox.querySelector('#ysAcc'));
+  }catch(e){
+    if(seq !== profileSeq) return;
+    /* профиль недоступен (например, старый worker) — аккаунтом всё равно можно управлять */
+    mine = null; setShell('account', `<p class="ys-hint">Не удалось загрузить настройки: ${esc(ERR[e.message] || e.message)}</p><div id="ysAcc"></div>`); window.yngAccountMount(pbox.querySelector('#ysAcc'));
+  }
 }
 window.ypShow = async () => {
-  const seq = ++profileSeq, seg = location.hash.replace(/^#\/?/, '').split('/');
-  const back = '<div class="yp-bar" style="position:static;padding:8px"><button type="button" class="ib" data-a="back" aria-label="Назад">' + ico('back') + '</button></div>';
-  if(!yngAuthed()){ pbox.innerHTML = '<div class="empty">Войдите в аккаунт, чтобы заполнить профиль<br><button type="button" class="pri" data-a="login">Войти</button><br><button type="button" class="pri" data-a="back">Назад</button></div>'; return; }
-  const to = seg[0] === 'u' ? Number(seg[1]) : 0;
+  const path = location.hash.replace(/^#\/?/, '').split('/');
+  if(path[0] === 'settings') return settingsShow(SECT.some(x => x[0] === path[1]) ? path[1] : '');
+  const seq = ++profileSeq;
+  if(!yngAuthed()){ pbox.innerHTML = '<div class="empty">Войдите в аккаунт, чтобы заполнить профиль<br><a class="pri" href="#/settings/account">Войти</a><br><a href="#/">На главную</a></div>'; return; }
+  const to = path[0] === 'u' ? Number(path[1]) : 0;
   if(!shown || (to ? shown.id !== to : !shownInfo.mine)) pbox.innerHTML = '<div class="empty">Загрузка профиля…</div>';
   try{
     const j = await tmApi('profile.get', to ? {to} : {});
@@ -19962,52 +20165,8 @@ window.ypShow = async () => {
     shown = j.profile; shownInfo = j; photos.set(shown.id, {av: shown.av || 0, url: shown.avatar || ''});
     if(j.mine){ mine = shown; paintSide(); }
     drawProfile();
-  }catch(e){ if(seq !== profileSeq) return; shown = null; pbox.innerHTML = back + `<div class="empty">Не удалось открыть профиль.<br>${esc(ERR[e.message] || e.message)}</div>`; }
+  }catch(e){ if(seq !== profileSeq) return; shown = null; pbox.innerHTML = `<div class="empty">Не удалось открыть профиль.<br>${esc(ERR[e.message] || e.message)}<br><a href="#/">На главную</a></div>`; }
 };
-
-function editInfo(){
-  const ov = sheet(`<h3>Изменить информацию</h3><form><label>Телефон<input class="in" name="phone" type="tel" maxlength="32" value="${esc(mine.phone)}" autocomplete="tel"></label>
-    <label>О себе<textarea class="in" name="about" rows="3" maxlength="300">${esc(mine.about)}</textarea></label>
-    <label>День рождения<input class="in" name="birthday" type="date" min="1900-01-01" max="${new Date().toISOString().slice(0,10)}" value="${esc(mine.birthday)}"></label>
-    <div class="row"><button type="button" data-close>Отмена</button><button class="pri">Сохранить</button></div></form>`);
-  ov.querySelector('form').onsubmit = async e => { e.preventDefault(); try{ await save(Object.fromEntries(new FormData(e.target))); ov.remove(); note('Сохранено'); }catch(err){ say(err); } };
-}
-function editName(){
-  const ov = sheet(`<h3>Отображаемое имя</h3><form><label>Так вас увидят другие<input class="in" name="name" maxlength="60" required value="${esc(mine.name)}"></label><div class="row"><button type="button" data-close>Отмена</button><button class="pri">Сохранить</button></div></form>`);
-  ov.querySelector('form').onsubmit = async e => { e.preventDefault(); try{ await save({name: e.target.name.value}); ov.remove(); note('Имя изменено'); }catch(err){ say(err); } };
-}
-const swatches = (color, emoji) => `<label>Цвет фона</label><div class="yd-sw" data-g="color">${COLORS.map((c, i) => `<button type="button" data-v="${i}" class="${i === color ? 'on' : ''}" style="${cv(i)}" aria-label="Цвет ${i + 1}"></button>`).join('')}</div>
-  <label>Эмодзи на фоне</label><div class="yd-sw em" data-g="emoji">${EMOJI.map(x => `<button type="button" data-v="${x}" class="${x === emoji ? 'on' : ''}" aria-label="${x || 'Без эмодзи'}">${x || '∅'}</button>`).join('')}</div>
-  <label>Или свой эмодзи<input class="in" data-own maxlength="8" value="${EMOJI.includes(emoji) ? '' : esc(emoji)}"></label>`;
-function bindSwatches(ov){
-  const apply = async data => { try{ await save(data); }catch(e){ say(e); } };
-  ov.addEventListener('click', e => { const b = e.target.closest('.yd-sw button'); if(!b) return; const g = b.parentNode.dataset.g;
-    b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); apply({[g]: g === 'color' ? +b.dataset.v : b.dataset.v}); });
-  ov.querySelector('[data-own]').addEventListener('change', e => apply({emoji: e.target.value.trim()}));
-}
-function editColor(){ bindSwatches(sheet(`<h3>Цвет профиля</h3>${swatches(mine.color || 0, mine.emoji || '')}<div class="row"><button type="button" class="pri" data-close>Готово</button></div>`)); }
-async function settings(){
-  const j = await tmApi('chat.list'), pv = j.privacy;
-  const sel = (id, label, val, opts) => `<label>${label}<select class="in" id="${id}">${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
-  const ov = sheet(`<h3>Настройки профиля</h3>
-    ${sel('ysSt', 'Мой статус', j.status, [['','не указан'],['online','в сети'],['busy','занят'],['away','отошёл']])}
-    ${swatches(mine.color || 0, mine.emoji || '')}
-    ${sel('ysR', 'Кто может отправлять заявки в друзья', pv.req, [['all','все'],['team','из моих команд'],['none','никто']])}
-    ${sel('ysS', 'Кто видит мой статус и время визита', pv.seen, [['all','все'],['friends','друзья'],['none','никто']])}
-    ${j.me > 0 ? `<label><input type="checkbox" id="ysT"${pv.tg ? ' checked' : ''}> Дублировать уведомления о сообщениях в Telegram</label>` : ''}
-    <button type="button" class="wide" data-bell>Включить уведомления в браузере</button>
-    <button type="button" class="wide" data-acc>Аккаунт: вход, пароль, Google, Telegram</button>
-    <div class="row"><button type="button" class="pri" data-close>Готово</button></div>`);
-  bindSwatches(ov);
-  ov.addEventListener('change', async e => {
-    try{
-      if(e.target.id === 'ysSt'){ await tmApi('chat.status', {status: e.target.value}); await loadMine(); if(!pbox.hidden) ypShow(); }
-      else if(['ysR','ysS','ysT'].includes(e.target.id)){ const t = ov.querySelector('#ysT'); await tmApi('chat.privacy', {req: ov.querySelector('#ysR').value, seen: ov.querySelector('#ysS').value, tg: t ? t.checked : !!pv.tg}); }
-    }catch(err){ say(err); }
-  });
-  ov.querySelector('[data-bell]').onclick = async () => { if(!window.Notification) return note('Этот браузер не поддерживает уведомления'); const r = await Notification.requestPermission(); note(r === 'granted' ? 'Уведомления включены' : 'Уведомления запрещены в настройках браузера'); };
-  ov.querySelector('[data-acc]').onclick = () => { ov.remove(); window.yngAccountOpen(); };
-}
 async function setPhoto(file){
   const img = await createImageBitmap(file).catch(() => { throw new Error('bad_input'); });
   const s = Math.min(img.width, img.height), size = Math.min(400, s), c = document.createElement('canvas'); c.width = c.height = size;
@@ -20016,26 +20175,79 @@ async function setPhoto(file){
   let q = .86, url = c.toDataURL('image/jpeg', q); while(url.length > 190000 && q > .3) url = c.toDataURL('image/jpeg', q -= .12);
   await save({avatar: url}); note('Фотография обновлена');
 }
+async function logout(){
+  if(!await confirmBox('Выйти из аккаунта?', 'Черновики и файлы останутся в этом браузере.', 'Выйти')) return;
+  try{ await tmApi('auth.logout'); }catch(e){}
+  yngSessionLost(); location.hash = '#/'; location.reload();
+}
+function confirmBox(title, text, ok){
+  return new Promise(res => {
+    const ov = sheet(`<h3>${esc(title)}</h3><p class="ys-hint">${esc(text)}</p><div class="row"><button type="button" data-close>Отмена</button><button type="button" class="pri danger" data-ok>${esc(ok)}</button></div>`);
+    let done = false; const end = v => { if(done) return; done = true; obs.disconnect(); ov.remove(); res(v); };
+    const obs = new MutationObserver(() => { if(!ov.isConnected) end(false); }); obs.observe(document.body, {childList: true});
+    ov.querySelector('[data-ok]').onclick = () => end(true);
+  });
+}
+/* быстрые изменения оформления: сразу показываем, сохраняем по очереди */
+let lookQueue = Promise.resolve();
+function setLook(data){
+  Object.assign(mine, data);
+  const prev = pbox.querySelector('#ysPrev'); if(prev) prev.innerHTML = previewHtml();
+  pbox.querySelectorAll('[data-color]').forEach(b => b.classList.toggle('on', +b.dataset.color === (mine.color || 0)));
+  pbox.querySelectorAll('[data-pat]').forEach(b => b.classList.toggle('on', b.dataset.pat === (FP()[mine.emoji] ? mine.emoji : '')));
+  const nav = pbox.querySelector('.ys-me .ava'); if(nav) nav.outerHTML = ava(mine.id, mine.name, mine.color || 0);
+  lookQueue = lookQueue.then(() => tmApi('profile.save', data)).catch(say);
+}
 const goBack = () => { if(history.length > 1) history.back(); else location.hash = '#/'; };
-pbox.addEventListener('change', e => { if(e.target.id === 'ypFile'){ const f = e.target.files[0]; e.target.value = ''; if(f) setPhoto(f).catch(say); } });
+const copyId = id => copy(String(id), 'ID профиля скопирован');
+pbox.addEventListener('change', e => {
+  if(e.target.id === 'ypFile'){ const f = e.target.files[0]; e.target.value = ''; if(f) setPhoto(f).catch(say); return; }
+  const tg = e.target.dataset.tg;
+  if(tg === 'bell'){
+    if(!window.Notification){ e.target.checked = false; return note('Этот браузер не поддерживает уведомления'); }
+    if(!e.target.checked){ e.target.checked = Notification.permission === 'granted'; return note('Отключить уведомления можно в настройках браузера'); }
+    Notification.requestPermission().then(r => { e.target.checked = r === 'granted'; if(r !== 'granted') note('Уведомления запрещены в настройках браузера'); });
+  }
+  else if(tg === 'tg'){ setData.privacy.tg = e.target.checked; tmApi('chat.privacy', setData.privacy).catch(say); }
+});
+pbox.addEventListener('input', e => { const f = e.target.closest('#ysInfo'); if(f) f.querySelector('.ys-save').disabled = false; });
+pbox.addEventListener('submit', async e => {
+  if(e.target.id !== 'ysInfo') return;
+  e.preventDefault(); const b = e.target.querySelector('.ys-save'); b.disabled = true;
+  try{ const d = Object.fromEntries(new FormData(e.target)); await save(d, true); note('Сохранено'); settingsShow(location.hash.split('/')[2] || ''); }
+  catch(err){ b.disabled = false; say(err); }
+});
 pbox.addEventListener('click', e => {
+  if(e.target.closest('#ysAcc')) return;
+  const color = e.target.closest('[data-color]'), pat = e.target.closest('[data-pat]'), sg = e.target.closest('[data-seg] button');
+  if(color) return setLook({color: +color.dataset.color});
+  if(pat) return setLook({emoji: pat.dataset.pat});
+  if(sg){
+    const name = sg.parentNode.dataset.seg, v = sg.dataset.v;
+    sg.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === sg));
+    if(name === 'status'){ setData.status = v; tmApi('chat.status', {status: v}).then(() => { mine.status = v; }).catch(say); }
+    else { setData.privacy[name] = v; tmApi('chat.privacy', setData.privacy).catch(say); }
+    return;
+  }
   const el = e.target.closest('[data-a]'); if(!el) return;
   const a = el.dataset.a, pick = () => pbox.querySelector('#ypFile').click();
   if(a === 'back') goBack();
-  else if(a === 'login') window.yngAccountOpen();
+  else if(a === 'setback'){ const sub = location.hash.split('/')[2]; location.hash = sub && !wide() && mine ? '#/settings' : mine ? '#/profile' : '#/'; }
   else if(a === 'photo') pick();
-  else if(a === 'edit') editInfo();
-  else if(a === 'settings') settings().catch(say);
+  else if(a === 'nophoto') save({avatar: ''}).catch(say);
+  else if(a === 'edit') location.hash = '#/settings/info';
+  else if(a === 'settings') location.hash = '#/settings';
+  else if(a === 'logout') logout().catch(say);
   else if(a === 'write') location.hash = '#/chat/' + shown.id;
-  else if(a === 'copyid') copy(String(shown.id), 'ID профиля скопирован');
+  else if(a === 'copyid') copyId(mine && /^#\/settings/.test(location.hash) ? mine.id : shown.id);
   else if(a === 'copy') copy(el.querySelector('span').textContent, 'Скопировано');
   else if(a === 'more'){
-    const r = el.getBoundingClientRect();
+    const r = el.getBoundingClientRect(), go = h => () => { location.hash = h; };
     const items = shownInfo.mine ? [
-      ['edit', 'Изменить информацию', editInfo], ['camera', 'Выбрать фотографию', pick], ['palette', 'Изменить цвет профиля', editColor],
-      ['user', 'Изменить отображаемое имя', editName], ['copy', 'Копировать ID профиля', () => copy(String(shown.id), 'ID профиля скопирован')],
-      ...(mine.avatar ? [['trash', 'Удалить фотографию', () => save({avatar: ''}), 'red']] : [])
-    ] : [['copy', 'Копировать ID профиля', () => copy(String(shown.id), 'ID профиля скопирован')]];
+      ['edit', 'Изменить информацию', go('#/settings/info')], ['camera', 'Выбрать фотографию', pick], ['palette', 'Изменить цвет профиля', go('#/settings/look')],
+      ['user', 'Изменить отображаемое имя', go('#/settings/info')], ['copy', 'Копировать ID профиля', () => copyId(shown.id)],
+      ['gear', 'Все настройки', go('#/settings')]
+    ] : [['copy', 'Копировать ID профиля', () => copyId(shown.id)]];
     menu(r.right - 260, r.bottom + 6, items);
   }
 });
@@ -20052,7 +20264,53 @@ function getFile(m){
   if(!files.has(m.id)) files.set(m.id, tmApi('chat.file', {to:peer.id, id:m.id}).then(j => 'data:' + (/^(image\/(png|jpeg|gif|webp)|audio\/[\w.+-]+)$/.test(m.ftype) ? m.ftype : 'application/octet-stream') + ';base64,' + j.data).catch(e => { files.delete(m.id); throw e; }));
   return files.get(m.id);
 }
-const fileHtml = m => !m.fname ? '' : /^image\//.test(m.ftype) ? `<img data-img="${m.id}" alt="${esc(m.fname)}">` : `<button type="button" class="fbtn" data-a="file"><i>${/^audio\//.test(m.ftype) ? '▶' : '↓'}</i><span>${esc(m.fname)}</span></button>`;
+const dlBtn = `<button type="button" class="ydl" data-a="download" title="Скачать" aria-label="Скачать файл">${ico('download')}</button>`;
+function fileHtml(m){
+  if(!m.fname) return '';
+  if(/^image\//.test(m.ftype)) return `<span class="yimg"><img data-img="${m.id}" data-a="view" alt="${esc(m.fname)}">${dlBtn}</span>`;
+  if(/^audio\//.test(m.ftype)) return `<span class="yfile"><button type="button" class="yfi" data-a="play" aria-label="Слушать">${ico('play')}</button><span class="yfn">${esc(m.fname)}</span>${dlBtn}</span>`;
+  return `<span class="yfile"><button type="button" class="yfi" data-a="download" aria-label="Скачать">${ico('download')}</button><button type="button" class="yfn" data-a="download"><b>${esc(m.fname)}</b><small>Скачать файл</small></button></span>`;
+}
+const EXT = {'audio/webm':'.webm', 'audio/mp4':'.m4a', 'audio/ogg':'.ogg', 'audio/mpeg':'.mp3', 'audio/wav':'.wav'};
+async function download(m){
+  const url = await getFile(m), raw = await (await fetch(url)).blob();
+  const name = /\.[\w]{1,8}$/.test(m.fname) ? m.fname : m.fname + (EXT[m.ftype] || '');
+  if(TG) note('Сохраняем файл…');
+  await yngSave(new Blob([raw], {type: m.ftype || 'application/octet-stream'}), name);
+}
+/* окно просмотра фотографий */
+function viewer(id){
+  const imgs = msgs.filter(m => m.fname && /^image\//.test(m.ftype));
+  let i = imgs.findIndex(m => m.id === id); if(i < 0) return;
+  const ov = document.createElement('div'); ov.className = 'yv yx'; ov.tabIndex = -1;
+  ov.innerHTML = `<header><div><b></b><small></small></div><button type="button" class="ib" data-v="zoom" aria-label="Увеличить">${ico('zoom')}</button><button type="button" class="ib" data-v="dl" aria-label="Скачать">${ico('download')}</button><button type="button" class="ib" data-v="close" aria-label="Закрыть">${ico('x')}</button></header>
+    <div class="yv-stage"><img alt=""></div><button type="button" class="ib yv-prev" data-v="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ib yv-next" data-v="next" aria-label="Следующее фото">›</button>`;
+  const img = ov.querySelector('img'), who = peer.name;
+  const show = () => { const m = imgs[i]; ov.classList.remove('zoomed'); img.removeAttribute('src');
+    ov.querySelector('b').textContent = m.sender === me ? 'Вы' : who; ov.querySelector('small').textContent = new Date(m.ts).toLocaleString('ru', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
+    ov.querySelector('.yv-prev').hidden = i === 0; ov.querySelector('.yv-next').hidden = i === imgs.length - 1;
+    getFile(m).then(u => { if(imgs[i] === m) img.src = u; }).catch(say); };
+  const close = () => { ov.remove(); removeEventListener('hashchange', close); };
+  const step = d => { if(imgs[i + d]){ i += d; show(); } };
+  ov.addEventListener('click', e => {
+    const v = e.target.closest('[data-v]')?.dataset.v;
+    if(v === 'close' || e.target.classList.contains('yv-stage')) close();
+    else if(v === 'zoom' || e.target === img) ov.classList.toggle('zoomed');
+    else if(v === 'dl') download(imgs[i]).catch(say);
+    else if(v === 'prev') step(-1); else if(v === 'next') step(1);
+  });
+  ov.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Escape') close(); else if(e.key === 'ArrowLeft') step(-1); else if(e.key === 'ArrowRight') step(1); });
+  addEventListener('hashchange', close);
+  document.body.appendChild(ov); ov.focus(); show();
+}
+function reactions(m){
+  if(!m.react) return '';
+  let r; try{ r = m.react[0] === '{' ? JSON.parse(m.react) : {0: m.react}; }catch(e){ return ''; }
+  const all = {}; Object.entries(r).forEach(([u, x]) => { const o = all[x] || (all[x] = {n: 0, mine: false}); o.n++; if(+u === me) o.mine = true; });
+  return '<span class="rxs">' + Object.entries(all).map(([x, o]) => `<button type="button" class="rx ${o.mine ? 'mine' : ''}" data-r="${esc(x)}">${esc(x)}${o.n > 1 ? ' ' + o.n : ''}</button>`).join('') + '</span>';
+}
+const myReaction = m => { try{ return JSON.parse(m.react)[me]; }catch(e){ return ''; } };
+const react = (id, emoji) => chat('chat.react', {id, emoji});
 async function sendFile(blob, name){
   if(/^image\/(jpeg|png|webp)$/.test(blob.type)){
     const img = await createImageBitmap(blob), k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
@@ -20071,7 +20329,7 @@ async function voice(){
   rec = new MediaRecorder(stream, {audioBitsPerSecond:32000});
   rec.ondataavailable = e => parts.push(e.data);
   rec.onstop = () => { const type = rec.mimeType; rec = null; goIcon(); stream.getTracks().forEach(t => t.stop());
-    if(peer && peer.id === to) sendFile(new Blob(parts, {type}), 'Голосовое сообщение').catch(say); };
+    if(peer && peer.id === to) sendFile(new Blob(parts, {type}), 'Голосовое сообщение' + (EXT[type.split(';')[0]] || '')).catch(say); };
   rec.start(); goIcon(); note('Идёт запись — нажмите «стоп», чтобы отправить');
   const cur = rec; setTimeout(() => { if(rec === cur) cur.stop(); }, 180000);
 }
@@ -20106,8 +20364,8 @@ function shell(){
       <span data-a="me" title="Мой профиль" id="ycMe"></span><button type="button" class="ib" data-a="listmenu" aria-label="Меню чатов">${ico('more')}</button></div>
     <div class="yc-tabs"><button type="button" data-a="all">Чаты</button><button type="button" data-a="req" id="ycReq">Запросы</button></div>
     <div class="yc-scroll" id="ycList"></div></div>
-    <div class="yc-conv">${conv}</div></div>`;
-  if(peer){ box.querySelector('#ycText').value = getDraft(); grow(); paintHead(true); }
+    <div class="yc-conv">${peer ? '<div class="yc-bg" id="ycBg" aria-hidden="true"><div></div><div></div><div></div></div>' : ''}${conv}</div></div>`;
+  if(peer){ box.querySelector('#ycText').value = getDraft(); grow(); paintHead(true); applyBg(); }
   paint();
 }
 let headKey = '';
@@ -20125,7 +20383,7 @@ function paintList(){
   box.querySelector('#ycReq').textContent = 'Запросы' + (n ? ' · ' + n : '');
   box.querySelectorAll('.yc-tabs button').forEach(t => t.classList.toggle('on', t.dataset.a === tab));
   const f = find.trim().toLowerCase();
-  const rows = list.filter(u => (tab === 'req' ? !u.ok : u.ok) && (!f || (u.name + ' ' + (u.username || '') + ' ' + u.id).toLowerCase().includes(f)))
+  const rows = list.filter(u => (tab === 'req' ? !u.ok : u.ok) && (f || !u.closed || u.last || (peer && peer.id === u.id)) && (!f || (u.name + ' ' + (u.username || '') + ' ' + u.id).toLowerCase().includes(f)))
     .sort((a, b) => ((b.last && b.last.ts) || 0) - ((a.last && a.last.ts) || 0) || a.name.localeCompare(b.name, 'ru'));
   el.innerHTML = rows.map(u => {
     const l = u.last, my = l && l.sender === me;
@@ -20147,7 +20405,7 @@ function paint(){
     const r = msgs.find(x => x.id === m.reply), my = m.sender === me, d = new Date(m.ts).toLocaleDateString('ru', {day:'numeric', month:'long'}), sep = d === day ? '' : `<div class="yc-day">${day = d}</div>`;
     const next = msgs[i + 1], tail = !next || next.sender !== m.sender || new Date(next.ts).toDateString() !== new Date(m.ts).toDateString();
     const text = m.fname && m.text === '📎 ' + m.fname ? '' : fmt(m.text);
-    return `${sep}<div class="yc-m ${my ? 'me' : ''} ${tail ? 'tail' : ''}" data-m="${m.id}">${r ? `<span class="q"><b>${esc(r.sender === me ? 'Вы' : peer.name)}</b>${esc(r.text.slice(0, 80))}</span>` : ''}${fileHtml(m)}<span class="tx">${text}</span>${m.react ? `<span class="rx">${esc(m.react)}</span>` : ''}<span class="meta">${m.edited ? 'изменено ' : ''}${hm(m.ts)}${my ? `<span class="yck">${m.id <= read ? '✓✓' : '✓'}</span>` : ''}</span></div>`;
+    return `${sep}<div class="yc-m ${my ? 'me' : ''} ${tail ? 'tail' : ''}" data-m="${m.id}">${r ? `<span class="q"><b>${esc(r.sender === me ? 'Вы' : peer.name)}</b>${esc(r.text.slice(0, 80))}</span>` : ''}${fileHtml(m)}<span class="tx">${text}</span>${reactions(m)}<span class="meta">${m.edited ? 'изменено ' : ''}${hm(m.ts)}${my ? `<span class="yck">${m.id <= read ? '✓✓' : '✓'}</span>` : ''}</span></div>`;
   }).join('') || '<div class="empty">Сообщений пока нет. Напишите первым.</div>';
   const bottom = () => { if(down) body.scrollTop = body.scrollHeight; };
   body.querySelectorAll('[data-img]').forEach(img => getFile(msgs.find(x => x.id === +img.dataset.img)).then(u => { img.onload = bottom; img.src = u; }).catch(() => {}));
@@ -20180,17 +20438,42 @@ async function send(silent){
 let sending = false;
 const submit = silent => { if(sending) return; sending = true; send(silent).catch(say).finally(() => sending = false); };
 function msgMenu(x, y, m){
-  const my = m.sender === me;
+  const my = m.sender === me, cur = myReaction(m);
   menu(x, y, [
     ['reply', 'Ответить', () => { reply = m; edit = null; ctx(); box.querySelector('#ycText').focus(); }],
-    ['heart', m.react ? 'Убрать реакцию' : 'Реакция 👍', () => chat('chat.react', {id: m.id})],
+    ...(m.fname ? [['download', 'Скачать', () => download(m)]] : []),
+    ...(m.fname && /^image\//.test(m.ftype) ? [['image', 'Открыть фото', () => viewer(m.id)]] : []),
     ...(m.fname && m.text === '📎 ' + m.fname ? [] : [['copy', 'Копировать текст', () => copy(m.text, 'Скопировано')]]),
     ...(my ? [['edit', 'Изменить', () => { edit = m; reply = null; box.querySelector('#ycText').value = m.text; ctx(); grow(); box.querySelector('#ycText').focus(); }]] : []),
     ...(m.hist ? [['clock', 'История изменений', () => { sheet(`<h3>История изменений</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.hist)}</p><div class="row"><button type="button" data-close>Закрыть</button></div>`); }]] : []),
     ['trash', 'Удалить у меня', () => chat('chat.delete', {id: m.id, all: false}), 'red'],
     ...(my ? [['trash', 'Удалить у всех', () => chat('chat.delete', {id: m.id, all: true}), 'red']] : [])
-  ]);
+  ], `<div class="ym-rx">${REACTIONS.map(x => `<span role="button" tabindex="0" data-rx="${x}" class="${x === cur ? 'on' : ''}">${x}</span>`).join('')}</div>`);
+  menuEl.addEventListener('click', e => { const b = e.target.closest('[data-rx]'); if(!b) return; closeMenu(); react(m.id, b.dataset.rx).catch(say); });
 }
+/* удаление переписки */
+function deleteChat(u){
+  const ov = sheet(`<h3>Удалить чат?</h3><p class="ys-hint">Переписка с ${esc(u.name)} будет удалена вместе с файлами. Вернуть её нельзя.</p>
+    <label class="yd-chk"><input type="checkbox" id="ydFr"> Также удалить из друзей</label>
+    <button type="button" class="wide danger-soft" data-del="0">Удалить у меня</button>
+    <button type="button" class="wide danger-fill" data-del="1">Удалить у меня и у собеседника</button>
+    <button type="button" class="wide" data-close>Отмена</button>`);
+  ov.addEventListener('click', async e => {
+    const b = e.target.closest('[data-del]'); if(!b) return;
+    const unfriend = ov.querySelector('#ydFr').checked; ov.remove();
+    try{
+      await tmApi('chat.clear', {to: u.id, all: b.dataset.del === '1'});
+      if(unfriend) await tmApi('chat.answer', {to: u.id, yes: false});
+      try{ localStorage.removeItem('yc-draft-' + me + '-' + u.id); }catch(err){}
+      if(peer && peer.id === u.id){ peer = null; msgs = []; location.hash = '#/chat'; }
+      await load(); lastList = ''; paint(); note('Чат удалён');
+    }catch(err){ say(err); }
+  });
+}
+const rowMenu = (x, y, u) => menu(x, y, [
+  ['user', 'Открыть профиль', () => location.hash = '#/u/' + u.id],
+  ...(u.ok ? [['trash', 'Удалить чат', () => deleteChat(u), 'red']] : [])
+]);
 async function addFriend(key){
   await tmApi('chat.add', {key}); find = ''; const f = box.querySelector('#ycFind'); if(f) f.value = '';
   await load(); paint(); note('Готово: заявка отправлена');
@@ -20215,12 +20498,23 @@ box.addEventListener('keydown', e => {
   if(e.target.id === 'ycText' && e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch()){ e.preventDefault(); submit(false); }
   else if(e.key === 'Enter' && e.target.classList.contains('yc-row')) e.target.click();
 });
-box.addEventListener('dblclick', e => { const m = e.target.closest('[data-m]'); if(m){ closeMenu(); chat('chat.react', {id:+m.dataset.m}).catch(say); } });
-box.addEventListener('contextmenu', e => { const el = e.target.closest('[data-m]'); if(!el || e.target.closest('a')) return; const m = msgs.find(x => x.id === +el.dataset.m); if(m){ e.preventDefault(); msgMenu(e.clientX, e.clientY, m); } });
+box.addEventListener('dblclick', e => { const m = e.target.closest('[data-m]'); if(m && !e.target.closest('button,img,a,audio')){ closeMenu(); react(+m.dataset.m, prefs().quick).catch(say); } });
+let hold = 0, held = false;
+const stopHold = () => clearTimeout(hold);
+box.addEventListener('touchstart', e => { held = false; stopHold(); const t = e.touches[0], el = e.target.closest('.yc-row,[data-m]'); if(!el) return;
+  hold = setTimeout(() => { held = true; openCtx(el, t.clientX, t.clientY); }, 480); }, {passive: true});
+['touchend','touchcancel','touchmove'].forEach(n => box.addEventListener(n, stopHold, {passive: true}));
+function openCtx(el, x, y){
+  if(el.dataset.m){ const m = msgs.find(v => v.id === +el.dataset.m); if(m) msgMenu(x, y, m); }
+  else { const u = list.find(v => v.id === +el.dataset.u); if(u) rowMenu(x, y, u); }
+}
+box.addEventListener('contextmenu', e => { const el = e.target.closest('.yc-row,[data-m]'); if(!el || e.target.closest('a')) return; e.preventDefault(); stopHold(); if(touch() && held) return; held = touch(); openCtx(el, e.clientX, e.clientY); });
 box.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'), a = el?.dataset.a, u = e.target.closest('[data-u]'), m = e.target.closest('[data-m]');
+  if(held){ held = false; e.preventDefault(); return; }
   if(e.target.classList.contains('sp')) return e.target.classList.toggle('on');
   if(e.target.closest('a,audio')) return;
+  const chip = e.target.closest('[data-r]'); if(chip) return react(+m.dataset.m, chip.dataset.r).catch(say);
   try{
     if(a === 'drawer') document.getElementById('sideOpen').click();
     else if(a === 'me') location.hash = '#/profile';
@@ -20229,21 +20523,143 @@ box.addEventListener('click', async e => {
     else if(a === 'addfound') await addFriend(find);
     else if(a === 'listmenu'){ const r = el.getBoundingClientRect(); menu(r.left, r.bottom + 6, [
       ['user', 'Добавить друга', addSheet], ['link', 'Моя ссылка-приглашение', () => copy(location.origin + location.pathname + '?friend=' + me, 'Ссылка скопирована')],
-      ['copy', 'Копировать мой ID', () => copy(String(me), 'ID профиля скопирован')], ['gear', 'Мой профиль и настройки', () => location.hash = '#/profile']]); }
+      ['copy', 'Копировать мой ID', () => copy(String(me), 'ID профиля скопирован')], ['image', 'Фон и вид чатов', () => chatLook()], ['gear', 'Настройки', () => location.hash = '#/settings']]); }
     else if(a === 'yes' || a === 'no'){ await tmApi('chat.answer', {to:+u.dataset.u, yes:a === 'yes'}); await load(); paint(); }
     else if(u){ const p = list.find(x => x.id === +u.dataset.u); if(p && p.ok) location.hash = '#/chat/' + p.id; else if(p) location.hash = '#/u/' + p.id; }
     else if(a === 'back') location.hash = '#/chat';
     else if(a === 'profile') location.hash = '#/u/' + peer.id;
-    else if(a === 'peermenu'){ const r = el.getBoundingClientRect(); menu(r.right - 240, r.bottom + 6, [['user', 'Открыть профиль', () => location.hash = '#/u/' + peer.id], ['copy', 'Копировать ID профиля', () => copy(String(peer.id), 'ID профиля скопирован')]]); }
+    else if(a === 'peermenu'){ const r = el.getBoundingClientRect(); menu(r.right - 240, r.bottom + 6, [['user', 'Открыть профиль', () => location.hash = '#/u/' + peer.id], ['image', 'Фон и вид чата', () => chatLook()], ['copy', 'Копировать ID профиля', () => copy(String(peer.id), 'ID профиля скопирован')], ['trash', 'Удалить чат', () => deleteChat(peer), 'red']]); }
     else if(a === 'go'){ if(rec || (!box.querySelector('#ycText').value.trim() && !edit)) await voice(); else submit(false); }
     else if(a === 'silent') submit(true);
     else if(a === 'cancel'){ if(edit){ box.querySelector('#ycText').value = getDraft(); } reply = edit = null; ctx(); grow(); }
-    else if(a === 'file'){ const x = msgs.find(v => v.id === +m.dataset.m), url = await getFile(x);
-      if(/^audio\//.test(x.ftype)){ const p = new Audio(url); p.controls = true; el.replaceWith(p); p.play().catch(() => {}); }
-      else { const l = document.createElement('a'); l.href = url; l.download = x.fname; l.click(); } }
+    else if(a === 'view') viewer(+m.dataset.m);
+    else if(a === 'download') await download(msgs.find(v => v.id === +m.dataset.m));
+    else if(a === 'play'){ const x = msgs.find(v => v.id === +m.dataset.m), url = await getFile(x), p = new Audio(url); p.controls = true; el.closest('.yfile').querySelector('.yfn').replaceWith(p); el.remove(); p.play().catch(() => {}); }
     else if(m && !getSelection().toString()){ const x = msgs.find(v => v.id === +m.dataset.m); if(x && e.detail < 2) msgMenu(e.clientX + 6, e.clientY + 6, x); }
   }catch(err){ say(err); }
 });
+const GRADS = [['#c9d6ff','#e2e2e2'],['#a8edea','#fed6e3'],['#d4fc79','#96e6a1'],['#fbc2eb','#a6c1ee'],['#f6d365','#fda085'],['#667eea','#764ba2'],['#2b5876','#4e4376'],['#0f2027','#2c5364']];
+const SOLIDS = ['#e6ebf2','#dfeee2','#f3e8dc','#f1e1ea','#b9c6d3','#566976','#2f3b52','#111418'];
+const BUBBLES = ['', '#34c759', '#af52de', '#ff9500', '#ff2d55', '#30b0c7', '#8e8e93'];
+const BG0 = () => ({type: 'none', color: SOLIDS[0], grad: 0, img: '', dim: 0, blur: 0, pat: '', patOp: 14});
+const bgCache = new Map();
+let bgDbP = null;
+const bgDb = () => bgDbP || (bgDbP = new Promise((ok, no) => { const r = indexedDB.open('yng-chat', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
+const bgKey = scope => 'bg:' + me + ':' + scope;
+async function bgGet(scope){
+  const k = bgKey(scope);
+  if(!bgCache.has(k)){
+    let v = null;
+    try{ const db = await bgDb(); v = await new Promise((ok, no) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => no(q.error); }); }catch(e){ console.error(e); }
+    if(!bgCache.has(k)) bgCache.set(k, v || {});
+  }
+  return bgCache.get(k);
+}
+let bgT = 0;
+function bgPut(scope){
+  const k = bgKey(scope); clearTimeout(bgT);
+  bgT = setTimeout(async () => { try{ const db = await bgDb(); const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(bgCache.get(k), k); tx.onerror = () => note('Не удалось сохранить фон'); }catch(e){ note('Не удалось сохранить фон'); } }, 250);
+}
+const theme = () => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const prefs = () => { let p = {}; try{ p = JSON.parse(localStorage.getItem('yng-chat-prefs-' + me)) || {}; }catch(e){} return Object.assign({size: 15, bubble: '', quick: '👍'}, p); };
+const setPrefs = o => { try{ localStorage.setItem('yng-chat-prefs-' + me, JSON.stringify(Object.assign(prefs(), o))); }catch(e){} applyBg(); };
+/* плитка из значка: рисуется один раз и кешируется */
+function patUrl(key, light){
+  if(!FP()[key]) return '';
+  const inner = FP()[key][1].replace(/currentColor/g, light ? '#ffffff' : '#000000');
+  const at = [[12,12,30,-14],[92,34,22,16],[44,88,24,8],[112,108,32,-10]].map(([x, y, s, r]) => `<g transform="translate(${x} ${y}) rotate(${r} ${s/2} ${s/2}) scale(${s/24})" fill="none">${inner}</g>`).join('');
+  return 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="156" height="156" viewBox="0 0 156 156">${at}</svg>`) + '")';
+}
+const lum = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000; };
+let bgSeq = 0;
+async function applyBg(){
+  const el = box.querySelector('#ycBg'); if(!el || !peer) return;
+  const seq = ++bgSeq, id = peer.id, th = theme();
+  const [own, all] = await Promise.all([bgGet(id), bgGet('all')]);
+  if(seq !== bgSeq || !el.isConnected) return;
+  const w = Object.assign(BG0(), own[th] || all[th] || {}), [base, pat, dim] = el.children;
+  const type = w.type === 'image' && !/^data:image\/(jpeg|png|webp);/.test(w.img) ? 'none' : w.type;
+  el.className = 'yc-bg ' + type;
+  base.style.background = type === 'color' ? w.color : type === 'grad' ? `linear-gradient(160deg,${GRADS[w.grad][0]},${GRADS[w.grad][1]})` : type === 'image' ? `center/cover no-repeat url("${w.img}")` : '';
+  base.style.filter = w.blur && type === 'image' ? `blur(${w.blur}px)` : '';
+  const darkBg = type === 'color' ? lum(w.color) < 128 : type === 'grad' ? lum(GRADS[w.grad][1]) < 128 : type === 'image' || th === 'dark';
+  pat.style.backgroundImage = patUrl(w.pat, darkBg); pat.style.opacity = w.patOp / 100;
+  dim.style.background = `rgba(0,0,0,${w.dim / 100})`;
+  const p = prefs(), conv = box.querySelector('.yc-conv');
+  conv.style.setProperty('--msg', p.size + 'px');
+  if(p.bubble) conv.style.setProperty('--bub', p.bubble); else conv.style.removeProperty('--bub');
+}
+new MutationObserver(applyBg).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyBg); }catch(e){}
+
+async function chatLook(){
+  document.querySelector('.yl')?.remove();
+  const here = peer ? peer.id : 0;
+  let scope = here || 'all', th = theme();
+  await Promise.all([bgGet('all'), here ? bgGet(here) : null]);
+  const el = document.createElement('aside'); el.className = 'yl yx';
+  const cur = () => { const own = bgCache.get(bgKey(scope)) || {}, all = bgCache.get(bgKey('all')) || {}; return Object.assign(BG0(), own[th] || all[th] || {}); };
+  const change = o => { const rec = bgCache.get(bgKey(scope)); rec[th] = Object.assign(cur(), o); bgPut(scope); applyBg(); };
+  const range = (k, label, v, max, unit) => `<label class="yl-r"><span>${label}<b>${v}${unit}</b></span><input type="range" data-k="${k}" data-u="${unit}" min="0" max="${max}" value="${v}"></label>`;
+  const draw = () => {
+    const w = cur(), p = prefs(), y = el.querySelector('.yl-scroll')?.scrollTop || 0;
+    const overridden = here && scope === 'all' && (bgCache.get(bgKey(here)) || {})[th];
+    el.innerHTML = `<header><b>Фон и вид чата</b><button type="button" class="ib" data-x aria-label="Закрыть">${ico('x')}</button></header><div class="yl-scroll">
+      <p class="ys-hint">Видите только вы. Настройка хранится в этом браузере.</p>
+      ${here ? seg('scope', scope === 'all' ? 'all' : 'one', [['one','Этот чат'],['all','Все чаты']]) : ''}
+      ${seg('theme', th, [['light','Светлая тема'],['dark','Тёмная тема']])}
+      ${overridden ? '<p class="ys-hint warn">У этого чата свой фон — общий здесь не виден.</p>' : th !== theme() ? '<p class="ys-hint warn">Эта тема сейчас не активна: фон появится при её включении.</p>' : ''}
+      <h4>Фон</h4>${seg('type', w.type, [['none','Обычный'],['color','Цвет'],['grad','Градиент'],['image','Фото']])}
+      ${w.type === 'color' ? `<div class="ys-colors">${SOLIDS.map(c => `<button type="button" data-solid="${c}" class="${c === w.color ? 'on' : ''}" style="--c1:${c};--c2:${c}" aria-label="${c}"></button>`).join('')}<label class="yl-own" title="Свой цвет"><input type="color" data-k="color" value="${w.color}"></label></div>` : ''}
+      ${w.type === 'grad' ? `<div class="ys-colors">${GRADS.map((g, i) => `<button type="button" data-grad="${i}" class="${i === w.grad ? 'on' : ''}" style="--c1:${g[0]};--c2:${g[1]}" aria-label="Градиент ${i + 1}"></button>`).join('')}</div>` : ''}
+      ${w.type === 'image' ? `<div class="yl-img" style="${w.img ? `background-image:url('${w.img}')` : ''}">${w.img ? '' : 'Нет изображения'}</div><button type="button" class="ys-btn" data-up>${ico('image')}Загрузить фото…</button><input type="file" id="ylFile" accept="image/jpeg,image/png,image/webp" hidden>` : ''}
+      ${range('dim', 'Затемнение', w.dim, 100, '%')}
+      ${w.type === 'image' ? range('blur', 'Размытие', w.blur, 30, ' px') : ''}
+      <h4>Узор из значков</h4><div class="ys-icons small"><button type="button" data-bpat="" class="${w.pat ? '' : 'on'}" aria-label="Без узора">∅</button>${Object.keys(FP()).map(k => `<button type="button" data-bpat="${k}" class="${w.pat === k ? 'on' : ''}" title="${esc(FP()[k][0])}" aria-label="${esc(FP()[k][0])}">${patSvg(k)}</button>`).join('')}</div>
+      ${w.pat ? range('patOp', 'Яркость узора', w.patOp, 60, '%') : ''}
+      <button type="button" class="ys-btn" data-reset>Сбросить фон</button>
+      <h4>Сообщения (для всех чатов)</h4>
+      <label class="yl-r"><span>Размер текста<b>${p.size} px</b></span><input type="range" data-p="size" min="13" max="20" value="${p.size}"></label>
+      <p class="yl-l">Цвет ваших сообщений</p><div class="ys-colors">${BUBBLES.map(c => `<button type="button" data-bub="${c}" class="${c === p.bubble ? 'on' : ''}" style="--c1:${c || 'var(--accent)'};--c2:${c || 'var(--accent)'}" aria-label="${c || 'Как в приложении'}"></button>`).join('')}</div>
+      <p class="yl-l">Реакция по двойному нажатию</p><div class="ys-icons small">${REACTIONS.map(x => `<button type="button" data-quick="${x}" class="${x === p.quick ? 'on' : ''}">${x}</button>`).join('')}</div></div>`;
+    el.querySelector('.yl-scroll').scrollTop = y;
+  };
+  const close = () => { el.remove(); removeEventListener('hashchange', close); };
+  el.addEventListener('click', async e => {
+    const t = e.target.closest('button'); if(!t) return;
+    const d = t.dataset, sg = t.closest('[data-seg]')?.dataset.seg;
+    if('x' in d) return close();
+    if(sg === 'scope') scope = d.v === 'all' ? 'all' : here;
+    else if(sg === 'theme') th = d.v;
+    else if(sg === 'type') change({type: d.v});
+    else if('solid' in d) change({color: d.solid});
+    else if('grad' in d) change({grad: +d.grad});
+    else if('bpat' in d) change({pat: d.bpat});
+    else if('up' in d) return el.querySelector('#ylFile').click();
+    else if('reset' in d){ const rec = bgCache.get(bgKey(scope)); delete rec[th]; bgPut(scope); applyBg(); note('Фон сброшен'); }
+    else if('bub' in d) setPrefs({bubble: d.bub});
+    else if('quick' in d) setPrefs({quick: d.quick});
+    draw();
+  });
+  el.addEventListener('input', e => {
+    const k = e.target.dataset.k, p = e.target.dataset.p;
+    if(p){ setPrefs({[p]: +e.target.value}); e.target.previousElementSibling.querySelector('b').textContent = e.target.value + ' px'; }
+    else if(k){ change({[k]: k === 'color' ? e.target.value : +e.target.value}); if(k !== 'color') e.target.previousElementSibling.querySelector('b').textContent = e.target.value + e.target.dataset.u; }
+  });
+  el.addEventListener('change', async e => {
+    if(e.target.id !== 'ylFile') return;
+    const f = e.target.files[0]; if(!f) return;
+    try{
+      const img = await createImageBitmap(f), k = Math.min(1, 1920 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      change({type: 'image', img: c.toDataURL('image/jpeg', .84)}); draw();
+    }catch(err){ note('Не удалось прочитать изображение'); }
+  });
+  el.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Escape') close(); });
+  addEventListener('hashchange', close);
+  draw(); document.body.appendChild(el);
+}
+
 let showSeq = 0;
 window.ycShow = async () => {
   if(!yngAuthed()){ box.innerHTML = `<div class="empty" style="margin-top:30vh">Войдите в аккаунт, чтобы открыть чаты<br><button type="button" class="pri" onclick="yngAccountOpen()">Войти</button><br><a href="#/">На главную</a></div>`; return; }
@@ -20259,7 +20675,7 @@ window.ycShow = async () => {
   }catch(e){ console.error(e); if(seq === showSeq) box.innerHTML = `<div class="empty" style="margin-top:30vh">Не удалось загрузить чаты.<br>${esc(ERR[e.message] || e.message)}<br><button type="button" class="pri" onclick="ycShow()">Повторить</button><br><a href="#/">На главную</a></div>`; }
 };
 if(/^#\/chat/.test(location.hash)) ycShow();
-if(/^#\/(profile|u\/)/.test(location.hash)) ypShow();
+if(/^#\/(profile|u\/|settings)/.test(location.hash)) ypShow();
 if(yngAuthed()) loadMine().catch(e => console.error(e));
 let lastPoll = 0, busy = false, invite = new URLSearchParams(location.search).get('friend');
 async function poll(){
