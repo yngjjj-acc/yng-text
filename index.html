@@ -19924,6 +19924,61 @@ setTimeout(go, 2500);
 .ycall-b{display:block;margin-top:10px}
 .ycall-b small{display:block;margin-bottom:8px;color:var(--text-2);font-size:13px}
 .yx .ycall a.cl-join{display:flex;width:100%;box-sizing:border-box;color:#fff}
+/* мои друзья */
+.yx .cl-frbtn{position:absolute;z-index:4;top:14px;right:14px;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--bg-elev) 68%,transparent);box-shadow:inset 0 0 0 1px var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:13.5px;font-weight:600}
+.yx .cl-frbtn svg{width:18px;height:18px}
+.cl-sideh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.yx .cl-sideh button{margin-right:4px;color:var(--accent);font-size:14px;font-weight:600}
+.yx .yd-box.fr-box{display:flex;flex-direction:column;gap:10px;width:min(760px,100%);height:min(720px,calc(100dvh - 32px));padding:18px;overflow:hidden;border-radius:28px}
+.fr-top{display:flex;align-items:center;gap:4px}
+.yd-box .fr-top h3{flex:1;margin:0 0 0 4px;font-size:24px;letter-spacing:-.02em}
+.yd-box.fr-box>input.in{flex:none;margin:0}
+.fr-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.fr-bar .cl-seg{margin:0;width:auto}
+.cl-seg em{font-style:normal;opacity:.6}
+.yx .fr-pick{color:var(--accent);font-size:14px;font-weight:600;padding:6px 4px}
+.fr-list{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;align-content:start}
+.fr-list>.cl-none{grid-column:1/-1;margin:0}
+.yx .fr-card{display:block;min-width:0;padding:12px;border-radius:22px;background:var(--bg-alt);text-align:left}
+.yx .fr-card.pick{cursor:pointer}
+.yx .fr-card.pick.on{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.fr-head{display:flex;align-items:center;gap:10px}
+.yx .fr-head .ava{width:48px;height:48px;font-size:18px}
+.fr-head .yc-dotw{position:relative;flex:none;display:block}
+.fr-head .yc-dotw>i{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#34c759;box-shadow:0 0 0 2px var(--bg-alt)}
+.fr-head .yc-dotw>i.busy{background:#ff453a}.fr-head .yc-dotw>i.away{background:#ff9f0a}
+.fr-name{flex:1;min-width:0}
+.fr-name b,.fr-name small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-name b{font-size:15.5px}
+.fr-name small{color:var(--text-3);font-size:13px}
+.fr-name small.on{color:var(--accent)}
+.yx .fr-head .ib{width:36px;height:36px}
+.yx .fr-head .ib svg{width:19px;height:19px}
+.yx .fr-star.on{color:#f5a623}
+.yx .fr-star.on svg{fill:currentColor}
+.fr-check{flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2)}
+.fr-card.on .fr-check{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:none}
+.fr-acts{display:flex;gap:6px;margin-top:10px}
+.yx .fr-chat,.yx .fr-no{display:inline-flex;flex:1;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:40px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.yx .fr-no{background:var(--bg-elev);color:var(--text)}
+.yx .fr-chat svg,.yx .fr-no svg{width:18px;height:18px}
+.yx .fr-foot button:disabled{opacity:.45;cursor:default}
+.fr-foot{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.fr-foot[hidden]{display:none}
+.fr-foot span{flex:1;font-weight:600;font-size:14px}
+.yx .fr-foot button{flex:none}
+.yx .yc-tabs button[data-a="friends"]{white-space:nowrap}
+@media (max-width:600px){
+  .yd.fr-ov{padding:0;align-items:flex-end}
+  .yx .yd-box.fr-box{width:100%;height:calc(100dvh - 12px - env(safe-area-inset-top,0px));max-height:none;padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0}
+  .fr-list{grid-template-columns:minmax(0,1fr)}
+  .fr-bar .cl-seg{width:100%}
+  .fr-pick{margin-left:auto}
+  .fr-foot{flex-wrap:wrap}
+  .fr-foot span{flex:1 0 100%}
+  .yx .fr-foot button{flex:1}
+  .cl-word{top:60px}
+}
 /* входящий звонок */
 .cl-ring{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9600;width:min(380px,calc(100vw - 24px));box-sizing:border-box;padding:20px;border-radius:var(--r-lg);color:var(--text);text-align:center;background:var(--bg-elev);box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 0 0 1px var(--line);animation:cl-drop .35s var(--ease)}
 @keyframes cl-drop{from{opacity:0;transform:translate(-50%,-30px)}}
@@ -20824,7 +20879,7 @@ function shell(){
   box.innerHTML = `<div class="yc ${peer ? 'open' : ''}"><div class="yc-list">
     <div class="yc-top"><button type="button" class="ib" data-a="drawer" aria-label="Открыть меню">${ico('menu')}</button><input class="yc-search" id="ycFind" type="search" placeholder="Поиск" autocomplete="off" aria-label="Поиск по чатам" value="${esc(find)}">
       <span data-a="me" title="Мой профиль" id="ycMe"></span><button type="button" class="ib" data-a="listmenu" aria-label="Меню чатов">${ico('more')}</button></div>
-    <div class="yc-tabs"><button type="button" data-a="all">Чаты</button><button type="button" data-a="req" id="ycReq">Запросы</button></div>
+    <div class="yc-tabs"><button type="button" data-a="all">Чаты</button><button type="button" data-a="req" id="ycReq">Запросы</button><button type="button" data-a="friends">Мои друзья</button></div>
     <div class="yc-scroll" id="ycList"></div></div>
     <div class="yc-conv">${peer ? '<div class="yc-bg" id="ycBg" aria-hidden="true"><div></div><div></div><div></div></div>' : ''}${conv}</div></div>`;
   if(peer){ box.querySelector('#ycText').value = getDraft(); grow(); paintHead(true); applyBg(); }
@@ -20854,7 +20909,7 @@ function paintList(){
     return `<div class="yc-row ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}" tabindex="0"><span class="yc-dotw">${ava(u.id, u.name)}${dot}</span><div class="mid">
       <div class="l1"><b>${esc(u.name)}</b>${u.ok && l ? `${my ? `<span class="yck">${l.id <= u.peer_read ? '✓✓' : '✓'}</span>` : ''}<time>${short(l.ts)}</time>` : ''}</div>
       <div class="l2"><span class="sub">${esc(sub)}</span>${u.ok && u.unread ? `<span class="n">${u.unread}</span>` : ''}${u.ok ? '' : `<span class="acts">${u.sender !== me ? '<button type="button" data-a="yes">Принять</button>' : ''}<button type="button" data-a="no" aria-label="Отклонить">✕</button></span>`}</div></div></div>`;
-  }).join('') || `<div class="empty">${f ? 'Ничего не найдено<br><button type="button" class="pri" data-a="addfound">Добавить «' + esc(find.trim()) + '»</button>' : tab === 'req' ? 'Новых заявок нет' : 'Здесь появятся ваши чаты<br><button type="button" class="pri" data-a="add">Добавить друга</button>'}</div>`;
+  }).join('') || `<div class="empty">${f ? 'Ничего не найдено<br><button type="button" class="pri" data-a="addfound">Добавить «' + esc(find.trim()) + '»</button>' : tab === 'req' ? 'Новых заявок нет' : 'Здесь появятся ваши чаты<br><button type="button" class="pri" data-a="friends">Мои друзья</button>'}</div>`;
 }
 /* с реакцией — отдельная строка под текстом: реакции слева, время справа */
 const foot = (rx, meta) => rx ? `<span class="ft">${rx}${meta}</span>` : meta;
@@ -20987,6 +21042,7 @@ box.addEventListener('click', async e => {
     else if(a === 'me') location.hash = '#/profile';
     else if(a === 'all' || a === 'req'){ tab = a; paint(); }
     else if(a === 'add') addSheet();
+    else if(a === 'friends') await openFriends();
     else if(a === 'addfound') await addFriend(find);
     else if(a === 'listmenu'){ const r = el.getBoundingClientRect(); menu(r.left, r.bottom + 6, [
       ['user', 'Добавить друга', addSheet], ['link', 'Моя ссылка-приглашение', () => copy(location.origin + location.pathname + '?friend=' + me, 'Ссылка скопирована')],
@@ -21306,11 +21362,11 @@ function drawCalls(){
     ${plan.length ? `<h2 class="cl-h2">Запланированные<em>${plan.length}</em></h2><div class="cl-grid">${plan.map(card).join('')}</div>` : ''}${history}`;
   const keep = vc.querySelector('.cl-people'), x = keep ? keep.scrollLeft : 0, y = keep ? keep.scrollTop : 0; /* список перерисовывается раз в 20 с */
   const again = !!vc.querySelector('.cl-head'), t = (performance.now() / 1000) % 1000;
-  vc.innerHTML = `<header class="cl-head"><h1 class="cl-word">Звонки</h1><div class="cl-scene">${tiles()}</div>
+  vc.innerHTML = `<header class="cl-head"><button type="button" class="cl-frbtn" data-c="friends">${ico('friends')}Мои друзья</button><h1 class="cl-word">Звонки</h1><div class="cl-scene">${tiles()}</div>
       <p class="cl-lead">Встречи один на один и всей командой в Google Meet</p>
       <div class="cl-dock">${act('video', 'video', 'Новая видеовстреча', 'main')}${act('audio', 'phone', 'Голосовой')}${act('plan', 'cal', 'Запланировать')}${act('code', 'link', 'По ссылке')}</div></header>
     <div class="cl-cols ${friends.length ? '' : 'solo'}"><div class="cl-main">${main.trim() ? main : '<div class="cl-blank"><h2>Пока нет звонков</h2><p>Создайте встречу — приглашённые друзья получат карточку в чате.</p></div>'}</div>
-    ${friends.length ? `<aside class="cl-side"><h2 class="cl-h2">Быстрый звонок</h2><div class="cl-people">${friends.map(person).join('')}</div></aside>` : ''}</div>`;
+    ${friends.length ? `<aside class="cl-side"><div class="cl-sideh"><h2 class="cl-h2">Быстрый звонок</h2><button type="button" data-c="friends">Все друзья</button></div><div class="cl-people">${friends.map(person).join('')}</div></aside>` : ''}</div>`;
   /* при обновлении анимация продолжается, а не начинается заново */
   if(again) vc.querySelectorAll('.cl-tile').forEach((el, i) => { el.style.animationDelay = -(t + i * 2) + 's'; });
   const list = vc.querySelector('.cl-people'); if(list){ list.scrollLeft = x; list.scrollTop = y; }
@@ -21420,6 +21476,7 @@ vc.addEventListener('click', e => {
   if(a === 'video' || a === 'audio') newCall({kind: a, to: []});
   else if(a === 'plan') newCall({kind: 'video', to: [], plan: true});
   else if(a === 'code') codeSheet();
+  else if(a === 'friends') openFriends().catch(say);
   else if(a === 'reload') loadCalls();
   else if(a === 'filter'){ clFilter = b.dataset.f; drawCalls(); }
   else if(a === 'quick'){ const r = b.getBoundingClientRect(), id = +b.dataset.u; menu(r.left, r.bottom + 4, [['video', 'Видеозвонок', () => newCall({kind: 'video', to: [id], direct: true})], ['phone', 'Голосовой звонок', () => newCall({kind: 'audio', to: [id], direct: true})]]); }
@@ -21427,6 +21484,140 @@ vc.addEventListener('click', e => {
   else if(a === 'again' && c){ const to = c.owner === myId ? others(c).map(m => m.id) : [c.owner]; newCall({kind: c.kind, to, direct: to.length === 1, title: c.title}); }
   else if(a === 'menu' && c){ const r = b.getBoundingClientRect(); callMenu(r.right - 240, r.bottom + 6, c); }
 });
+
+/* ---------- окно «Мои друзья» (из чатов и звонков) ---------- */
+Object.assign(P, {
+  friends:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20a6.500 6.500 0 0 1 13 0M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500a6.500 6.500 0 0 1 3.500 5.500',
+  star:'M12 3.500l2.600 5.300 5.900.900-4.250 4.100 1 5.800L12 16.900 6.750 19.600l1-5.800L3.500 9.700l5.900-.900z',
+  talk:'M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3.500V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+  group:'M10 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3.500 20a6.500 6.500 0 0 1 11-4.700M18 13v7M14.500 16.500h7'
+});
+/* избранное хранится на сервере; со старым worker (без поля fav) — только в этом браузере */
+const favKey = () => 'yng-fav-' + me;
+const localFavs = () => { try{ return new Set(JSON.parse(localStorage.getItem(favKey())) || []); }catch(e){ return new Set(); } };
+const synced = () => list.some(u => u.fav !== undefined);
+const favs = () => synced() ? new Set(list.filter(u => u.fav).map(u => u.id)) : localFavs();
+async function toggleFav(id, redraw){
+  const on = !favs().has(id);
+  if(!synced()){
+    const f = localFavs(); on ? f.add(id) : f.delete(id);
+    try{ localStorage.setItem(favKey(), JSON.stringify([...f])); }catch(e){ note('Браузер не даёт сохранить избранное'); }
+    return redraw();
+  }
+  const set = v => { const u = list.find(x => x.id === id); if(u) u.fav = v; redraw(); };
+  set(on ? 1 : 0); /* звёздочка меняется сразу, при ошибке возвращается */
+  try{ await tmApi('chat.fav', {to: id, on}); set(on ? 1 : 0); }catch(e){ set(on ? 0 : 1); throw e; }
+}
+/* отметки, сделанные раньше на этом устройстве, один раз переносятся на сервер */
+let movingFavs = false;
+async function moveFavs(){
+  if(movingFavs || !synced()) return;
+  const old = localFavs(); if(!old.size) return;
+  movingFavs = true;
+  try{
+    for(const u of list.filter(x => x.ok && !x.fav && old.has(x.id))){ await tmApi('chat.fav', {to: u.id, on: true}); u.fav = 1; }
+    localStorage.removeItem(favKey());
+  }catch(e){ console.error(e); } finally{ movingFavs = false; }
+}
+const isOnline = u => presence(u) === 'в сети';
+
+async function openFriends(){
+  if(document.querySelector('.fr-ov')) return;
+  let q = '', filter = 'all', selecting = false, last = '';
+  const chosen = new Set();
+  const ov = sheet(`<div class="fr-top"><h3>Мои друзья</h3><button type="button" class="ib" data-f="add" title="Добавить друга" aria-label="Добавить друга">${ico('plus')}</button><button type="button" class="ib" data-f="share" title="Скопировать ссылку-приглашение" aria-label="Скопировать ссылку-приглашение">${ico('link')}</button><button type="button" class="ib" data-close aria-label="Закрыть">${ico('x')}</button></div>
+    <input class="in" type="search" placeholder="Имя, @username или ID" aria-label="Поиск друзей" autocomplete="off">
+    <div class="fr-bar"><div class="cl-seg"></div><button type="button" class="fr-pick" data-f="select"></button></div>
+    <div class="fr-list"><div class="cl-none">Загрузка друзей…</div></div><div class="fr-foot" hidden></div>`);
+  ov.classList.add('fr-ov'); ov.querySelector('.yd-box').classList.add('fr-box');
+  ov.querySelector('[data-close]').focus(); /* чтобы на телефоне не открывалась клавиатура */
+  const $ = sel => ov.querySelector(sel);
+  const shut = () => { clearInterval(timer); removeEventListener('hashchange', shut); ov.remove(); };
+  addEventListener('hashchange', shut);
+
+  function card(u){
+    const st = presence(u), fav = favs().has(u.id), on = chosen.has(u.id);
+    const state = st || (u.username ? '@' + u.username : 'не в сети');
+    const top = `<span class="yc-dotw">${ava(u.id, u.name)}${st === 'в сети' || u.status === 'busy' || u.status === 'away' ? `<i class="${u.status}"></i>` : ''}</span>
+      <span class="fr-name"><b>${esc(u.name)}</b><small class="${st === 'в сети' ? 'on' : ''}">${esc(state)}${u.unread ? ` · новых: ${u.unread}` : ''}</small></span>`;
+    if(selecting) return `<button type="button" class="fr-card pick ${on ? 'on' : ''}" data-f="toggle" data-u="${u.id}" aria-pressed="${on}"><span class="fr-head">${top}<i class="fr-check"></i></span></button>`;
+    return `<article class="fr-card" data-u="${u.id}"><div class="fr-head">${top}
+        <button type="button" class="ib fr-star ${fav ? 'on' : ''}" data-f="fav" aria-pressed="${fav}" aria-label="${fav ? 'Убрать из избранного' : 'В избранное'}">${ico('star')}</button>
+        <button type="button" class="ib" data-f="more" aria-label="Ещё действия">${ico('more')}</button></div>
+      <div class="fr-acts"><button type="button" class="fr-chat" data-f="chat">${ico('talk')}${u.last ? 'Перейти в чат' : 'Начать чат'}</button>
+        <button type="button" class="cl-soft" data-f="audio" title="Позвонить" aria-label="Голосовой звонок">${ico('phone')}</button>
+        <button type="button" class="cl-soft" data-f="video" title="Видеозвонок" aria-label="Видеозвонок">${ico('video')}</button>
+        <button type="button" class="cl-soft" data-f="conf" title="Добавить в конференцию" aria-label="Добавить в конференцию">${ico('group')}</button></div></article>`;
+  }
+  const request = u => { const incoming = u.sender !== me;
+    return `<article class="fr-card" data-u="${u.id}"><div class="fr-head">${ava(u.id, u.name)}<span class="fr-name"><b>${esc(u.name)}</b><small>${incoming ? 'хочет добавить вас в друзья' : 'заявка отправлена'}</small></span></div>
+      <div class="fr-acts">${incoming ? '<button type="button" class="fr-chat" data-f="yes">Принять</button>' : ''}<button type="button" class="fr-no" data-f="no">${incoming ? 'Отклонить' : 'Отменить заявку'}</button></div></article>`; };
+
+  function render(){
+    const fr = list.filter(u => u.ok), req = list.filter(u => !u.ok), f = favs(), incoming = req.filter(u => u.sender !== me).length;
+    [...chosen].forEach(id => { if(!fr.some(u => u.id === id)) chosen.delete(id); });
+    const s = q.trim().toLowerCase();
+    const found = (filter === 'req' ? req : fr.filter(u => filter === 'online' ? isOnline(u) : filter === 'fav' ? f.has(u.id) : true))
+      .filter(u => !s || (u.name + ' ' + (u.username || '') + ' ' + u.id).toLowerCase().includes(s))
+      .sort((a, b) => (f.has(b.id) - f.has(a.id)) || (isOnline(b) - isOnline(a)) || a.name.localeCompare(b.name, 'ru'));
+    const chips = [['all', 'Все', fr.length], ['online', 'В сети', fr.filter(isOnline).length], ['fav', 'Избранные', fr.filter(u => f.has(u.id)).length], ['req', 'Заявки', incoming]];
+    const empty = s ? 'Никого не нашли' : filter === 'online' ? 'Сейчас никого нет в сети' : filter === 'fav' ? 'Отметьте друзей звёздочкой, и они появятся здесь' : filter === 'req' ? 'Новых заявок нет' : 'Друзей пока нет<br><button type="button" class="pri" data-f="add">Добавить друга</button>';
+    const html = [
+      chips.map(([k, t, n]) => `<button type="button" data-f="filter" data-k="${k}" class="${filter === k ? 'on' : ''}">${t}${n ? ' <em>' + n + '</em>' : ''}</button>`).join(''),
+      found.map(filter === 'req' ? request : card).join('') || `<div class="cl-none">${empty}</div>`,
+      selecting ? `<span>Выбрано: ${chosen.size}</span><button type="button" class="fr-no" data-f="group" data-k="audio" ${chosen.size ? '' : 'disabled'}>${ico('phone')}Голосовая</button><button type="button" class="fr-chat" data-f="group" data-k="video" ${chosen.size ? '' : 'disabled'}>${ico('video')}Конференция</button>` : ''
+    ];
+    const key = html.join('|') + selecting; if(key === last) return; last = key; /* без изменений не перерисовываем */
+    const el = $('.fr-list'), y = el.scrollTop;
+    $('.cl-seg').innerHTML = html[0]; el.innerHTML = html[1]; el.scrollTop = y;
+    $('.fr-foot').innerHTML = html[2]; $('.fr-foot').hidden = !selecting;
+    $('.fr-pick').textContent = selecting ? 'Отмена' : 'Выбрать несколько';
+    $('.fr-pick').hidden = !selecting && (filter === 'req' || fr.length < 2);
+  }
+  async function refresh(){
+    await load(); await moveFavs(); if(!ov.isConnected) return;
+    render(); if(!box.hidden) paint();
+    await loadPhotos(); if(ov.isConnected){ last = ''; render(); }
+  }
+  /* окно закрывается раньше, чем открывается звонок: список людей берём свежий */
+  async function startCall(o){ shut(); await callData(); await newCall(o); }
+  async function toConference(id, rect){
+    await callData();
+    const mineNow = calls.filter(c => c.owner === myId && !c.direct && (isLive(c) || isPlanned(c)) && !c.members.some(m => m.id === id)).slice(0, 6);
+    menu(rect.right - 240, rect.bottom + 6, [
+      ['plus', 'Новая конференция', () => startCall({kind: 'video', to: [id]})],
+      ...mineNow.map(c => ['video', 'В «' + esc(c.title) + '»', async () => { await tmApi('call.invite', {id: c.id, to: [id]}); note('Приглашение отправлено'); if(!vc.hidden) loadCalls(); }])
+    ]);
+  }
+  ov.querySelector('input').addEventListener('input', e => { q = e.target.value; render(); });
+  ov.addEventListener('click', async e => {
+    const b = e.target.closest('[data-f]'); if(!b) return;
+    const act = b.dataset.f, id = +(b.closest('[data-u]')?.dataset.u || 0), u = list.find(x => x.id === id);
+    try{
+      if(act === 'filter'){ filter = b.dataset.k; if(filter === 'req'){ selecting = false; chosen.clear(); } render(); }
+      else if(act === 'select'){ selecting = !selecting; chosen.clear(); render(); }
+      else if(act === 'toggle'){ if(!chosen.delete(id)){ if(chosen.size >= 20) return note(ERR.call_many); chosen.add(id); } render(); $(`[data-u="${id}"]`)?.focus(); }
+      else if(act === 'group') await startCall({kind: b.dataset.k, to: [...chosen]});
+      else if(act === 'add'){ addSheet(); }
+      else if(act === 'share') await copy(location.origin + location.pathname + '?friend=' + me, 'Ссылка-приглашение скопирована');
+      else if(act === 'fav') await toggleFav(id, render);
+      else if(act === 'chat'){ shut(); location.hash = '#/chat/' + id; }
+      else if(act === 'audio' || act === 'video') await startCall({kind: act, to: [id], direct: true});
+      else if(act === 'conf') await toConference(id, b.getBoundingClientRect());
+      else if(act === 'yes' || act === 'no'){ b.disabled = true; await tmApi('chat.answer', {to: id, yes: act === 'yes'}); await refresh(); }
+      else if(act === 'more' && u){ const r = b.getBoundingClientRect(); menu(r.right - 240, r.bottom + 6, [
+        ['user', 'Открыть профиль', () => { shut(); location.hash = '#/u/' + id; }],
+        ['copy', 'Копировать ID профиля', () => copy(String(id), 'ID профиля скопирован')],
+        ['trash', 'Удалить из друзей', () => {
+          const ask = sheet(`<h3>Удалить из друзей?</h3><p class="ys-hint">${esc(u.name)} исчезнет из списков друзей и чатов у вас обоих.</p><div class="row"><button type="button" data-close>Отмена</button><button type="button" class="danger" data-ok>Удалить</button></div>`);
+          ask.querySelector('[data-ok]').onclick = async () => { ask.remove(); try{ await tmApi('chat.answer', {to: id, yes: false}); if(peer && peer.id === id){ peer = null; msgs = []; if(!box.hidden) location.hash = '#/chat'; } await refresh(); note('Удалено из друзей'); }catch(err){ say(err); } };
+        }, 'red']]); }
+    }catch(err){ b.disabled = false; say(err); }
+  });
+  const timer = setInterval(() => { if(!ov.isConnected) return shut(); if(!document.hidden) refresh().catch(() => {}); }, 8000);
+  if(list.length){ render(); }
+  try{ await refresh(); }catch(e){ console.error(e); if(ov.isConnected && !list.length) $('.fr-list').innerHTML = `<div class="cl-none">Не удалось загрузить друзей.<br>${esc(ERR[e.message] || e.message)}</div>`; }
+}
 
 /* ---------- карточка приглашения в чате ---------- */
 function callCard(m){
