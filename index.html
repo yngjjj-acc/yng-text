@@ -19652,18 +19652,24 @@ setTimeout(go, 2500);
   const codeBlock = () => '<ol class="ys-steps"><li>Откройте <a href="https://t.me/' + BOT + '?start=code" target="_blank" rel="noopener">бота @' + BOT + '</a> и отправьте /code</li><li>Введите полученный код</li></ol>' + field('code', 'Код из бота', 'text', 'one-time-code');
   const way = (key, icon, title, state, ok, body) => '<details class="ys-way" data-way="' + key + '"><summary><i class="ys-i ys-w-' + key + '">' + icon + '</i><span><b>' + title + '</b><small>' + state + '</small></span>' + (ok ? '<em class="ys-ok">✓</em>' : '<em>›</em>') + '</summary><div class="ys-way-b">' + body + '</div></details>';
 
+  /* вход только по подписи Telegram: записи аккаунта на сервере ещё может не быть, но «Способы входа» всё равно нужны */
+  const tgOnly = () => { const u = (TG && TG.initDataUnsafe && TG.initDataUnsafe.user) || {};
+    return {name: [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || 'Без имени', login:'', hasPass:false, google:'', tg:true, tgUsername: u.username || '', fresh:true}; };
+
   function view(){
     if(!root || !root.isConnected) return;
-    const a = yngAcc(), tg = inTg(), logged = a && yngAuthed();
+    const tg = inTg(), a = yngAcc() || (tg && !yngSes() && mode === 'account' ? tgOnly() : null), logged = a && yngAuthed();
+    if(!a && yngSes() && mode === 'account'){ root.innerHTML = '<p class="ys-hint">Загрузка аккаунта…</p><div class="acc-err" role="alert"></div>'; return; }
     let h = '';
     if(logged){
       const open = [...root.querySelectorAll('details[open]')].map(d => d.dataset.way);
       h = '<div class="ys-card ys-id"><span class="ys-idava">' + esc(a.name.charAt(0).toUpperCase()) + '</span><div><b>' + esc(a.name) + '</b><small>' + (a.login ? '@' + esc(a.login) : 'Логин ещё не задан') + '</small></div></div>';
       h += '<h2 class="ys-h">Способы входа</h2><div class="ys-card">';
       h += way('pw', '🔑', 'Логин и пароль', a.hasPass ? 'Пароль задан' : 'Не настроено', a.hasPass, '<form data-f="password">' + (a.hasPass ? field('old', 'Текущий пароль', 'password', 'current-password') : field('login', 'Логин', 'text', 'username')) + field('password', 'Новый пароль (от 8 символов)', 'password', 'new-password') + btn(a.hasPass ? 'Сменить пароль' : 'Сохранить') + '</form>');
-      h += way('g', 'G', 'Google', a.google ? esc(a.google) : 'Не привязан', !!a.google, a.google ? '<p class="ys-hint">Можно входить одной кнопкой Google.</p>' : tg ? '<p class="ys-hint">Привязать Google можно на сайте в обычном браузере.</p>' : '<div class="acc-g" data-g="link"></div>');
+      h += way('g', 'G', 'Google', a.google ? esc(a.google) : 'Не привязан', !!a.google, a.google ? '<p class="ys-hint">Можно входить одной кнопкой Google.</p>' : tg ? '<p class="ys-hint">' + (a.hasPass ? '' : 'Сначала задайте логин и пароль. ') + 'Затем войдите с ними на сайте в обычном браузере и привяжите Google там.</p>' : '<div class="acc-g" data-g="link"></div>');
       h += way('tg', '✈', 'Telegram', a.tg ? (a.tgUsername ? '@' + esc(a.tgUsername) : 'Привязан') : 'Не привязан', a.tg, a.tg ? '<p class="ys-hint">Уведомления приходят в бота, а пароль можно восстановить по коду.</p>' : '<form data-f="tg">' + (tg ? '' : codeBlock()) + btn('Привязать Telegram') + '</form>');
       h += '</div><div class="acc-err" role="alert"></div><p class="ys-hint">Черновики пока хранятся только на этом устройстве.</p>';
+      if(a.fresh) h += link('login', 'У меня уже есть аккаунт — войти');
       if(yngSes() && !document.querySelector('.ys-nav')) h += '<button type="button" class="ys-btn red wide" data-out>Выйти из аккаунта</button>';
       root.innerHTML = h;
       open.forEach(k => { const d = root.querySelector('[data-way="' + k + '"]'); if(d) d.open = true; });
@@ -19674,6 +19680,7 @@ setTimeout(go, 2500);
       if(mode === 'reset') h += '<h2>Новый пароль</h2><p class="ys-hint">Работает, если к аккаунту привязан Telegram.</p><form data-f="reset">' + field('login', 'Логин', 'text', 'username') + codeBlock() + field('password', 'Новый пароль', 'password', 'new-password') + btn('Сменить и войти') + '</form>' + link('login', 'Назад ко входу');
       else if(mode === 'register') h += tabs + (tg ? '<p class="ys-hint">Ваши команды из Telegram сохранятся в новом аккаунте.</p>' : '') + '<form data-f="register">' + field('name', 'Имя', 'text', 'name') + field('login', 'Логин (латиница, цифры, . и _)', 'text', 'username') + field('password', 'Пароль (от 8 символов)', 'password', 'new-password') + field('again', 'Пароль ещё раз', 'password', 'new-password') + btn('Создать аккаунт') + '</form>';
       else h += tabs + '<form data-f="login">' + field('login', 'Логин', 'text', 'username') + field('password', 'Пароль', 'password', 'current-password') + btn('Войти') + '</form>' + link('reset', 'Забыли пароль?');
+      if(tg && !yngSes() && mode !== 'reset') h += link('account', 'К способам входа');
       h += (tg || mode === 'reset' ? '' : '<div class="ys-or">или</div><div class="acc-g" data-g="login"></div>') + '<div class="acc-err" role="alert"></div></div>';
       root.innerHTML = h;
     }
@@ -19711,6 +19718,8 @@ setTimeout(go, 2500);
     if(kind === 'reset') return signedIn(await call('auth.reset', {login, code: v.code, key: await deriveKey(login, v.password)}));
     if(kind === 'tg'){ const j = await call('auth.tg.link', {code: v.code || ''}); store(j.account); location.reload(); return; }
     if(kind === 'password'){
+      /* аккаунта ещё нет (только Telegram) — создаём его с этими логином и паролем */
+      if(!yngAcc()) return signedIn(await call('auth.register', {login, name: '', key: await deriveKey(login, v.password)}));
       const a = yngAcc(), l = a.hasPass ? a.login : login;
       const data = {login: l, key: await deriveKey(l, v.password)};
       if(a.hasPass) data.oldKey = await deriveKey(l, v.old);
@@ -19720,7 +19729,7 @@ setTimeout(go, 2500);
 
   window.yngAccountOpen = () => { if(location.hash === '#/settings/account') return; location.hash = '#/settings/account'; };
   window.yngAccountMount = async function(box){
-    root = box; mode = yngAcc() ? 'account' : inTg() ? 'register' : 'login';
+    root = box; mode = yngAcc() || yngAuthed() ? 'account' : 'login';
     box.addEventListener('click', async e => {
       const m = e.target.closest('[data-mode]'); if(m){ mode = m.dataset.mode; return view(); }
       const eye = e.target.closest('[data-eye]'); if(eye){ const i = eye.previousElementSibling, show = i.type === 'password'; i.type = show ? 'text' : 'password'; eye.textContent = show ? 'Скрыть' : 'Показать'; return; }
@@ -19743,86 +19752,193 @@ setTimeout(go, 2500);
 </script>
 <style id="calls-css">
 /* ===== Звонки ===== */
-#vCalls{max-width:960px;font-size:15px;line-height:1.4}
+#vCalls{max-width:1120px;padding-top:12px}
 #vCalls[hidden]{display:none!important}
-.cl-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-lg);padding:28px 24px 24px;color:#fff;background:#10132b}
-.cl-hero::before,.cl-hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.85;animation:cl-float 14s ease-in-out infinite alternate}
-.cl-hero::before{width:380px;height:380px;left:-90px;top:-170px;background:#3b6bff}
-.cl-hero::after{width:340px;height:340px;right:-70px;bottom:-190px;background:#c040c8;animation-delay:-7s}
-@keyframes cl-float{to{transform:translate(60px,30px) scale(1.15)}}
-.cl-hero h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.03em;color:#fff}
-.cl-hero p{margin:6px 0 22px;color:rgba(255,255,255,.75);max-width:460px}
-.cl-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.yx .cl-act{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:16px;border-radius:20px;text-align:left;color:#fff;background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .2s var(--ease),background .2s}
-.yx .cl-act:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
-.yx .cl-act i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#fff;color:#1b2150}
-.yx .cl-act b{font-weight:600}
-.cl-h2{margin:28px 4px 10px;font-size:19px;letter-spacing:-.01em}
-.cl-people{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
-.yx .cl-person{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:16px;font-size:12.5px}
-.yx .cl-person:hover{background:var(--accent-soft)}
-.yx .cl-person span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.cl-card{padding:16px;border-radius:var(--r-md);background:var(--bg-card);min-width:0}
-.cl-card.live{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tip) 55%,transparent)}
-.cl-card h3{margin:8px 0 2px;font-size:17px;overflow-wrap:anywhere}
-.cl-card small{color:var(--text-3)}
-.cl-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3)}
-.cl-tag.live{color:var(--tip)}
-.cl-tag.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;animation:cl-pulse 1.6s infinite}
-@keyframes cl-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tip) 60%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
-.cl-stack{display:flex;align-items:center;margin:12px 0}
-.yx .cl-stack .ava{width:32px;height:32px;font-size:13px;box-shadow:0 0 0 2px var(--bg-card)}
+/* сцена: крупное слово на фоне и «окна» участников, как на главной */
+.cl-head{position:relative;isolation:isolate;overflow:hidden;border-radius:36px;text-align:center;background:radial-gradient(60% 55% at 18% 12%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(50% 60% at 88% 40%,color-mix(in srgb,var(--take) 17%,transparent),transparent 70%),linear-gradient(180deg,#e3e5e9,#cdd0d6)}
+.cl-word{position:absolute;z-index:-1;left:0;right:0;top:40px;margin:0;font-size:clamp(58px,17.5vw,210px);font-weight:800;line-height:1;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;color:#fff;-webkit-mask-image:linear-gradient(#000 55%,rgba(0,0,0,.25));mask-image:linear-gradient(#000 55%,rgba(0,0,0,.25))}
+.cl-scene{position:relative;height:370px}
+.yx .cl-tile{position:absolute;left:calc(50% + var(--x));top:var(--y);width:var(--w);height:calc(var(--w) * .74);translate:-50% 0;rotate:var(--r);z-index:var(--z,1);display:grid;place-items:center;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.34));box-shadow:0 22px 44px rgba(25,35,70,.2),inset 0 0 0 1px rgba(255,255,255,.75);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);animation:cl-float 7s ease-in-out infinite alternate;animation-delay:var(--d);transition:scale .25s var(--ease)}
+.yx button.cl-tile:hover{scale:1.06;animation-play-state:paused}
+.yx .cl-tile .ava{width:calc(var(--w) * .34);height:calc(var(--w) * .34);font-size:calc(var(--w) * .14);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.cl-tile .nm{position:absolute;left:9px;bottom:9px;max-width:calc(100% - 46px);padding:3px 9px;border-radius:999px;background:rgba(20,22,32,.62);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-tile .mic{position:absolute;right:9px;bottom:9px;display:flex;align-items:flex-end;justify-content:center;gap:2px;width:26px;height:21px;padding:5px 0;box-sizing:border-box;border-radius:999px;background:var(--accent)}
+.cl-eq,.cl-tile .mic{--h:11px}
+.cl-tile .mic b,.cl-eq b{width:3px;height:var(--h);border-radius:2px;background:#fff;transform-origin:bottom;animation:cl-eq .9s ease-in-out infinite alternate}
+.cl-tile .mic b:nth-child(2),.cl-eq b:nth-child(2){animation-delay:-.45s}
+.cl-tile .mic b:nth-child(3),.cl-eq b:nth-child(3){animation-delay:-.7s}
+.cl-tile.ghost{color:var(--accent)}
+.yx .cl-tile.ghost svg{width:34px;height:34px}
+.cl-t0{--x:0px;--y:150px;--w:240px;--r:0deg;--z:3;--d:0s}
+.cl-t1{--x:-225px;--y:186px;--w:176px;--r:-7deg;--z:2;--d:-2s}
+.cl-t2{--x:225px;--y:176px;--w:176px;--r:7deg;--z:2;--d:-4s}
+.cl-t3{--x:-392px;--y:136px;--w:128px;--r:-12deg;--d:-3s}
+.cl-t4{--x:392px;--y:132px;--w:128px;--r:12deg;--d:-5s}
+@keyframes cl-float{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+@keyframes cl-eq{from{transform:scaleY(.3)}}
+.cl-lead{margin:0 auto 18px;padding:0 20px;max-width:520px;font-size:17px;color:var(--text-2)}
+.cl-dock{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100% - 24px);margin:0 12px 24px;padding:7px;box-sizing:border-box;border-radius:32px;background:color-mix(in srgb,var(--bg-elev) 68%,transparent);box-shadow:0 16px 40px rgba(25,35,70,.14),inset 0 0 0 1px var(--line);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.yx .cl-act{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s,transform .2s var(--ease)}
+.yx .cl-act:hover{background:var(--accent-soft)}
+.yx .cl-act:active{transform:scale(.96)}
+.yx .cl-act.main{padding:0 26px;background:var(--accent);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 40%,transparent)}
+.yx .cl-act.main:hover{background:var(--accent-h)}
+/* списки */
+.cl-cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 24px;align-items:start}
+.cl-cols.solo{grid-template-columns:minmax(0,1fr)}
+.cl-main{grid-column:1;grid-row:1;min-width:0}
+.cl-side{grid-column:2;grid-row:1;min-width:0}
+.cl-h2{margin:30px 4px 14px;font-size:22px;letter-spacing:-.02em}
+.cl-h2 em{margin-left:8px;font-style:normal;font-weight:600;color:var(--text-3)}
+/* идёт сейчас */
+.cl-now{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:20px;border-radius:28px;color:#fff;background:linear-gradient(125deg,#0057c2,#0a7cf0 55%,#5856d6);box-shadow:0 18px 40px rgba(0,87,194,.3)}
+.cl-now+.cl-now{margin-top:12px}
+.cl-now::after{content:"";position:absolute;z-index:-1;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.06),0 0 0 72px rgba(255,255,255,.04);background:rgba(255,255,255,.09)}
+.cl-now .info{flex:1 1 240px;min-width:0}
+.cl-live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cl-eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.cl-now h3{margin:8px 0 2px;font-size:clamp(20px,3vw,26px);letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere}
+.cl-now small{opacity:.82;font-size:13.5px}
+.cl-now .cl-stack{margin:14px 0 0}
+.cl-now .cl-stack em{color:rgba(255,255,255,.85)}
+.yx .cl-now .cl-stack .ava{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.cl-now .cl-btns{flex:none}
+.yx .cl-now a.cl-join{min-height:48px;padding:0 28px;background:#fff;color:#0057c2}
+.yx .cl-now .cl-soft{min-width:48px;min-height:48px;background:rgba(255,255,255,.18);color:#fff}
+/* запланированные */
+.cl-grid{display:grid;gap:10px}
+.cl-card{display:flex;align-items:center;gap:16px;min-width:0;padding:14px;border-radius:24px;background:var(--bg-card);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.cl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.cl-date{flex:none;width:64px;overflow:hidden;border-radius:16px;text-align:center;background:var(--bg-elev);box-shadow:0 4px 12px rgba(0,0,0,.08),inset 0 0 0 1px var(--line)}
+.cl-date span{display:block;padding:3px 0;background:var(--accent);color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cl-date b{display:block;padding:5px 0 6px;font-size:27px;line-height:1;letter-spacing:-.03em}
+.cl-card .info{flex:1;min-width:0}
+.cl-card h3{margin:0;font-size:16.5px;overflow-wrap:anywhere}
+.cl-card small{display:block;color:var(--text-3);font-size:13px}
+.cl-card small i{font-style:normal;font-weight:600;color:var(--accent)}
+.cl-card .cl-stack{margin:8px 0 0}
+.cl-stack{display:flex;align-items:center}
+.yx .cl-stack .ava{width:28px;height:28px;font-size:11.5px;box-shadow:0 0 0 2px var(--bg-card)}
 .cl-stack .ava+.ava{margin-left:-8px}
-.cl-stack em{margin-left:8px;font-style:normal;font-size:13px;color:var(--text-3)}
-.cl-btns{display:flex;flex-wrap:wrap;gap:8px}
-.yx .cl-join,a.cl-join{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:#1f9d4c;color:#fff;font-weight:600;text-decoration:none}
-.yx .cl-join:hover,a.cl-join:hover{filter:brightness(1.08);text-decoration:none;color:#fff}
+.cl-stack em{margin-left:9px;font-style:normal;font-size:12.5px;color:var(--text-3)}
+.cl-btns{display:flex;gap:8px}
+.yx .cl-join,a.cl-join{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.yx .cl-join:hover,a.cl-join:hover{background:var(--accent-h);text-decoration:none;color:#fff}
 .cl-join svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.yx .cl-soft{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.yx .cl-soft{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:40px;min-height:40px;padding:0 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;transition:background .2s,color .2s}
 .yx .cl-soft svg{width:19px;height:19px}
-.cl-seg{display:flex;gap:6px;margin:0 0 8px;overflow-x:auto}
-.yx .cl-seg button{padding:7px 14px;border-radius:999px;background:var(--bg-card);font-size:13.5px;white-space:nowrap}
-.yx .cl-seg button.on{background:var(--text);color:var(--bg)}
-.cl-list{border-radius:var(--r-md);background:var(--bg-card);overflow:hidden}
-.cl-row{display:flex;align-items:center;gap:12px;padding:10px 12px}
-.cl-row+.cl-row{border-top:1px solid var(--line)}
+/* быстрый звонок */
+.cl-people{padding:8px;border-radius:28px;background:var(--bg-card)}
+.cl-person{display:flex;align-items:center;gap:4px;padding-right:4px;border-radius:18px;transition:background .2s}
+.cl-person:hover{background:var(--bg-elev)}
+.yx .cl-who{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:7px 8px;text-align:left;font-size:14.5px;font-weight:550}
+.cl-who span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yx .cl-who .ava{width:40px;height:40px;font-size:15px}
+.yx .cl-person .cl-soft:hover{background:var(--accent);color:#fff}
+/* история */
+.cl-histh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:30px 0 4px}
+.cl-histh .cl-h2{margin:0 4px}
+.cl-seg{display:flex;gap:2px;max-width:100%;overflow-x:auto;padding:4px;border-radius:999px;background:var(--bg-card);scrollbar-width:none}
+.yx .cl-seg button{padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--text-2);white-space:nowrap}
+.yx .cl-seg button.on{background:var(--bg-elev);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.cl-day{margin:16px 8px 6px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.cl-list{padding:6px;border-radius:24px;background:var(--bg-card)}
+.cl-row{display:flex;align-items:center;gap:12px;padding:8px 6px 8px 8px;border-radius:18px;transition:background .2s}
+.cl-row:hover{background:var(--bg-elev)}
+.cl-face{position:relative;flex:none}
+.yx .cl-face .ava{width:44px;height:44px;font-size:16px}
+.cl-face i{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg-elev);color:var(--text-2);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.yx .cl-face i svg{width:12px;height:12px;stroke-width:2.2}
 .cl-row .mid{flex:1;min-width:0}
-.cl-row b,.cl-row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-row b,.cl-row small{display:block}
+.cl-row b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cl-row small{color:var(--text-3);font-size:13px}
-.cl-row.missed b{color:#e5484d}
+.cl-row.missed b,.cl-row.missed small,.cl-row.missed .cl-face i{color:#e0342b}
+.yx .cl-row .cl-soft{background:transparent}
+.yx .cl-row .cl-soft:hover{background:var(--accent-soft)}
+.cl-none{margin-top:12px;padding:28px 16px;border-radius:24px;background:var(--bg-card);text-align:center;color:var(--text-3);font-size:14px}
+.cl-blank{margin-top:30px;padding:40px 20px;border:2px dashed var(--line-2);border-radius:var(--r-lg);text-align:center}
+.cl-blank h2{margin:0 0 6px;font-size:19px}
+.cl-blank p{max-width:420px;margin:0 auto;color:var(--text-3);font-size:14.5px}
 .cl-empty{padding:34px 16px;text-align:center;color:var(--text-3)}
+/* тёмная тема */
+:root[data-theme="dark"] .cl-head{background:radial-gradient(60% 55% at 18% 12%,rgba(41,151,255,.24),transparent 70%),radial-gradient(50% 60% at 88% 40%,rgba(125,122,255,.24),transparent 70%),linear-gradient(180deg,#1b1c21,#101114)}
+:root[data-theme="dark"] .cl-word{color:rgba(255,255,255,.09)}
+:root[data-theme="dark"] .yx .cl-tile{background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05));box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.16)}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) .cl-head{background:radial-gradient(60% 55% at 18% 12%,rgba(41,151,255,.24),transparent 70%),radial-gradient(50% 60% at 88% 40%,rgba(125,122,255,.24),transparent 70%),linear-gradient(180deg,#1b1c21,#101114)}
+:root:not([data-theme="light"]) .cl-word{color:rgba(255,255,255,.09)}
+:root:not([data-theme="light"]) .yx .cl-tile{background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05));box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.16)}
+}
+@media (max-width:860px){
+  #vCalls{padding-left:14px;padding-right:14px}
+  .cl-head{border-radius:28px}
+  .cl-word{top:44px;font-size:19vw}
+  .cl-scene{height:262px}
+  .cl-t0{--y:108px;--w:174px}
+  .cl-t1{--x:-31vw;--y:130px;--w:112px}
+  .cl-t2{--x:31vw;--y:122px;--w:112px}
+  .cl-t3,.cl-t4{display:none}
+  .cl-tile.aux .nm,.cl-tile.aux .mic{display:none}
+  .cl-lead{font-size:15px}
+  .cl-dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:calc(100% - 20px);margin:0 10px 10px;border-radius:26px}
+  .yx .cl-act{flex-direction:column;gap:4px;min-height:60px;padding:6px 2px;border-radius:19px;font-size:12px}
+  .yx .cl-act.main{grid-column:1/-1;flex-direction:row;gap:9px;min-height:50px;font-size:15.5px}
+  .cl-cols{grid-template-columns:minmax(0,1fr)}
+  .cl-main,.cl-side{grid-column:1;grid-row:auto}
+  .cl-side{grid-row:1}
+  .cl-people{display:flex;gap:4px;overflow-x:auto;padding:12px 8px;scrollbar-width:none}
+  .cl-person{flex:none;width:74px;padding:0}
+  .yx .cl-who{flex-direction:column;gap:6px;width:100%;padding:0 2px;font-size:12px;text-align:center}
+  .yx .cl-who .ava{width:52px;height:52px;font-size:19px}
+  .cl-who span:last-child{max-width:100%}
+  .yx .cl-person .cl-soft{display:none}
+  .cl-now .cl-btns{flex:1 1 100%}
+  .cl-now a.cl-join{flex:1}
+  .cl-card{flex-wrap:wrap;gap:12px}
+  .cl-card .cl-btns{flex:1 1 100%}
+  .cl-card a.cl-join{flex:1}
+  .cl-seg{width:100%;margin-top:10px}
+  .yx .cl-seg button{flex:1 0 auto;padding:6px;font-size:12.5px}
+  .yx .cl-row .cl-soft{min-width:36px;padding:0 6px}
+}
 /* выбор участников */
 .cl-pick{max-height:min(34vh,300px);overflow:auto;margin:8px 0}
 .yx .cl-pick label{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:12px;cursor:pointer}
 .yx .cl-pick .ava{width:36px;height:36px;font-size:14px}
 .cl-pick label>span:nth-child(2){flex:1;min-width:0}
 .yd-box input.in[hidden]{display:none}
-.cl-pick input{width:20px;height:20px;accent-color:var(--accent)}
+.yx .cl-pick label{margin:0 0 2px;transition:background .15s}
+.cl-pick label:hover{background:var(--bg-alt)}
+.cl-pick label:has(input:checked){background:var(--accent-soft)}
+.cl-pick input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0 6px 0 0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2);cursor:pointer}
+.cl-pick input:checked{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:none}
 .yx .yd-box .cl-full{display:flex;width:100%;margin-top:8px}
 /* карточка приглашения в чате */
-.ycall{display:block;width:min(270px,68vw);overflow:hidden;border-radius:16px;background:var(--bg-elev);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
-.ycall-top{display:flex;align-items:center;gap:10px;padding:12px;color:#fff;background:linear-gradient(135deg,#3b5bdb,#9c36b5)}
-.ycall-top.audio{background:linear-gradient(135deg,#0b7285,#2b8a3e)}
-.yx .ycall-top svg{width:26px;height:26px}
+.ycall{display:block;width:min(270px,68vw);padding:12px;box-sizing:border-box;border-radius:18px;background:var(--bg-elev);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.ycall-top{display:flex;align-items:center;gap:11px}
+.ycall-top i{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.ycall-top>span{min-width:0}
 .ycall-top b,.ycall-top small{display:block;overflow-wrap:anywhere}
-.ycall-top small{opacity:.8;font-size:12px}
-.ycall-b{display:block;padding:10px 12px 12px}
-.ycall-b small{display:block;margin-bottom:8px;color:var(--text-3);font-size:12.5px}
+.ycall-top small{color:var(--text-3);font-size:12.5px}
+.ycall-b{display:block;margin-top:10px}
+.ycall-b small{display:block;margin-bottom:8px;color:var(--text-2);font-size:13px}
 .yx .ycall a.cl-join{display:flex;width:100%;box-sizing:border-box;color:#fff}
 /* входящий звонок */
-.cl-ring{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9600;width:min(380px,calc(100vw - 24px));box-sizing:border-box;padding:18px;border-radius:28px;color:#fff;text-align:center;background:rgba(20,22,40,.94);box-shadow:0 24px 70px rgba(0,0,0,.45);animation:cl-drop .35s var(--ease)}
+.cl-ring{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9600;width:min(380px,calc(100vw - 24px));box-sizing:border-box;padding:20px;border-radius:var(--r-lg);color:var(--text);text-align:center;background:var(--bg-elev);box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 0 0 1px var(--line);animation:cl-drop .35s var(--ease)}
 @keyframes cl-drop{from{opacity:0;transform:translate(-50%,-30px)}}
-.cl-ring .ic{display:grid;place-items:center;margin:0 auto 10px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3b5bdb,#9c36b5);animation:cl-wave 1.4s infinite}
-@keyframes cl-wave{0%{box-shadow:0 0 0 0 rgba(140,110,255,.55)}100%{box-shadow:0 0 0 22px rgba(140,110,255,0)}}
+.cl-ring .ic{display:grid;place-items:center;margin:0 auto 12px;width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;animation:cl-wave 1.4s infinite}
+@keyframes cl-wave{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 20px transparent}}
 .cl-ring svg{width:28px;height:28px}
 .cl-ring b,.cl-ring small{display:block;overflow-wrap:anywhere}
-.cl-ring small{opacity:.7;margin-top:2px}
-.cl-ring .cl-btns{justify-content:center;margin-top:14px}
-.yx.cl-ring .cl-no{min-height:40px;padding:0 18px;border-radius:999px;background:#e5484d;color:#fff;font-weight:600}
+.cl-ring b{font-size:18px}
+.cl-ring small{color:var(--text-3);margin-top:2px}
+.cl-ring .cl-btns{justify-content:center;margin-top:16px}
+.cl-ring .cl-btns>*{flex:1}
+.yx.cl-ring .cl-no{min-height:40px;padding:0 18px;border-radius:999px;background:rgba(224,52,43,.12);color:#e0342b;font-weight:600}
 #callBadge[hidden]{display:none}
 #callBadge:not([hidden]){margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:#e5484d;color:#fff;font-size:12px;line-height:20px;text-align:center;font-style:normal}
-@media (prefers-reduced-motion:reduce){.cl-hero::before,.cl-hero::after,.cl-tag.live::before,.cl-ring,.cl-ring .ic{animation:none}}
+@media (prefers-reduced-motion:reduce){.cl-tile,.cl-tile .mic b,.cl-eq b,.cl-ring,.cl-ring .ic{animation:none}}
 </style>
 <style id="social-css">
 /* ===== шапка: прозрачная, только кнопки меню и поиска ===== */
@@ -21113,11 +21229,11 @@ async function callData(){
 async function loadCalls(){
   const seq = ++callsSeq;
   try{ await callData(); if(seq === callsSeq && !vc.hidden) drawCalls(); }
-  catch(e){ console.error(e); if(seq === callsSeq && !vc.querySelector('.cl-hero')) vc.innerHTML = `<div class="cl-empty">Не удалось загрузить звонки.<br>${esc(ERR[e.message] || e.message)}<br><button type="button" class="pri" data-c="reload">Повторить</button></div>`; }
+  catch(e){ console.error(e); if(seq === callsSeq && !vc.querySelector('.cl-head')) vc.innerHTML = `<div class="cl-empty">Не удалось загрузить звонки.<br>${esc(ERR[e.message] || e.message)}<br><button type="button" class="pri" data-c="reload">Повторить</button></div>`; }
 }
 window.yxCalls = async () => {
   if(!yngAuthed()){ vc.innerHTML = `<div class="cl-empty">Войдите в аккаунт, чтобы звонить<br><button type="button" class="pri" onclick="yngAccountOpen()">Войти</button></div>`; return; }
-  if(!vc.querySelector('.cl-hero')) vc.innerHTML = '<div class="cl-empty">Загрузка звонков…</div>';
+  if(!vc.querySelector('.cl-head')) vc.innerHTML = '<div class="cl-empty">Загрузка звонков…</div>';
   seenCalls();
   meetInit().catch(e => console.error(e));
   await loadCalls();
@@ -21133,32 +21249,71 @@ function stack(c){
   const ms = others(c), joined = c.members.filter(m => m.state === 'joined').length;
   return `<div class="cl-stack">${ms.slice(0, 5).map(m => ava(m.id, m.name)).join('')}<em>${ms.length ? `${c.members.length} участн. · перешли: ${joined}` : 'пока только вы'}</em></div>`;
 }
+const WAVE = '<b></b><b></b><b></b>';
+function until(ts){
+  const m = Math.max(1, Math.round((ts - Date.now()) / 60000));
+  return m < 60 ? `через ${m} мин` : m < 1440 ? `через ${Math.round(m / 60)} ч` : `через ${Math.round(m / 1440)} дн`;
+}
+function dayName(ts){
+  const d = new Date(ts).toDateString(), now = new Date();
+  if(d === now.toDateString()) return 'Сегодня';
+  now.setDate(now.getDate() - 1);
+  return d === now.toDateString() ? 'Вчера' : new Date(ts).toLocaleDateString('ru', {day:'numeric', month:'long'});
+}
+const clock = ts => new Date(ts).toLocaleTimeString('ru', {hour:'2-digit', minute:'2-digit'});
+const moreBtn = c => `<button type="button" class="cl-soft" data-c="menu" data-id="${c.id}" aria-label="Действия">${ico('more')}</button>`;
+function liveCard(c){
+  return `<article class="cl-now"><div class="info"><span class="cl-live"><span class="cl-eq">${WAVE}</span>Идёт сейчас</span>
+    <h3>${esc(callTitle(c))}</h3><small>${c.kind === 'audio' ? 'Голосовой звонок' : 'Видеовстреча'} · с ${clock(c.starts || c.created)}${c.owner === myId ? ' · вы организатор' : ''}</small>${stack(c)}</div>
+    <div class="cl-btns">${joinBtn(c.url, c.id)}${moreBtn(c)}</div></article>`;
+}
 function card(c){
-  const live = isLive(c);
-  return `<article class="cl-card ${live ? 'live' : ''}"><span class="cl-tag ${live ? 'live' : ''}">${live ? 'Сейчас' : whenText(c.starts)}</span>
-    <h3>${esc(callTitle(c))}</h3><small>${c.kind === 'audio' ? 'Голосовой звонок' : 'Видеовстреча'}${c.owner === myId ? ' · вы организатор' : ''}</small>${stack(c)}
-    <div class="cl-btns">${joinBtn(c.url, c.id)}<button type="button" class="cl-soft" data-c="menu" data-id="${c.id}" aria-label="Действия">${ico('more')}</button></div></article>`;
+  const d = new Date(c.starts);
+  return `<article class="cl-card"><div class="cl-date"><span>${d.toLocaleDateString('ru', {day:'numeric', month:'short'}).split(' ')[1].replace('.', '')}</span><b>${d.getDate()}</b></div>
+    <div class="info"><h3>${esc(callTitle(c))}</h3><small>${clock(c.starts)} · ${c.kind === 'audio' ? 'голос' : 'видео'} · <i>${until(c.starts)}</i></small>${stack(c)}</div>
+    <div class="cl-btns">${joinBtn(c.url, c.id)}${moreBtn(c)}</div></article>`;
 }
 function row(c){
   const out = c.owner === myId, missed = isMissed(c), who = others(c)[0] || {id: myId, name: c.title};
-  const sub = `${missed ? 'Пропущенный' : out ? 'Исходящий' : 'Входящий'} · ${c.kind === 'audio' ? 'голос' : 'видео'} · ${whenText(c.starts || c.created)}`;
-  return `<div class="cl-row ${missed ? 'missed' : ''}">${ava(who.id, who.name)}<div class="mid"><b>${esc(callTitle(c))}</b><small>${esc(sub)}</small></div>
-    <button type="button" class="cl-soft" data-c="again" data-id="${c.id}" aria-label="Позвонить ещё раз">${ico(c.kind === 'audio' ? 'phone' : 'video')}</button>
-    <button type="button" class="cl-soft" data-c="menu" data-id="${c.id}" aria-label="Действия">${ico('more')}</button></div>`;
+  const sub = `${missed ? 'Пропущенный' : out ? 'Исходящий' : 'Входящий'} · ${clock(c.starts || c.created)}`;
+  return `<div class="cl-row ${missed ? 'missed' : ''}"><span class="cl-face">${ava(who.id, who.name)}<i>${ico(c.kind === 'audio' ? 'phone' : 'video')}</i></span><div class="mid"><b>${esc(callTitle(c))}</b><small>${esc(sub)}</small></div>
+    <button type="button" class="cl-soft" data-c="again" data-id="${c.id}" aria-label="Позвонить ещё раз">${ico(c.kind === 'audio' ? 'phone' : 'video')}</button>${moreBtn(c)}</div>`;
+}
+function days(list){
+  const groups = new Map();
+  list.forEach(c => { const k = dayName(c.starts || c.created); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(c); });
+  return [...groups].map(([k, l]) => `<h3 class="cl-day">${k}</h3><div class="cl-list">${l.map(row).join('')}</div>`).join('');
+}
+const person = p => `<div class="cl-person"><button type="button" class="cl-who" data-c="quick" data-u="${p.id}">${ava(p.id, p.name)}<span>${esc(p.name)}</span></button>
+  <button type="button" class="cl-soft" data-c="dm" data-k="audio" data-u="${p.id}" aria-label="${esc('Голосовой звонок: ' + p.name)}">${ico('phone')}</button>
+  <button type="button" class="cl-soft" data-c="dm" data-k="video" data-u="${p.id}" aria-label="${esc('Видеозвонок: ' + p.name)}">${ico('video')}</button></div>`;
+/* «окна» участников: друзья открывают меню звонка, пустые места — новую встречу */
+function tiles(){
+  const icons = ['video', 'plus', 'phone', 'cal', 'link'], cmds = ['video', 'video', 'audio', 'plan', 'code'], tips = ['Новая видеовстреча', 'Новая встреча', 'Голосовой звонок', 'Запланировать', 'Войти по ссылке'];
+  return icons.map((icon, i) => { const p = people[i], cls = `cl-tile cl-t${i}${i ? ' aux' : ''}`;
+    return p ? `<button type="button" class="${cls}" data-c="quick" data-u="${p.id}" aria-label="${esc('Позвонить: ' + p.name)}">${ava(p.id, p.name)}<span class="nm">${esc(p.name.split(' ')[0])}</span>${i < 3 ? `<span class="mic">${WAVE}</span>` : ''}</button>`
+      : `<button type="button" class="${cls} ghost" data-c="${cmds[i]}" aria-label="${tips[i]}">${ico(icon)}</button>`; }).join('');
 }
 function drawCalls(){
   const live = calls.filter(isLive), plan = calls.filter(isPlanned).sort((a, b) => a.starts - b.starts);
-  const past = calls.filter(c => !isLive(c) && !isPlanned(c)).filter(c => clFilter === 'all' || (clFilter === 'missed' ? isMissed(c) : clFilter === 'out' ? c.owner === myId : c.owner !== myId));
-  const act = (c, i, t) => `<button type="button" class="cl-act" data-c="${c}"><i>${ico(i)}</i><b>${t}</b></button>`;
+  const all = calls.filter(c => !isLive(c) && !isPlanned(c)).sort((a, b) => (b.starts || b.created) - (a.starts || a.created));
+  const past = all.filter(c => clFilter === 'all' || (clFilter === 'missed' ? isMissed(c) : clFilter === 'out' ? c.owner === myId : c.owner !== myId));
+  const act = (c, i, t, cls) => `<button type="button" class="cl-act ${cls || ''}" data-c="${c}">${ico(i)}<span>${t}</span></button>`;
   const friends = people.slice(0, 20);
-  vc.innerHTML = `<div class="cl-hero"><h1>Звонки</h1><p>Встречи один на один и всей командой в Google Meet. Приглашённые получат карточку в чате.</p>
-      <div class="cl-acts">${act('video', 'video', 'Видеовстреча')}${act('audio', 'phone', 'Голосовой звонок')}${act('plan', 'cal', 'Запланировать')}${act('code', 'link', 'Войти по ссылке')}</div></div>
-    ${friends.length ? `<h2 class="cl-h2">Быстрый звонок</h2><div class="cl-people">${friends.map(p => `<button type="button" class="cl-person" data-c="quick" data-u="${p.id}">${ava(p.id, p.name)}<span>${esc(p.name)}</span></button>`).join('')}</div>` : ''}
-    ${live.length ? `<h2 class="cl-h2">Идут сейчас</h2><div class="cl-grid">${live.map(card).join('')}</div>` : ''}
-    ${plan.length ? `<h2 class="cl-h2">Запланированные</h2><div class="cl-grid">${plan.map(card).join('')}</div>` : ''}
-    <h2 class="cl-h2">История</h2>
-    <div class="cl-seg">${[['all','Все'],['in','Входящие'],['out','Исходящие'],['missed','Пропущенные']].map(([k, t]) => `<button type="button" data-c="filter" data-f="${k}" class="${clFilter === k ? 'on' : ''}">${t}</button>`).join('')}</div>
-    <div class="cl-list">${past.map(row).join('') || '<div class="cl-empty">Здесь пока пусто</div>'}</div>`;
+  const history = all.length ? `<div class="cl-histh"><h2 class="cl-h2">История</h2><div class="cl-seg">${[['all','Все'],['in','Входящие'],['out','Исходящие'],['missed','Пропущенные']].map(([k, t]) => `<button type="button" data-c="filter" data-f="${k}" class="${clFilter === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+    ${past.length ? days(past) : '<div class="cl-none">В этом разделе пусто</div>'}` : '';
+  const main = `${live.length ? `<h2 class="cl-h2">Сейчас в эфире</h2>${live.map(liveCard).join('')}` : ''}
+    ${plan.length ? `<h2 class="cl-h2">Запланированные<em>${plan.length}</em></h2><div class="cl-grid">${plan.map(card).join('')}</div>` : ''}${history}`;
+  const keep = vc.querySelector('.cl-people'), x = keep ? keep.scrollLeft : 0, y = keep ? keep.scrollTop : 0; /* список перерисовывается раз в 20 с */
+  const again = !!vc.querySelector('.cl-head'), t = (performance.now() / 1000) % 1000;
+  vc.innerHTML = `<header class="cl-head"><h1 class="cl-word">Звонки</h1><div class="cl-scene">${tiles()}</div>
+      <p class="cl-lead">Встречи один на один и всей командой в Google Meet</p>
+      <div class="cl-dock">${act('video', 'video', 'Новая видеовстреча', 'main')}${act('audio', 'phone', 'Голосовой')}${act('plan', 'cal', 'Запланировать')}${act('code', 'link', 'По ссылке')}</div></header>
+    <div class="cl-cols ${friends.length ? '' : 'solo'}"><div class="cl-main">${main.trim() ? main : '<div class="cl-blank"><h2>Пока нет звонков</h2><p>Создайте встречу — приглашённые друзья получат карточку в чате.</p></div>'}</div>
+    ${friends.length ? `<aside class="cl-side"><h2 class="cl-h2">Быстрый звонок</h2><div class="cl-people">${friends.map(person).join('')}</div></aside>` : ''}</div>`;
+  /* при обновлении анимация продолжается, а не начинается заново */
+  if(again) vc.querySelectorAll('.cl-tile').forEach((el, i) => { el.style.animationDelay = -(t + i * 2) + 's'; });
+  const list = vc.querySelector('.cl-people'); if(list){ list.scrollLeft = x; list.scrollTop = y; }
 }
 
 /* ---------- окна: новая встреча, позвонить, пригласить ---------- */
@@ -21268,6 +21423,7 @@ vc.addEventListener('click', e => {
   else if(a === 'reload') loadCalls();
   else if(a === 'filter'){ clFilter = b.dataset.f; drawCalls(); }
   else if(a === 'quick'){ const r = b.getBoundingClientRect(), id = +b.dataset.u; menu(r.left, r.bottom + 4, [['video', 'Видеозвонок', () => newCall({kind: 'video', to: [id], direct: true})], ['phone', 'Голосовой звонок', () => newCall({kind: 'audio', to: [id], direct: true})]]); }
+  else if(a === 'dm') newCall({kind: b.dataset.k, to: [+b.dataset.u], direct: true});
   else if(a === 'again' && c){ const to = c.owner === myId ? others(c).map(m => m.id) : [c.owner]; newCall({kind: c.kind, to, direct: to.length === 1, title: c.title}); }
   else if(a === 'menu' && c){ const r = b.getBoundingClientRect(); callMenu(r.right - 240, r.bottom + 6, c); }
 });
@@ -21276,7 +21432,7 @@ vc.addEventListener('click', e => {
 function callCard(m){
   const x = !m.fname && CALL_MSG.exec(m.text); if(!x) return '';
   const [, head, title, url, id, starts] = x, audio = head.startsWith('📞');
-  return `<span class="ycall"><span class="ycall-top ${audio ? 'audio' : ''}">${ico(audio ? 'phone' : 'video')}<span><b>${esc(title)}</b><small>${audio ? 'Голосовой звонок' : 'Видеовстреча'} · Google Meet</small></span></span>
+  return `<span class="ycall"><span class="ycall-top"><i>${ico(audio ? 'phone' : 'video')}</i><span><b>${esc(title)}</b><small>${audio ? 'Голосовой звонок' : 'Видеовстреча'} · Google Meet</small></span></span>
     <span class="ycall-b"><small>${+starts ? '🗓 ' + whenText(+starts) : m.sender === me ? 'Вы пригласили собеседника' : 'Вас приглашают присоединиться'}</small>${joinBtn(url, m.sender === me ? '' : id, 'Присоединиться')}</span></span>`;
 }
 
