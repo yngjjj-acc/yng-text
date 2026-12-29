@@ -19924,6 +19924,10 @@ setTimeout(go, 2500);
 .ycall-b{display:block;margin-top:10px}
 .ycall-b small{display:block;margin-bottom:8px;color:var(--text-2);font-size:13px}
 .yx .ycall a.cl-join{display:flex;width:100%;box-sizing:border-box;color:#fff}
+.ycall.ended .ycall-top i{background:var(--bg-alt);color:var(--text-3)}
+.ycall.ended .ycall-top b{color:var(--text-2)}
+.ycall-off{display:flex;align-items:center;justify-content:center;min-height:40px;margin-bottom:6px;border-radius:999px;background:var(--bg-alt);color:var(--text-3);font-weight:600;font-size:14px}
+.ycall.ended .ycall-b small{margin:0;text-align:center;color:var(--text-3)}
 /* мои друзья */
 .yx .cl-frbtn{position:absolute;z-index:4;top:14px;right:14px;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--bg-elev) 68%,transparent);box-shadow:inset 0 0 0 1px var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:13.5px;font-weight:600}
 .yx .cl-frbtn svg{width:18px;height:18px}
@@ -20964,7 +20968,8 @@ function msgMenu(x, y, m){
     ...(m.fname ? [['download', 'Скачать', () => download(m)]] : []),
     ...(isDoc(m) && docs.get(m.id) ? [['folder', added.has(m.id) ? 'Открыть в «Файлах»' : 'Добавить в «Файлы»', () => addMine(m)]] : []),
     ...(m.fname && /^image\//.test(m.ftype) ? [['image', 'Открыть фото', () => viewer(m.id)]] : []),
-    ...(m.fname && m.text === '📎 ' + m.fname ? [] : [['copy', callCard(m) ? 'Копировать ссылку' : 'Копировать текст', () => copy(callCard(m) ? m.text.split('\n')[1] : m.text, 'Скопировано')]]),
+    ...(m.fname && m.text === '📎 ' + m.fname ? [] : m.callEnded && callCard(m) ? [] : [['copy', callCard(m) ? 'Копировать ссылку' : 'Копировать текст', () => copy(callCard(m) ? m.text.split('\n')[1] : m.text, 'Скопировано')]]),
+    ...(my && !m.callEnded && callCard(m) ? [['x', 'Завершить звонок', async () => { await tmApi('call.end', {id: CALL_MSG.exec(m.text)[4]}); await chat(); if(!vc.hidden) loadCalls(); }, 'red']] : []),
     ...(my && !callCard(m) ? [['edit', 'Изменить', () => { edit = m; reply = null; box.querySelector('#ycText').value = m.text; ctx(); grow(); box.querySelector('#ycText').focus(); }]] : []),
     ...(m.hist ? [['clock', 'История изменений', () => { sheet(`<h3>История изменений</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.hist)}</p><div class="row"><button type="button" data-close>Закрыть</button></div>`); }]] : []),
     ['trash', 'Удалить у меня', () => chat('chat.delete', {id: m.id, all: false}), 'red'],
@@ -21623,6 +21628,11 @@ async function openFriends(){
 function callCard(m){
   const x = !m.fname && CALL_MSG.exec(m.text); if(!x) return '';
   const [, head, title, url, id, starts] = x, audio = head.startsWith('📞');
+  if(m.callEnded){ /* организатор завершил: ни ссылки, ни кнопки входа */
+    const cancelled = +starts > m.callEnded;
+    return `<span class="ycall ended"><span class="ycall-top"><i>${ico(audio ? 'phone' : 'video')}</i><span><b>${esc(title)}</b><small>${audio ? 'Голосовой звонок' : 'Видеовстреча'}</small></span></span>
+      <span class="ycall-b"><span class="ycall-off">${cancelled ? 'Встреча отменена' : 'Звонок завершён'}</span><small>${cancelled ? 'Была назначена на ' + whenText(+starts) : 'Завершён ' + whenText(m.callEnded)}</small></span></span>`;
+  }
   return `<span class="ycall"><span class="ycall-top"><i>${ico(audio ? 'phone' : 'video')}</i><span><b>${esc(title)}</b><small>${audio ? 'Голосовой звонок' : 'Видеовстреча'} · Google Meet</small></span></span>
     <span class="ycall-b"><small>${+starts ? '🗓 ' + whenText(+starts) : m.sender === me ? 'Вы пригласили собеседника' : 'Вас приглашают присоединиться'}</small>${joinBtn(url, m.sender === me ? '' : id, 'Присоединиться')}</span></span>`;
 }
