@@ -1813,10 +1813,6 @@ cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' widt
 .logo-mark svg{width:21px;height:24px;fill:currentColor;stroke:none}
 
 /* ===== Команды ===== */
-.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0 0 20px}
-.tm-card{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--bg-elev);cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
-.tm-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(128,128,128,.16);flex:none}
-.tm-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-2)}.tm-row .grow{flex:1;min-width:0}
 .tm-chip{display:inline-block;padding:2px 9px;border-radius:980px;font-size:12px;color:#fff;background:#8e8e93;margin-left:6px}
 .tm-key{font:600 20px ui-monospace,monospace;letter-spacing:.08em;padding:10px 14px;border:1px dashed var(--line-2);border-radius:12px;display:inline-block;margin:6px 8px 6px 0}
 .tm-ov{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -3562,27 +3558,114 @@ a.fx-btn{text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){.bdp{animation:none}}
 
-/* ===== Команды v6: тот же язык, что у «Файлов», «Задач», «Календаря», «Холста» и «Тестов» ===== */
+/* ===== Команды v7: «круглый стол» — 10 мест команды по кругу; цвета и радиусы из темы приложения ===== */
 #vTeams{max-width:1120px}
 #vTeams svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #vTeams [hidden]{display:none!important}
-#vTeams>.fl-h1{margin:0 0 10px}
-#vTeams>.lead{margin:0 0 20px}
-#vTeams .fx-search input:focus{box-shadow:none;border:0}
-#vTeams .fx-btn{font-size:14.5px;font-weight:550}
-#vTeams .fx-bar:empty{display:none}
-#vTeams .fx-chips{margin:0 0 14px}
+#vTeams button{font-family:inherit;cursor:pointer}
+#vTeams button:focus-visible,#vTeams a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#vTeams .fx-search input:focus{box-shadow:none;border:0;outline:0}
 .tx-mut{color:var(--text-3)}
-/* показатели */
-.tx-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:0 0 18px}
-.tx-kpi>div{--k:var(--accent);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line)}
-.tx-kpi i{grid-row:1/3;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k)}
-.tx-kpi i svg{width:21px;height:21px}
-.tx-kpi b{font-size:25px;line-height:1.1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;align-self:end}
-.tx-kpi b small{font-size:14px;font-weight:500;color:var(--text-3);letter-spacing:0;margin-left:2px}
-.tx-kpi span{font-size:12.5px;color:var(--text-2);align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tx-kpi .k2{--k:#30b856}.tx-kpi .k3{--k:#ff9f0a}.tx-kpi .k4{--k:#af52de}
-/* плашки */
+/* шапка */
+.tn-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 20px}
+.tn-head h1{margin:0;font-size:clamp(30px,4.6vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.tn-head p{margin:8px 0 0;max-width:40em;font-size:15.5px;line-height:1.5;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.tn-id{display:flex;gap:16px;align-items:center;min-width:0;flex:1 1 320px}
+.tn-id>div{min-width:0}
+.tn-btns{display:flex;flex-wrap:wrap;gap:8px}
+.tn-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:980px;background:var(--bg-card);color:var(--text);font-size:14.5px;font-weight:600;white-space:nowrap;transition:background .2s,transform .15s}
+.tn-btn svg{width:18px;height:18px}
+.tn-btn:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.tn-btn:active{transform:scale(.97)}
+.tn-btn.main,.tn-btn.main:hover{background:var(--accent);color:#fff}
+.tn-btn.main:hover{background:var(--accent-h)}
+.tn-btn.icon{width:42px;padding:0}
+.tn-back{display:inline-flex;align-items:center;gap:5px;margin:0 0 14px;font-size:14px;font-weight:550;color:var(--accent)}
+.tn-back svg{width:16px;height:16px;stroke-width:2.2}
+/* инструменты над списками */
+.tn-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.tn-tools .fx-search{flex:1 1 240px}
+.tn-tools .fx-seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tn-tools .fx-seg::-webkit-scrollbar{display:none}
+.tn-tools .fx-seg button{flex:none}
+/* лицо участника */
+.tn-face{--c1:#8a9aa8;--c2:#5d6f7e;position:relative;display:inline-block;flex:none;width:44px;height:44px;border-radius:50%;font-size:18px;font-weight:600;color:#fff}
+.tn-face>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,var(--c1),var(--c2))}
+.tn-face img{width:100%;height:100%;object-fit:cover}
+.tn-face.on::after{content:"";position:absolute;right:0;bottom:0;width:22%;height:22%;min-width:9px;min-height:9px;border-radius:50%;background:#34c759;box-shadow:0 0 0 2.5px var(--ring,var(--bg-elev))}
+.tn-mini{display:inline-block;flex:none}
+.tn-mini .tn-face{width:var(--s);height:var(--s);font-size:calc(var(--s) * .42)}
+/* круглый стол */
+.tn-round{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin:0 0 28px}
+.tn-hall{display:grid;place-items:center;padding:18px;border-radius:var(--r-lg);background:var(--bg-card)}
+.tn-table{position:relative;width:100%;max-width:500px;aspect-ratio:1;container-type:inline-size}
+.tn-table::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid var(--line-2)}
+.tn-top{position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;border-radius:50%;text-align:center;background:var(--bg-elev);box-shadow:0 30px 60px -24px rgba(0,0,0,.28),inset 0 0 0 1px var(--line)}
+.tn-top .emo{font-size:11cqw;line-height:1.1}
+.tn-top b{font-size:max(13px,3.6cqw);font-variant-numeric:tabular-nums}
+.tn-top small{font-size:max(12px,2.8cqw);color:var(--text-2)}
+.tn-top small.on{color:var(--tip)}
+.tn-seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;color:var(--text)}
+.tn-seat .tn-face,.tn-seat>i{width:13cqw;height:13cqw;font-size:5.2cqw;border-radius:50%;box-shadow:0 0 0 .7cqw var(--bg-card);transition:box-shadow .2s,transform .2s var(--ease)}
+.tn-seat .tn-face{--ring:var(--bg-card)}
+.tn-seat>i{display:grid;place-items:center;border:1.5px dashed var(--line-2);color:var(--text-3);box-shadow:none}
+.tn-seat>i svg{width:4.6cqw;height:4.6cqw}
+.tn-seat>small{position:absolute;top:100%;margin-top:4px;max-width:18cqw;font-size:max(11px,2.5cqw);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-seat:hover .tn-face{transform:scale(1.07)}
+.tn-seat:hover>i{border-color:var(--accent);color:var(--accent)}
+.tn-seat[aria-pressed="true"] .tn-face{box-shadow:0 0 0 .7cqw var(--bg-card),0 0 0 1.4cqw var(--accent)}
+.tn-seat[aria-pressed="true"]>i{border:2px solid var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tn-seat[aria-pressed="true"]>small{color:var(--accent)}
+/* выбранное место */
+.tn-spot{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:28px 24px;border-radius:var(--r-lg);background:var(--bg-card);text-align:center;align-items:center}
+.tn-spot>*{animation:tnin .25s var(--ease)}
+@keyframes tnin{from{opacity:0;transform:translateY(6px)}}
+.tn-spot .tn-face{width:112px;height:112px;font-size:44px;--ring:var(--bg-card)}
+.tn-spot h2{margin:14px 0 0;font-size:24px;letter-spacing:-.025em;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.tn-who{margin:4px 0 0;font-size:14.5px;font-weight:550;color:var(--text-2)}
+.tn-seen{margin:2px 0 0;font-size:13px;color:var(--text-3)}
+.tn-seen.on{color:var(--tip)}
+.tn-facts{display:flex;align-self:stretch;margin:18px 0;border-block:1px solid var(--line)}
+.tn-facts div{flex:1;min-width:0;padding:10px 6px}
+.tn-facts div+div{border-left:1px solid var(--line)}
+.tn-facts dt{font-size:11.5px;color:var(--text-3)}
+.tn-facts dd{margin:2px 0 0;font-size:13.5px;font-weight:650;overflow-wrap:anywhere}
+.tn-spot .tn-btns{align-self:stretch;justify-content:center}
+.tn-spot .tn-btns .main{flex:1 1 100%}
+.tn-spot .tn-btn:not(.main){background:var(--bg-elev);flex:1;padding:0 12px}
+.tn-spot .tn-btn.icon{flex:none}
+.tn-spot code{display:block;margin:16px 0;padding:14px 18px;border-radius:var(--r-sm);background:var(--bg-elev);font:600 20px var(--mono);letter-spacing:.1em;user-select:all;overflow-wrap:anywhere}
+/* список участников */
+.tn-rows{border-radius:var(--r-md);background:var(--bg-card);padding:6px}
+.tn-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r-sm)}
+.tn-row:hover{background:var(--bg-elev)}
+.tn-row-open{display:flex;flex:1;align-items:center;gap:12px;min-width:0;padding:2px 0;border:0;background:none;color:var(--text);text-align:left}
+.tn-row-open .tn-face{--ring:var(--bg-card)}
+.tn-row-open>span:last-child{min-width:0;display:block}
+.tn-row b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-row b em{font-style:normal;font-weight:500;color:var(--text-3);margin-left:6px}
+.tn-row small{display:block;font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn-b{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.tn-b svg{width:18px;height:18px}
+.tn-b[data-tm="xmm"]{background:none;color:var(--text-2)}
+.tn-b.gap{visibility:hidden}
+/* команды: каждая — маленький стол */
+.tn-clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.tn-club{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:22px 18px 20px;border:0;border-radius:var(--r-lg);background:var(--bg-card);color:var(--text);text-align:center;transition:transform .25s var(--ease),box-shadow .25s}
+.tn-club:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.tn-club .tn-table{max-width:216px;margin:0 auto 14px}
+.tn-club .tn-table::before{inset:13%}
+.tn-club .tn-top{inset:29%}
+.tn-club .tn-top .emo{font-size:17cqw}
+.tn-club .tn-seat{pointer-events:none}
+.tn-club .tn-seat .tn-face,.tn-club .tn-seat>i{width:15cqw;height:15cqw;font-size:6.5cqw}
+.tn-club .tn-seat .tn-face.on::after{min-width:7px;min-height:7px}
+.tn-club .tn-seat>i{border-width:1px}
+.tn-club>b{font-size:20px;letter-spacing:-.025em;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.tn-club>small{font-size:13px;color:var(--text-2)}
+.tn-club-add{justify-content:center;gap:8px;background:transparent;border:2px dashed var(--line-2)}
+.tn-club-add svg{width:30px;height:30px;color:var(--accent)}
+.tn-club-add:hover{box-shadow:none;border-color:var(--accent)}
 .tx-tags{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
 .tx-tag{--k:#8e8e93;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:980px;font-size:12px;font-weight:550;line-height:1;white-space:nowrap;background:color-mix(in srgb,var(--k) 15%,transparent);color:color-mix(in srgb,var(--k) 72%,var(--text))}
 .tx-tag svg{width:13px;height:13px;stroke-width:2}
@@ -3614,59 +3697,16 @@ a.fx-btn{text-decoration:none}
 .tx-sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(306px,100%),1fr));gap:16px;margin-top:10px}
 .tx-sk i{height:168px;border-radius:24px;background:linear-gradient(90deg,var(--bg-card) 25%,color-mix(in srgb,var(--bg-card) 55%,var(--bg-elev)) 50%,var(--bg-card) 75%);background-size:200% 100%;animation:txsh 1.4s linear infinite}
 @keyframes txsh{to{background-position:-200% 0}}
-/* карточки команд */
-.tx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(306px,100%),1fr));gap:16px}
-.tx-tc{--c:hsl(var(--h,211) 72% 52%);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:16px 16px 14px;border-radius:24px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .25s;text-align:left;color:inherit;font:inherit}
-.tx-tc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);opacity:.9}
-.tx-tc::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 20%,transparent),transparent);pointer-events:none}
-.tx-tc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,var(--line-2)),0 18px 36px -20px rgba(0,0,0,.5)}
-.tx-tc-top{position:relative;z-index:1;display:flex;gap:12px;align-items:center;width:100%;min-width:0;padding:0;border:0;border-radius:16px;background:transparent;color:inherit;text-align:left;cursor:pointer}
-.tx-tc-top:focus-visible{box-shadow:0 0 0 3px var(--accent)}
-.tx-tc-ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none;background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent)}
-.tx-tc-t{flex:1;min-width:0;display:block}
-.tx-tc-t b{display:block;font-size:16.5px;font-weight:650;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tx-tc-t>span{display:block;margin-top:2px;font-size:12.5px;color:var(--text-3)}
-.tx-meter{position:relative;z-index:1;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text-2)}
-.tx-meter b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-.tx-bar{flex:1;min-width:0;height:6px;border-radius:3px;background:rgba(120,120,128,.18);overflow:hidden}
-.tx-bar i{display:block;height:100%;border-radius:3px;background:var(--c)}
-.tx-tc-ft{position:relative;z-index:1;display:flex;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
-.tx-tc-add{align-items:center;justify-content:center;gap:4px;min-height:196px;border:1.5px dashed var(--line-2);background:transparent;box-shadow:none;color:var(--text-2);cursor:pointer}
-.tx-tc-add::before,.tx-tc-add::after{display:none}
-.tx-tc-add:hover{transform:none;background:var(--accent-soft);box-shadow:none;border-color:var(--accent);color:var(--accent)}
-.tx-tc-add span,.tx-mc-add span{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:6px}
-.tx-tc-add span svg,.tx-mc-add span svg{width:22px;height:22px;stroke-width:2.1}
-.tx-tc-add b,.tx-mc-add b{font-size:15px;font-weight:650;color:var(--text)}
-.tx-tc-add small,.tx-mc-add small{font-size:12.5px;color:var(--text-3)}
-/* страница команды: шапка */
-.tx-back{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px 0 9px;margin:0 0 14px;border-radius:980px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line);color:var(--text-2);font-size:13.5px;font-weight:550;transition:background .18s,color .18s}
-.tx-back svg{width:16px;height:16px;stroke-width:2.2}
-.tx-back:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
-.tx-hero{--c:hsl(var(--h,211) 72% 52%);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:20px;padding:24px 22px 22px;border-radius:28px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line);margin:0 0 14px}
-.tx-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 45%,#af52de))}
-.tx-hero::after{content:"";position:absolute;left:-90px;top:-110px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 18%,transparent),transparent);pointer-events:none}
-.tx-hero>*{position:relative;z-index:1}
-.tx-hero-in{display:flex;gap:18px;align-items:flex-start;min-width:0}
-.tx-hav{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:44px;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 9%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent),0 14px 30px -16px var(--c)}
-.tx-hmain{flex:1;min-width:0}
-.tx-hmain .fl-h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;overflow-wrap:anywhere}
-.tx-desc{margin:0 0 12px;color:var(--text-2);font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:46em}
-.tx-key{align-self:stretch;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--bg-elev) 72%,transparent);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.tx-key-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-2)}
-.tx-key-h svg{width:16px;height:16px}
-.tx-key .tm-key.tx-keyv{display:block;margin:0;padding:11px 12px;border:0;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);font:600 18px var(--mono);letter-spacing:.08em;text-align:center;overflow-wrap:anywhere;user-select:all}
-.tx-key-a{display:flex;flex-wrap:wrap;gap:6px}
-.tx-hint{margin:0;color:var(--text-3);font-size:12.5px;line-height:1.45}
 /* вкладки */
-.tx-tabs{position:sticky;top:calc(var(--stick,44px) + 8px);z-index:6;display:flex;margin:0 0 16px}
-.tx-tabs .fx-seg{background:color-mix(in srgb,var(--bg-card) 84%,transparent);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
-.tx-tabs .fx-seg button{height:36px;padding:0 14px;font-size:14px}
+.tx-tabs{position:sticky;top:calc(var(--stick,44px) + 8px);z-index:6;display:flex;justify-content:center;margin:0 0 16px}
+.tx-tabs .fx-seg{border-radius:980px;background:color-mix(in srgb,var(--bg-card) 84%,transparent);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
+.tx-tabs .fx-seg button{border-radius:980px;height:40px;padding:0 14px;font-size:14px}
 .tx-tabs .fx-seg button svg{width:16px;height:16px}
 /* две колонки: сайдбар + контент */
 .tx-split{display:grid;grid-template-columns:268px minmax(0,1fr);gap:18px;align-items:start}
 .tx-main{min-width:0}
 .tx-side{position:sticky;top:calc(var(--stick,44px) + 64px);display:flex;flex-direction:column;gap:14px}
-.tx-sc{padding:16px;border-radius:22px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line)}
+.tx-sc{padding:16px;border-radius:22px;background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line),0 16px 34px -30px rgba(0,0,0,.45)}
 .tx-sc h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--text-2)}
 .tx-sc p{margin:0;font-size:13px}
 .tx-rm{display:flex;align-items:center;gap:10px;width:calc(100% + 16px);margin:0 -8px;padding:7px 8px;border:0;border-radius:14px;background:transparent;color:inherit;text-align:left;transition:background .18s}
@@ -3682,43 +3722,10 @@ a.fx-btn{text-decoration:none}
 .tx-lg i{width:9px;height:9px;border-radius:50%;flex:none}
 .tx-lg b{margin-left:auto;color:var(--text);font-variant-numeric:tabular-nums}
 .tx-lg.free i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2)}
-/* карточки участников */
-.tx-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}
-.tx-mc{--k:#8e8e93;position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:24px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .25s;min-width:0;color:inherit;font:inherit;text-align:left}
-.tx-mc:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 38%,var(--line-2)),0 16px 32px -22px rgba(0,0,0,.5)}
-.tx-mc.me{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 50%,transparent)}
-.tx-mc-h{display:flex;align-items:center;gap:12px;min-width:0}
-.tx-av{position:relative;flex:none;display:block;width:56px;height:56px}
-.tx-av .tmx-ava{box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
-.tx-av-b{--k:#ff9f0a;position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;box-shadow:0 0 0 3px var(--bg-card)}
-.tx-av-b svg{width:12px;height:12px;stroke-width:2.3}
-.tx-mc-t{flex:1;min-width:0;display:flex;flex-direction:column}
-.tx-mc-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
-.tx-mc-t span{font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tx-me{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:980px;background:var(--accent-soft);color:var(--accent);margin-left:7px;vertical-align:2px}
-.tx-st{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:980px;font-size:12.5px;font-weight:600;white-space:nowrap;max-width:44%;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--k) 16%,transparent);color:color-mix(in srgb,var(--k) 70%,var(--text))}
-.tx-st i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 25%,transparent)}
-.tx-stats{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.7fr) minmax(0,1.2fr);gap:10px;margin:0;padding:11px 13px;border-radius:16px;background:rgba(120,120,128,.1)}
-.tx-stats dt{font-size:11.5px;color:var(--text-3);margin:0 0 2px}
-.tx-stats dd{margin:0;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.tx-mc-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tx-qal{font-size:12.5px;color:var(--text-3)}
-.tx-qas{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.tx-mc-f.many .tx-qal{display:none}
-.tx-mc-f.many .tx-qas{width:100%;margin-left:0}
-.tx-mc-f.many .tx-qa{flex:1 1 auto;justify-content:center;padding:0 10px}
-.tx-qa{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border:0;border-radius:12px;background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line-2);font-size:13.5px;font-weight:550;color:var(--text);white-space:nowrap;transition:background .18s,color .18s,box-shadow .18s,transform .15s}
-.tx-qa svg{width:16px;height:16px;color:var(--text-2);transition:color .18s}
-.tx-qa:hover{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
-.tx-qa:hover svg{color:var(--accent)}.tx-qa:active{transform:scale(.96)}
-.tx-qa.dn:hover{background:rgba(255,59,48,.12);color:#ff3b30;box-shadow:inset 0 0 0 1px rgba(255,59,48,.4)}.tx-qa.dn:hover svg{color:#ff3b30}
-.tx-bdg{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font-size:11.5px;font-weight:700;line-height:1;color:#fff;background:var(--accent)}
-.tx-mc-add{align-items:center;justify-content:center;gap:4px;min-height:200px;border:1.5px dashed var(--line-2);background:transparent;box-shadow:none;color:var(--text-2);cursor:pointer;text-align:center}
-.tx-mc-add:hover{transform:none;background:var(--accent-soft);border-color:var(--accent);box-shadow:none}
 /* файлы: папки-вкладки и карточки */
 .tx-folders{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 10px;scrollbar-width:none}
 .tx-folders::-webkit-scrollbar{display:none}
-.tx-fo{--fc:#8e8e93;flex:none;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 8px 0 7px;border:0;border-radius:15px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line);color:var(--text);font:inherit;cursor:pointer;max-width:260px;transition:background .18s,box-shadow .18s}
+.tx-fo{--fc:#8e8e93;flex:none;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 8px 0 7px;border:0;border-radius:15px;background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line),0 16px 34px -30px rgba(0,0,0,.45);color:var(--text);font:inherit;cursor:pointer;max-width:260px;transition:background .18s,box-shadow .18s}
 .tx-fo:hover{box-shadow:inset 0 0 0 1px var(--line-2)}
 .tx-fo.on{background:color-mix(in srgb,var(--fc) 15%,var(--bg-card));box-shadow:inset 0 0 0 1.5px var(--fc)}
 .tx-fo-i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none;background:color-mix(in srgb,var(--fc) 22%,transparent);color:var(--fc)}
@@ -3735,8 +3742,7 @@ a.fx-btn{text-decoration:none}
 .tx-chipx{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px 0 12px;border:0;border-radius:980px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600}
 .tx-chipx svg{width:14px;height:14px}.tx-chipx svg:last-child{width:13px;height:13px;stroke-width:2.4;opacity:.8}
 .tx-fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
-.tx-fc{--c:#8e8e93;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:14px 12px 10px;border-radius:22px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .25s;min-width:0}
-.tx-fc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.tx-fc{--c:#8e8e93;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:14px 12px 10px;border-radius:22px;background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line),0 16px 34px -30px rgba(0,0,0,.45);transition:transform .3s var(--ease),box-shadow .25s;min-width:0}
 .tx-fc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,var(--line-2)),0 18px 36px -20px rgba(0,0,0,.5)}
 .tx-fc .tmx-pv{height:144px;border-radius:14px;background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line)}
 .tx-fc .tmx-pvph{opacity:.4;color:var(--text-2)}
@@ -3768,7 +3774,7 @@ a.fx-btn{text-decoration:none}
 .tx-addf{flex:1}
 .tx-addf>svg{width:19px;height:19px}
 .tx-addf .tx-sb{flex:none}
-.tx-tl{border-radius:22px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.tx-tl{border-radius:22px;background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line),0 16px 34px -30px rgba(0,0,0,.45);overflow:hidden}
 .tx-tk{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--line);transition:background .18s}
 .tx-tk:first-child{border-top:0}
 .tx-tk:hover{background:color-mix(in srgb,var(--text) 3%,transparent)}
@@ -3779,7 +3785,7 @@ button.tx-cb:hover{border-color:var(--tip)}button.tx-cb:active{transform:scale(.
 .tx-tt{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
 .tx-tk.done .tx-tt{text-decoration:line-through;color:var(--text-3)}
 /* зона «выйти / удалить» */
-.tx-dz{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 0;padding:14px 16px;border-radius:20px;background:var(--bg-card);box-shadow:inset 0 0 0 1px var(--line)}
+.tx-dz{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 0;padding:14px 16px;border-radius:20px;background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line),0 16px 34px -30px rgba(0,0,0,.45)}
 .tx-dz>div{flex:1;min-width:200px}
 .tx-dz b{display:block;font-size:14.5px}
 .tx-dz span{display:block;font-size:13px;color:var(--text-2)}
@@ -3791,26 +3797,28 @@ button.tx-cb:hover{border-color:var(--tip)}button.tx-cb:active{transform:scale(.
 .tm-box{border-radius:26px;padding:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55),inset 0 0 0 1px var(--line)}
 .tm-box h3{margin:0 0 12px;font-size:20px;letter-spacing:-.02em}
 .tm-box input:focus,.tm-box select:focus,.tm-box textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
 @media(max-width:900px){
   .tx-split{grid-template-columns:1fr}
   .tx-side{position:static;order:2}
-  .tx-hero{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .tn-round{grid-template-columns:1fr}
 }
 @media(max-width:560px){
-  .tx-hero{padding:20px 16px 16px}
-  .tx-hero-in{gap:14px;flex-wrap:wrap}
-  .tx-hav{width:64px;height:64px;font-size:32px;border-radius:20px}
-  .tx-hmain{flex-basis:calc(100% - 80px)}
-  .tx-qal{display:none}
-  .tx-qas{margin-left:0;width:100%}
-  .tx-qas .tx-qa{flex:1 1 auto;justify-content:center}
-  .tx-st{max-width:40%}
+  .tn-head{align-items:stretch}
+  .tn-head .tn-btns{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+  .tn-head .tn-btn{flex:1;min-width:0;padding:0 8px;font-size:13.5px}
+  .tn-head .tn-btn:not(.main) svg{display:none}
+  .tn-head .tn-btns .main{flex:1 0 100%;order:-1}
+  .tn-hall{padding:10px 6px 16px}
+  .tn-spot{padding:22px 16px}
+  .tn-row{gap:4px}
   .tx-tabs{top:calc(var(--stick,44px) + 6px)}
-  .tx-tabs .fx-seg{width:100%}.tx-tabs .fx-seg button{flex:1;justify-content:center;padding:0 8px}
+  .tx-tabs .fx-seg{width:100%}.tx-tabs .fx-seg button{flex:1;justify-content:center;padding:0 6px}
+  .tx-tabs .fx-seg button svg{display:none}
   .tx-addf{flex-wrap:wrap;height:auto;padding:8px 10px 8px 16px}
   .tx-addf input{height:32px}
-}
-@media(prefers-reduced-motion:reduce){.tx-sk i{animation:none}.tx-tc,.tx-mc,.tx-fc,.tx-go svg{transition:none}.tx-tc:hover,.tx-mc:hover,.tx-fc:hover{transform:none}}
 </style>
 <style id="upv-css">.upv{position:fixed;inset:0;z-index:480;display:flex;flex-direction:column;background:var(--bg-alt);color:var(--text);animation:fadeIn .18s}
 .upv [hidden]{display:none!important}
@@ -16355,7 +16363,10 @@ function tmEmField(ov, init, def){
 }
 function tmEmoPick(ov, id){ const inp = ov.querySelector('#' + id); ov.querySelectorAll('.tm-sw [data-e]').forEach(b => b.onclick = () => { inp.value = b.dataset.e; ov.querySelectorAll('.tm-sw [data-e]').forEach(x => x.classList.toggle('on', x === b)); }); }
 const tmEmoRow = () => '<div class="tm-sw">' + TM_EMO.map(e => '<button type="button" data-e="' + e + '">' + e + '</button>').join('') + '</div>';
-const tmHead = sub => '<div class="eyebrow" style="margin-bottom:8px">Совместная работа</div><h1 class="fl-h1">Команды</h1><p class="lead">' + sub + '</p>';
+const tmHead = sub => '<div class="tn-head"><div><h1>Команды</h1><p>' + sub + '</p></div></div>';
+const tmBtn = (a, ic, t, cls, x) => '<button type="button" class="tn-btn' + (cls ? ' ' + cls : '') + '" data-tm="' + a + '"' + (x || '') + (t ? '' : ' aria-label="' + ({call: 'Позвонить', video: 'Видеозвонок', xmm: 'Управление'}[a] || '') + '"') + '>' + tmI(ic) + (t ? '<span>' + t + '</span>' : '') + '</button>';
+/* место за столом: i из n, первое сверху */
+const tmAt = (i, n, r) => { const a = (i / n * 360 - 90) * Math.PI / 180; return 'left:' + (50 + r * Math.cos(a)).toFixed(2) + '%;top:' + (50 + r * Math.sin(a)).toFixed(2) + '%'; };
 
 async function renderTeams(){
   if(!yngAuthed() || !YNG_SEND_URL){ vTeams.innerHTML = tmHead('Общие файлы, задачи и состав — для тех, кто работает вместе.') + tmEmpty('users', 'Войдите, чтобы работать в команде', 'Нужен аккаунт: по логину и паролю или через Google.', '<button type="button" class="btn small" onclick="yngAccountOpen()">Войти</button>'); return; }
@@ -16391,6 +16402,10 @@ const TMI = {
   move: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M9 13.5h6M12.5 11l2.5 2.5-2.5 2.5"/>',
   dots: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.5 1.5C10.5 20.500 3.5 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z"/>',
+  video: '<rect x="3" y="6.5" width="12" height="11" rx="3"/><path d="M15 10.5l6-3v9l-6-3"/>',
+  cal: '<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
   inbox: '<path d="M4 13l2.5-7.5A1.5 1.5 0 0 1 7.9 4.5h8.2a1.5 1.5 0 0 1 1.4 1L20 13v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M4 13h4.5a3.5 3.5 0 0 0 7 0H20"/>'
 };
 const tmI = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + TMI[k] + '</svg>';
@@ -16406,45 +16421,74 @@ function tmAgo(ts, short){
 let tmTab = 'members', tmMq = '', tmMr = 'all', tmFq = '', tmAuthor = '', tmTf = 'all', tmLq = '', tmLf = 'all', tmCurId = '', tmStat = {};
 const tmFind = (id, val, ph) => '<label class="fx-search">' + tmI('search') + '<input id="' + id + '" type="search" autocomplete="off" placeholder="' + ph + '" value="' + esc(val) + '"><button type="button" class="fx-clr" data-tm="xclr" data-for="' + id + '" aria-label="Очистить"' + (val ? '' : ' hidden') + '>' + tmI('x') + '</button></label>';
 const tmSeg = (arr, act, cur, cnt) => '<div class="fx-seg" role="tablist">' + arr.map(a => '<button type="button" role="tab" data-tm="' + act + '" data-v="' + a[0] + '" class="' + (cur === a[0] ? 'on' : '') + '" aria-selected="' + (cur === a[0]) + '">' + (a[2] ? tmI(a[2]) : '') + a[1] + (cnt && cnt[a[0]] != null ? ' <small>' + cnt[a[0]] + '</small>' : '') + '</button>').join('') + '</div>';
-const tmKpi = arr => '<div class="tx-kpi">' + arr.map(a => '<div class="' + (a[0] || '') + '"><i>' + tmI(a[1]) + '</i><b>' + a[2] + '</b><span>' + a[3] + '</span></div>').join('') + '</div>';
 const tmEmpty = (ic, h, p, acts) => '<div class="tx-empty"><span class="tx-empty-ic">' + tmI(ic) + '</span><b>' + h + '</b><p>' + p + '</p>' + (acts ? '<div class="tx-empty-a">' + acts + '</div>' : '') + '</div>';
 const tmPrimary = (a, ic, t, cls, x) => '<button type="button" class="btn small ' + (cls || '') + '" data-tm="' + a + '"' + (x || '') + '>' + tmI(ic) + t + '</button>';
+
+/* ---------- участники: профили приложения, чаты и звонки ---------- */
+/* мост к модулю «Профиль · Чаты · Звонки»: он объявлен ниже по странице */
+const tmBridge = () => window.yxTeam ? Promise.resolve(window.yxTeam) : new Promise(r => addEventListener('yx-team-ready', () => r(window.yxTeam), {once: true}));
+let tmPeers = new Map();
+async function tmPeersLoad(ids){
+  const y = await tmBridge();
+  const list = await y.peers(ids).catch(() => []); /* со старым worker — без фото и статусов */
+  tmPeers = new Map(list.map(p => [p.id, p]));
+}
+const tmColor = id => { const c = (tmPeers.get(id) || {}).color; return c == null ? Math.abs(id) % 7 + 1 : c; }; /* как в чатах и звонках */
+const tmCv = id => (window.yxTeam ? window.yxTeam.cv(tmColor(id)) : '');
+const tmOnline = id => !!(window.yxTeam && tmPeers.has(id) && window.yxTeam.presence(tmPeers.get(id)) === 'в сети');
+function tmFace(id, name, cls){
+  const url = window.yxTeam ? window.yxTeam.photo(id) : '';
+  return '<span class="tn-face' + (cls ? ' ' + cls : '') + (tmOnline(id) ? ' on' : '') + '" style="' + tmCv(id) + '"><span>' + (url ? '<img src="' + esc(url) + '" alt="">' : esc(Array.from(String(name || '?'))[0].toUpperCase())) + '</span></span>';
+}
+const tmAva = (m, px) => '<span class="tn-mini" style="--s:' + px + 'px">' + tmFace(m.id, tmNick(m)) + '</span>';
+const tmProfileHash = id => id === tmData.my.id ? '#/profile' : '#/u/' + id;
+/* созвать всю команду: окно встречи из «Звонков» с уже отмеченными участниками */
+async function tmCall(kind, plan){
+  const y = await tmBridge(), to = tmData.members.filter(m => m.id !== tmData.my.id).map(m => m.id);
+  if(!to.length) return toast('В команде пока только вы — пригласите участников по ключу');
+  await y.call({kind, to, plan: !!plan, title: tmData.team.name});
+}
+/* статусы обновляются, пока открыта страница команды */
+setInterval(async () => {
+  if(view !== 'teams' || document.hidden || !tmCurId || !tmData || !tmData.members || !location.hash.startsWith('#/teams/')) return;
+  await tmPeersLoad(tmData.members.map(m => m.id)).catch(() => {});
+  if(!document.querySelector('.ym')){ tmHall(); tmMemBody(); }
+}, 30000);
 
 /* ---------- список команд ---------- */
 async function tmList(){
   const d = await tmApi('me'); tmData = d; tmCurId = ''; tmLq = ''; tmLf = 'all';
+  await tmPeersLoad([...new Set(d.teams.flatMap(t => (t.crew || []).map(m => m.id)))]);
   tmListDraw();
   const sp = TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param;
   if(sp && !tmSp && !/^q_/.test(sp)){ tmSp = true; tmJoinDlg(sp); }
 }
 function tmListDraw(){
-  const d = tmData, T = d.teams, lim = d.limits;
+  const d = tmData, T = d.teams;
+  const own = T.filter(t => t.perm === 'owner').length;
+  const head = '<div class="tn-head"><div><h1>Команды</h1><p>Общие файлы, задачи и встречи — для тех, кто работает вместе</p></div>' +
+    '<div class="tn-btns">' + tmBtn('join', 'key', 'Войти по ключу') + tmBtn('create', 'plus', 'Создать команду', 'main') + '</div></div>';
   if(!T.length){
-    vTeams.innerHTML = tmHead('Общие файлы, задачи и состав — для тех, кто работает вместе.') +
-      tmEmpty('users', 'Пока нет команд', 'Создайте свою команду или войдите по ключу, который прислал владелец.', tmPrimary('create', 'plus', 'Создать команду') + tmPrimary('join', 'key', 'Войти по ключу', 'ghost'));
+    vTeams.innerHTML = head + tmEmpty('users', 'Пока нет команд', 'Создайте свою команду или войдите по ключу, который прислал владелец.');
     return;
   }
-  const own = T.filter(t => t.perm === 'owner').length;
-  const bar = '<div class="fx-bar">' + tmFind('tmLfind', tmLq, 'Найти команду') +
-    '<div class="fx-act"><button type="button" class="fx-btn" data-tm="join">' + tmI('key') + 'Войти по ключу</button><span class="fx-sep"></span><button type="button" class="fx-btn pri" data-tm="create">' + tmI('plus') + 'Создать команду</button></div></div>';
-  const chips = '<div class="fx-chips">' + tmSeg([['all', 'Все'], ['own', 'Владелец'], ['in', 'Участник']], 'xlf', tmLf, {all: T.length, own: own, in: T.length - own}) + '</div>';
-  vTeams.innerHTML = tmHead('Общие файлы, задачи и состав — для тех, кто работает вместе.') + bar + chips + '<div id="tmListBox"></div>';
+  const bar = '<div class="tn-tools">' + tmSeg([['all', 'Все'], ['own', 'Владелец'], ['in', 'Участник']], 'xlf', tmLf, {all: T.length, own: own, in: T.length - own}) + tmFind('tmLfind', tmLq, 'Найти команду') + '</div>';
+  vTeams.innerHTML = head + bar + '<div id="tmListBox"></div>';
   tmListBody();
 }
 function tmListBody(){
   const box = document.getElementById('tmListBox'); if(!box) return;
-  const d = tmData, q = tmLq.trim().toLowerCase();
+  const d = tmData, q = tmLq.trim().toLowerCase(), max = d.limits.members;
   const a = d.teams.filter(t => (!q || String(t.name).toLowerCase().includes(q)) && (tmLf === 'all' || (tmLf === 'own' && t.perm === 'owner') || (tmLf === 'in' && t.perm !== 'owner')));
   if(!a.length){ box.innerHTML = tmEmpty('search', 'Ничего не найдено', 'Измените запрос или выберите другой фильтр.'); return; }
   const card = t => {
-    const pd = TM_PD[t.perm] || TM_PD.viewer, pct = Math.min(100, Math.round((t.n || 0) / d.limits.members * 100));
-    return '<article class="tx-tc" style="--h:' + tmHue(t.id) + '"><button type="button" class="tx-tc-top" data-tm="open" data-id="' + esc(t.id) + '"><span class="tx-tc-ic">' + esc(t.emoji || '👥') + '</span><span class="tx-tc-t"><b>' + esc(t.name) + '</b><span>' + (t.perm === 'owner' ? 'Вы создали эту команду' : 'Вы участник команды') + '</span></span></button>' +
-      '<div class="tx-tags"><span class="tx-tag" style="--k:' + pd[2] + '">' + tmI(pd[1]) + esc(TM_PERM[t.perm]) + '</span><span class="tx-tag n">' + tmI('users') + tmPl(t.n || 0, ['участник', 'участника', 'участников']) + '</span></div>' +
-      '<div class="tx-meter"><span class="tx-bar"><i style="width:' + pct + '%"></i></span><b>' + (t.n || 0) + ' из ' + d.limits.members + '</b></div>' +
-      '<div class="tx-tc-ft"><button type="button" class="tx-go" data-tm="open" data-id="' + esc(t.id) + '">Открыть' + tmI('arrow') + '</button></div></article>';
+    const crew = t.crew || [];
+    const seats = Array.from({length: max}, (_, i) => '<span class="tn-seat" style="' + tmAt(i, max, 39) + '">' + (crew[i] ? tmFace(crew[i].id, crew[i].name) : '<i></i>') + '</span>').join('');
+    return '<button type="button" class="tn-club" data-tm="open" data-id="' + esc(t.id) + '"><span class="tn-table" aria-hidden="true"><span class="tn-top"><span class="emo">' + esc(t.emoji || '👥') + '</span></span>' + seats + '</span>' +
+      '<b>' + esc(t.name) + '</b><small>' + esc(TM_PERM[t.perm]) + ' · ' + tmPl(t.n || 0, ['участник', 'участника', 'участников']) + '</small></button>';
   };
-  const add = d.teams.length < d.limits.teams && tmLf !== 'in' && !q ? '<button type="button" class="tx-tc tx-tc-add" data-tm="create"><span>' + tmI('plus') + '</span><b>Новая команда</b><small>Ещё ' + (d.limits.teams - d.teams.length) + ' из ' + d.limits.teams + '</small></button>' : '';
-  box.innerHTML = '<div class="tx-grid">' + a.map(card).join('') + add + '</div>';
+  const add = d.teams.length < d.limits.teams && tmLf !== 'in' && !q ? '<button type="button" class="tn-club tn-club-add" data-tm="create">' + tmI('plus') + '<b>Новая команда</b><small>Свободно: ' + (d.limits.teams - d.teams.length) + ' из ' + d.limits.teams + '</small></button>' : '';
+  box.innerHTML = '<div class="tn-clubs">' + a.map(card).join('') + add + '</div>';
 }
 
 /* ---------- страница команды ---------- */
@@ -16452,44 +16496,70 @@ function tmPvObserve(root){
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ io.unobserve(en.target); tmPvFill(en.target); } }), {rootMargin: '300px'}) : null;
   root.querySelectorAll('.tmx-pv[data-fid]').forEach(el => io ? io.observe(el) : tmPvFill(el));
 }
-function tmMemCard(m, s){
-  const d = tmData, me = m.id === d.my.id, own = d.my.perm === 'owner', staff = own || d.my.perm === 'admin', edt = tmCanEdit();
-  const r = tmRole(m), pd = TM_PD[m.perm] || TM_PD.viewer;
-  const bt = (a, ic, t, x, cls, badge) => '<button type="button" class="tx-qa' + (cls ? ' ' + cls : '') + '" data-tm="' + a + '"' + (x || '') + '>' + tmI(ic) + '<span>' + t + '</span>' + (badge ? '<em class="tx-bdg">' + badge + '</em>' : '') + '</button>';
-  const acts = [];
-  if(s.n) acts.push(bt('xauth', 'file', 'Файлы', ' data-uid="' + m.id + '"', '', s.n));
-  if(m.username && !me) acts.push(bt('xchat', 'send', 'Написать', ' data-u="' + esc(m.username) + '"'));
-  if(me && own) acts.push(bt('xtitle', 'crown', 'Должность'));
-  if(me && edt) acts.push(bt('xnick', 'pen', 'Ник'));
-  if(own && !me) acts.push(bt('member', 'pen', 'Права', ' data-uid="' + m.id + '"'));
-  else if(staff && !me && m.perm !== 'owner' && !(d.my.perm === 'admin' && m.perm === 'admin')) acts.push(bt('kick', 'trash', 'Убрать', ' data-uid="' + m.id + '"', 'dn'));
-  return '<article class="tx-mc' + (me ? ' me' : '') + '" style="--k:' + esc(r.color) + '">' +
-    '<div class="tx-mc-h"><span class="tx-av">' + tmAva(m, 56) + (m.perm === 'owner' || m.perm === 'admin' ? '<i class="tx-av-b" style="--k:' + pd[2] + '">' + tmI(pd[1]) + '</i>' : '') + '</span>' +
-    '<div class="tx-mc-t"><b>' + esc(tmNick(m)) + (me ? '<em class="tx-me">вы</em>' : '') + '</b><span>' + (m.username ? '@' + esc(m.username) : 'без username') + '</span></div>' +
-    '<span class="tx-st"><i></i>' + esc(r.txt) + '</span></div>' +
-    '<div class="tx-tags"><span class="tx-tag" style="--k:' + pd[2] + '">' + tmI(pd[1]) + esc(pd[0]) + '</span><span class="tx-tag n">' + tmI('file') + (s.n ? tmPl(s.n, ['файл', 'файла', 'файлов']) : 'Файлов нет') + '</span></div>' +
-    '<dl class="tx-stats"><div><dt>Роль</dt><dd>' + esc(TM_PERM[m.perm]) + '</dd></div><div><dt>Файлов</dt><dd>' + s.n + '</dd></div><div><dt>Последняя правка</dt><dd>' + (s.last ? tmAgo(s.last, true) : '—') + '</dd></div></dl>' +
-    (acts.length ? '<div class="tx-mc-f' + (acts.length > 2 ? ' many' : '') + '"><span class="tx-qal">Быстрые действия</span><div class="tx-qas">' + acts.join('') + '</div></div>' : '') + '</article>';
+/* круглый стол: порядок мест — по правам, свободные места приглашают */
+let tmSel = null;
+const tmSorted = () => tmData.members.slice().sort((x, y) => (TM_RANK[x.perm] - TM_RANK[y.perm]) || String(tmNick(x)).localeCompare(String(tmNick(y)), 'ru'));
+const tmStatOf = id => tmStat[id] || {n: 0, last: 0};
+function tmSelFix(){
+  const L = tmSorted();
+  if(tmSel === 0 && tmData.members.length < 10) return;
+  if(!L.some(m => m.id === tmSel)) tmSel = (L.find(m => m.id !== tmData.my.id) || L[0]).id;
 }
+function tmTable(){
+  const d = tmData, L = tmSorted(), on = L.filter(m => tmOnline(m.id)).length;
+  const seats = Array.from({length: 10}, (_, i) => {
+    const m = L[i];
+    if(!m) return '<button type="button" class="tn-seat" style="' + tmAt(i, 10, 39) + '" data-tm="seat" data-uid="0" aria-pressed="' + (tmSel === 0 && i === L.length) + '" aria-label="Свободное место: пригласить"><i>' + tmI('plus') + '</i></button>';
+    return '<button type="button" class="tn-seat" style="' + tmAt(i, 10, 39) + '" data-tm="seat" data-uid="' + m.id + '" aria-pressed="' + (tmSel === m.id) + '" aria-label="' + esc(tmNick(m)) + '">' + tmFace(m.id, tmNick(m)) + '<small>' + esc(m.id === d.my.id ? 'Вы' : String(tmNick(m)).split(' ')[0]) + '</small></button>';
+  }).join('');
+  return '<div class="tn-top"><span class="emo">' + esc(d.team.emoji || '👥') + '</span><b>' + L.length + ' из 10</b><small class="' + (on ? 'on' : '') + '">' + (on ? on + ' в сети' : 'никого в сети') + '</small></div>' + seats;
+}
+function tmSpot(){
+  const d = tmData, m = d.members.find(x => x.id === tmSel);
+  if(!m){
+    if(!d.team.key) return '<h2>Свободное место</h2><p class="tn-who">Пригласить участников может владелец или админ</p>';
+    const hasInv = typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE;
+    return '<h2>Свободное место</h2><p class="tn-who">Отправьте ключ тому, кого хотите позвать.<br>Новые участники входят как наблюдатели.</p><code>' + esc(tmKeyFmt(d.team.key)) + '</code>' +
+      '<div class="tn-btns">' + (hasInv ? tmBtn('copylink', 'link', 'Скопировать ссылку', 'main') + tmBtn('copykey', 'copy', 'Ключ') : tmBtn('copykey', 'copy', 'Скопировать ключ', 'main')) + (d.my.perm === 'owner' ? tmBtn('rekey', 'refresh', 'Новый ключ') : '') + '</div>';
+  }
+  const me = m.id === d.my.id, s = tmStatOf(m.id), p = tmPeers.get(m.id), seen = window.yxTeam && p ? window.yxTeam.presence(p) : '';
+  const uid = ' data-uid="' + m.id + '"', more = tmManage(m).length ? tmBtn('xmm', 'dots', '', 'icon', uid) : '';
+  return tmFace(m.id, tmNick(m)) + '<h2>' + esc(tmNick(m)) + '</h2><p class="tn-who">' + esc(tmRole(m).txt) + '</p>' +
+    '<p class="tn-seen' + (seen === 'в сети' ? ' on' : '') + '">' + esc(seen || (m.username ? '@' + m.username : ' ')) + '</p>' +
+    '<dl class="tn-facts"><div><dt>Права</dt><dd>' + esc(TM_PD[m.perm][0]) + '</dd></div><div><dt>Файлов</dt><dd>' + s.n + '</dd></div><div><dt>Правка</dt><dd>' + (s.last ? tmAgo(s.last, true) : '—') + '</dd></div></dl>' +
+    '<div class="tn-btns">' + (me ? tmBtn('profile', 'user', 'Мой профиль', 'main', uid) : tmBtn('write', 'send', 'Написать', 'main', uid) + tmBtn('profile', 'user', 'Профиль', '', uid) + tmBtn('call', 'phone', '', 'icon', uid) + tmBtn('video', 'video', '', 'icon', uid)) + more + '</div>';
+}
+function tmHall(){
+  const t = document.getElementById('tmTable'), p = document.getElementById('tmSpot'); if(!t || !p) return;
+  const a = tmTable(), b = tmSpot();
+  if(t.tmK !== a){ t.innerHTML = a; t.tmK = a; }
+  if(p.tmK !== b){ p.innerHTML = b; p.tmK = b; }
+}
+function tmRow(m){
+  const me = m.id === tmData.my.id, p = tmPeers.get(m.id), seen = window.yxTeam && p ? window.yxTeam.presence(p) : '';
+  const btn = (a, ic, label) => '<button type="button" class="tn-b" data-tm="' + a + '" data-uid="' + m.id + '" title="' + label + '" aria-label="' + label + ': ' + esc(tmNick(m)) + '">' + tmI(ic) + '</button>';
+  return '<div class="tn-row"><button type="button" class="tn-row-open" data-tm="profile" data-uid="' + m.id + '" aria-label="Открыть профиль: ' + esc(tmNick(m)) + '">' + tmFace(m.id, tmNick(m)) + '<span><b>' + esc(tmNick(m)) + (me ? '<em>вы</em>' : '') + '</b><small>' + esc(tmRole(m).txt + (seen ? ' · ' + seen : '')) + '</small></span></button>' +
+    (me ? '' : btn('write', 'send', 'Написать') + btn('call', 'phone', 'Позвонить')) + (tmManage(m).length ? btn('xmm', 'dots', 'Управление') : '<span class="tn-b gap"></span>') + '</div>';
+}
+/* пункты меню «Управление» на карточке участника */
+function tmManage(m){
+  const d = tmData, me = m.id === d.my.id, own = d.my.perm === 'owner', staff = own || d.my.perm === 'admin', out = [];
+  if((tmStat[m.id] || {}).n) out.push(['folder', 'Файлы участника', () => tmShowFiles(m.id)]);
+  if(me && own) out.push(['star', 'Моя должность', tmTitleDlg]);
+  if(me && tmCanEdit()) out.push(['edit', 'Мой ник в команде', tmNickDlg]);
+  if(own && !me) out.push(['gear', 'Права и должность', () => tmMemberDlg(m)]);
+  else if(staff && !me && m.perm !== 'owner' && !(d.my.perm === 'admin' && m.perm === 'admin')) out.push(['trash', 'Убрать из команды', () => tmKick(m.id).catch(tmFail), 'red']);
+  return out;
+}
+function tmShowFiles(id){ tmAuthor = String(id); tmTab = 'files'; tmFolder = ''; tmDraw(); const tb = vTeams.querySelector('.tx-tabs'); if(tb) tb.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+async function tmKick(id){ if(await askYN('Убрать участника?', 'Участник потеряет доступ к команде.', 'Убрать')){ await tmApi('member.remove', {id: tmData.team.id, user_id: id}); renderTeams(); } }
 function tmMemBody(){
   const box = document.getElementById('tmMemBox'); if(!box) return;
   const d = tmData, q = tmMq.trim().toLowerCase();
-  const a = d.members.filter(m => (tmMr === 'all' || m.perm === tmMr) && (!q || (tmNick(m) + ' ' + (m.name || '') + ' ' + (m.username || '') + ' ' + tmRole(m).txt).toLowerCase().includes(q)))
-    .sort((x, y) => (TM_RANK[x.perm] - TM_RANK[y.perm]) || String(tmNick(x)).localeCompare(String(tmNick(y)), 'ru'));
-  const inv = d.team.key && d.members.length < 10 && tmMr === 'all' && !q ? '<button type="button" class="tx-mc tx-mc-add" data-tm="' + ((typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE) ? 'copylink' : 'copykey') + '"><span>' + tmI('plus') + '</span><b>Пригласить участника</b><small>' + ((typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE) ? 'Скопировать ссылку-приглашение' : 'Скопировать ключ') + ' · свободно ' + (10 - d.members.length) + '</small></button>' : '';
-  box.innerHTML = a.length ? '<div class="tx-mgrid">' + a.map(m => tmMemCard(m, tmStat[m.id] || {n: 0, last: 0})).join('') + inv + '</div>' : tmEmpty('search', 'Никого не найдено', 'Измените запрос или выберите другую роль.');
+  const a = tmSorted().filter(m => (tmMr === 'all' || m.perm === tmMr) && (!q || (tmNick(m) + ' ' + (m.name || '') + ' ' + (m.username || '') + ' ' + tmRole(m).txt).toLowerCase().includes(q)));
+  box.innerHTML = a.length ? '<div class="tn-rows">' + a.map(tmRow).join('') + '</div>' : tmEmpty('search', 'Никого не найдено', 'Измените запрос или выберите другой фильтр.');
 }
-function tmSide(){
-  const d = tmData, total = d.members.length;
-  const rec = d.members.filter(m => (tmStat[m.id] || {}).last).sort((x, y) => tmStat[y.id].last - tmStat[x.id].last).slice(0, 4);
-  const recent = '<section class="tx-sc"><h3>Недавно в работе</h3>' + (rec.length ? rec.map(m => '<button type="button" class="tx-rm" data-tm="xauth" data-uid="' + m.id + '">' + tmAva(m, 38) + '<span class="tx-rm-t"><b>' + esc(tmNick(m)) + '</b><small>' + (m.username ? '@' + esc(m.username) : esc(tmRole(m).txt)) + '</small></span><time>' + tmAgo(tmStat[m.id].last) + '</time></button>').join('') : '<p class="tx-mut">Пока никто не правил файлы команды.</p>') + '</section>';
-  const cnt = {owner: 0, admin: 0, editor: 0, viewer: 0}; d.members.forEach(m => { cnt[m.perm] = (cnt[m.perm] || 0) + 1; });
-  const ks = ['owner', 'admin', 'editor', 'viewer'].filter(k => cnt[k]);
-  const comp = '<section class="tx-sc"><h3>Состав команды</h3><div class="tx-comp">' + ks.map(k => '<i style="flex:' + cnt[k] + ';background:' + TM_PD[k][2] + '"></i>').join('') + '</div>' +
-    ks.map(k => '<div class="tx-lg"><i style="background:' + TM_PD[k][2] + '"></i>' + esc(TM_PERM[k]) + '<b>' + cnt[k] + '</b></div>').join('') +
-    '<div class="tx-lg free"><i></i>Свободно мест<b>' + Math.max(0, 10 - total) + '</b></div></section>';
-  return '<aside class="tx-side">' + recent + comp + '</aside>';
-}
+const tmInvAct = () => (typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE) ? 'copylink' : 'copykey';
 function tmDraw(){
   const d = tmData, md = tmMD(), own = d.my.perm === 'owner', staff = own || d.my.perm === 'admin', edt = tmCanEdit();
   const fold = id => md.folders.find(f => f.id === id) || null;
@@ -16501,15 +16571,11 @@ function tmDraw(){
   const meM = d.members.find(m => m.id === d.my.id), meRole = meM ? tmRole(meM).txt : TM_PERM[d.my.perm];
   const hasInv = typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE && d.team.key;
   const sb = (a, ic, t, cls) => '<button type="button" class="tx-sb' + (cls ? ' ' + cls : '') + '" data-tm="' + a + '">' + tmI(ic) + t + '</button>';
-  /* шапка команды */
-  const key = d.team.key ? '<div class="tx-key"><div class="tx-key-h">' + tmI('key') + 'Ключ приглашения</div><span class="tm-key tx-keyv">' + esc(tmKeyFmt(d.team.key)) + '</span>' +
-    '<div class="tx-key-a">' + sb('copykey', 'copy', 'Ключ', 'pri') + (hasInv ? sb('copylink', 'link', 'Ссылка') : '') + (own ? sb('rekey', 'refresh', 'Новый') : '') + '</div>' +
-    '<p class="tx-hint">Новые участники входят как наблюдатели — права и должности назначает владелец.</p></div>' : '';
-  const hero = '<section class="tx-hero" style="--h:' + hue + '"><div class="tx-hero-in"><span class="tx-hav">' + esc(d.team.emoji || '👥') + '</span><div class="tx-hmain"><h1 class="fl-h1">' + esc(d.team.name) + '</h1>' +
-    '<p class="tx-desc">' + (md.desc ? esc(md.desc) : '<span class="tx-mut">' + (own ? 'Добавьте описание команды: чем занимаетесь и над чем работаете.' : 'Описание не добавлено.') + '</span>') + '</p>' +
-    '<div class="tx-tags"><span class="tx-tag" style="--k:' + pd[2] + '">' + tmI(pd[1]) + 'Вы: ' + esc(meRole) + '</span><span class="tx-tag n">' + tmI('users') + d.members.length + ' из 10</span></div></div>' +
-    (own ? sb('edit', 'pen', 'Изменить') : '') + '</div>' + key + '</section>';
-  const kpi = tmKpi([['', 'users', d.members.length + '<small>/10</small>', 'Участников'], ['k2', 'file', all.length, 'Файлов'], ['k3', 'folder', md.folders.length, 'Папок'], ['k4', 'task', d.tasks.length ? done + '<small>/' + d.tasks.length + '</small>' : '—', 'Задач выполнено']]);
+  /* шапка команды; ключ приглашения — на свободном месте за столом */
+  const head = '<a class="tn-back" href="#/teams">' + tmI('back') + 'Все команды</a><div class="tn-head"><div class="tn-id"><div><h1>' + esc(d.team.name) + '</h1>' +
+    '<p>' + (md.desc ? esc(md.desc) : 'Вы — ' + esc(meRole)) + '</p></div></div>' +
+    '<div class="tn-btns">' + (own ? tmBtn('edit', 'pen', 'Изменить') : '') + tmBtn('tplan', 'cal', 'Запланировать') + tmBtn('taudio', 'phone', 'Голосовой') + tmBtn('tvideo', 'video', 'Созвать команду', 'main') + '</div></div>';
+  const hero = head;
   const tabs = '<div class="tx-tabs">' + tmSeg([['members', 'Участники', 'users'], ['files', 'Файлы', 'file'], ['tasks', 'Задачи', 'task']], 'xtab', tmTab, {members: d.members.length, files: all.length, tasks: d.tasks.length ? done + '/' + d.tasks.length : 0}) + '</div>';
   /* вкладка «Участники» */
   let body = '';
@@ -16517,7 +16583,9 @@ function tmDraw(){
     const rc = {all: d.members.length}; d.members.forEach(m => { rc[m.perm] = (rc[m.perm] || 0) + 1; });
     const rf = [['all', 'Все'], ['owner', 'Владелец'], ['admin', 'Админы'], ['editor', 'Редакторы'], ['viewer', 'Наблюдатели']].filter(a => a[0] === 'all' || rc[a[0]]);
     if(tmMr !== 'all' && !rc[tmMr]) tmMr = 'all';
-    body = '<div class="tx-split">' + tmSide() + '<div class="tx-main"><div class="fx-bar">' + tmFind('tmMfind', tmMq, 'Найти участника') + '</div><div class="fx-chips">' + tmSeg(rf, 'xmr', tmMr, rc) + '</div><div id="tmMemBox"></div></div></div>';
+    tmSelFix();
+    body = '<div class="tn-round"><div class="tn-hall"><div class="tn-table" id="tmTable">' + tmTable() + '</div></div><aside class="tn-spot" id="tmSpot" aria-live="polite">' + tmSpot() + '</aside></div>' +
+      '<div class="tn-tools">' + tmSeg(rf, 'xmr', tmMr, rc) + tmFind('tmMfind', tmMq, 'Найти участника') + '</div><div id="tmMemBox"></div>';
   }
   /* вкладка «Файлы» */
   else if(tmTab === 'files'){
@@ -16541,7 +16609,7 @@ function tmDraw(){
   }
   const foot = '<div class="tx-dz"><div><b>' + (own ? 'Удалить команду' : 'Выйти из команды') + '</b><span>' + (own ? 'Команда, её файлы и задачи будут удалены у всех участников.' : 'Вы потеряете доступ к файлам и задачам команды.') + '</span></div><button type="button" class="tx-dzb" data-tm="' + (own ? 'del' : 'leave') + '">' + tmI(own ? 'trash' : 'out') + (own ? 'Удалить' : 'Выйти') + '</button></div>';
   const sy = window.scrollY;
-  vTeams.innerHTML = '<a class="tx-back" href="#/teams">' + tmI('back') + 'Все команды</a>' + hero + kpi + tabs + body + foot;
+  vTeams.innerHTML = hero + tabs + body + foot;
   if(tmTab === 'members') tmMemBody(); else if(tmTab === 'files') tmFilesBody();
   window.scrollTo(0, sy);
 }
@@ -16575,6 +16643,7 @@ async function tmTeam(id){
   d.tasks = (await tmApi('task.list', {id}).catch(() => ({tasks: []}))).tasks;
   tmMeta = await tmMetaLoad(fl.files, id).catch(() => ({fid: null, ver: 0, data: tmMetaDef()}));
   d.files = fl.files.filter(f => f.title !== TM_META); tmFolder = '';
+  await tmPeersLoad(d.members.map(m => m.id));
   if(tmCurId !== id){ tmCurId = id; tmTab = 'members'; tmMq = ''; tmMr = 'all'; tmFq = ''; tmAuthor = ''; tmTf = 'all'; }
   tmDraw();
 }
@@ -16613,12 +16682,6 @@ function tmRole(m){
   return {txt, color: (t && t.color) || m.role_color || (m.perm === 'owner' ? '#ff9f0a' : m.perm === 'admin' ? '#af52de' : m.perm === 'editor' ? '#0a84ff' : '#8e8e93')};
 }
 const tmChip = m => { const r = tmRole(m); return '<span class="tmx-chip" style="background:' + esc(r.color) + '">' + esc(r.txt) + '</span>'; };
-function tmAva(m, px){
-  let url = '';
-  const u = TG && TG.initDataUnsafe && TG.initDataUnsafe.user;
-  if(u && m.id === tmData.my.id && u.photo_url) url = u.photo_url; else if(m.username) url = 'https://t.me/i/userpic/320/' + encodeURIComponent(m.username) + '.jpg';
-  return '<span class="tmx-ava" style="width:' + px + 'px;height:' + px + 'px;font-size:' + Math.round(px * .42) + 'px">' + esc(String(tmNick(m)).slice(0, 1).toUpperCase()) + (url ? '<img src="' + esc(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
-}
 function tmCreator(f){
   const d = tmData, by = tmMD().by[f.id];
   return d.members.find(m => by && String(m.id) === String(by)) || d.members.find(m => m.name && m.name === f.by) || {id: 0, name: f.by || 'Неизвестно', perm: 'viewer', username: ''};
@@ -16802,8 +16865,6 @@ vTeams.addEventListener('click', async e => {
     else if(a === 'xfmenu') tmFolderDlg(tmMD().folders.find(f => f.id === b.dataset.f));
     else if(a === 'xcar'){ const c = document.getElementById('tmxCar'); if(c) c.scrollBy({left: +b.dataset.d * c.clientWidth * .8, behavior: 'smooth'}); }
     else if(a === 'xmove') tmMoveDlg(b.dataset.fid);
-    else if(a === 'xtitle') tmTitleDlg();
-    else if(a === 'xnick') tmNickDlg();
     else if(a[0] === 'f') await tmFileAct(a, b.dataset.fid);
     else if(a === 'ttoggle'){ const t = tmData.tasks.find(x => String(x.id) === b.dataset.fid); if(t){ t.done = !t.done; tmDraw(); }
       try{ await tmApi('task.toggle', {id: tid, task: b.dataset.fid}); }catch(err){ if(t){ t.done = !t.done; tmDraw(); } throw err; } }
@@ -16816,17 +16877,22 @@ vTeams.addEventListener('click', async e => {
     else if(a === 'xtf'){ tmTf = b.dataset.v; tmDraw(); }
     else if(a === 'xlf'){ tmLf = b.dataset.v; tmListDraw(); }
     else if(a === 'xclr'){ const i = document.getElementById(b.dataset.for); if(i){ i.value = ''; i.dispatchEvent(new Event('input', {bubbles: true})); i.focus(); } }
-    else if(a === 'xauth'){ tmAuthor = b.dataset.uid; tmTab = 'files'; tmFolder = ''; tmDraw(); const tb = vTeams.querySelector('.tx-tabs'); if(tb) tb.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    else if(a === 'xauth') tmShowFiles(b.dataset.uid);
     else if(a === 'xauthclr'){ tmAuthor = ''; tmDraw(); }
-    else if(a === 'xchat'){ const u = 'https://t.me/' + b.dataset.u; if(TG && TG.openTelegramLink) TG.openTelegramLink(u); else window.open(u, '_blank'); }
+    else if(a === 'seat'){ tmSel = Number(b.dataset.uid); tmHall(); }
+    else if(a === 'profile') nav(tmProfileHash(Number(b.dataset.uid)));
+    else if(a === 'write') await (await tmBridge()).write(Number(b.dataset.uid));
+    else if(a === 'call' || a === 'video') await (await tmBridge()).call({kind: a === 'call' ? 'audio' : 'video', to: [Number(b.dataset.uid)], direct: true});
+    else if(a === 'xmm'){ const m = tmData.members.find(x => String(x.id) === b.dataset.uid), r = b.getBoundingClientRect(), items = tmManage(m); if(!items.length) toast('Для этого участника нет доступных действий'); else (await tmBridge()).menu(r.right - 240, r.bottom + 6, items); }
+    else if(a === 'tvideo') await tmCall('video');
+    else if(a === 'taudio') await tmCall('audio');
+    else if(a === 'tplan') await tmCall('video', true);
     else if(a === 'tadd'){ const ov = tmDlg('<h3>Новая задача</h3><label>Текст<input id="tmN" maxlength="300"></label><button class="btn small" type="button" id="tmGo">Добавить</button>');
       ov.querySelector('#tmGo').onclick = async () => { try{ await tmApi('task.add', {id: tid, text: ov.querySelector('#tmN').value}); ov.remove(); renderTeams(); }catch(err){ tmFail(err); } }; }
     else if(a === 'edit') tmEditDlg(tmData.team);
-    else if(a === 'member') tmMemberDlg(tmData.members.find(m => String(m.id) === b.dataset.uid));
     else if(a === 'copykey') tmCopy(tmData.team.key, 'Ключ скопирован');
     else if(a === 'copylink') tmCopy(YNG_INVITE_BASE + tmData.team.key, 'Ссылка скопирована');
     else if(a === 'rekey'){ if(await askYN('Создать новый ключ?', 'Старый ключ перестанет работать.', 'Создать')){ await tmApi('team.rekey', {id: tid}); renderTeams(); } }
-    else if(a === 'kick'){ if(await askYN('Убрать участника?', 'Участник потеряет доступ к команде.', 'Убрать')){ await tmApi('member.remove', {id: tid, user_id: Number(b.dataset.uid)}); renderTeams(); } }
     else if(a === 'leave'){ if(await askYN('Выйти из команды?', 'Вы потеряете доступ к файлам и задачам команды.', 'Выйти')){ await tmApi('member.remove', {id: tid}); nav('#/teams'); } }
     else if(a === 'del'){ if(await askYN('Удалить команду?', '«' + tmData.team.name + '» будет удалена для всех участников.')){ await tmApi('team.delete', {id: tid}); nav('#/teams'); } }
   }catch(err){ tmFail(err); }
@@ -20179,6 +20245,7 @@ body:has(.yd) .np-pop{z-index:9600}
 .yp-acts{display:flex;justify-content:center;gap:10px;margin:18px auto 0;max-width:520px}
 .yp-acts button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px;border-radius:18px;background:rgba(0,0,0,.16);color:#fff;font-weight:600;font-size:13px}
 .yp-acts button:hover{background:rgba(0,0,0,.27)}
+.yx a.yp-team{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}.yp-team i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--accent-soft)}.yp-team>span{display:block;min-width:0}.yp-team>span>span{display:block;overflow-wrap:anywhere}.yp-team small{display:block}
 .yp-card{max-width:560px;margin:14px auto 0;border-radius:22px;background:var(--bg-elev);overflow:hidden;width:calc(100% - 24px)}
 .yx .yp-f{display:block;width:100%;text-align:left;padding:12px 18px;border-bottom:1px solid var(--line)!important}
 .yp-f:last-child{border-bottom:0!important}
@@ -20431,17 +20498,39 @@ function born(s){
   return new Date(y, m - 1, d).toLocaleDateString('ru', {day:'numeric', month:'long', year:'numeric'}).replace(' г.', '') + (age >= 0 ? ` (${age} ${w})` : '');
 }
 let shown = null, shownInfo = null, profileSeq = 0;
+/* «Написать»: переписка открыта друзьям; коллеге по команде сначала уходит заявка */
+async function writeTo(id){
+  const p = (await tmApi('profile.get', {to: id}));
+  if(p.mine) return void (location.hash = '#/profile');
+  if(p.friend) return void (location.hash = '#/chat/' + id);
+  if(p.request === 'out') return note('Заявка уже отправлена. Переписка откроется, когда её примут');
+  const name = p.profile.name;
+  if(p.request === 'in'){
+    if(!await confirmBox('Принять заявку?', name + ' хочет добавить вас в друзья. После этого откроется переписка.', 'Принять', true)) return;
+    await tmApi('chat.answer', {to: id, yes: true});
+  }else{
+    if(!await confirmBox('Отправить заявку?', 'Переписываться можно с друзьями. ' + name + ' получит вашу заявку, и после согласия откроется чат.', 'Отправить', true)) return;
+    try{ await tmApi('chat.add', {key: String(id)}); }
+    catch(e){ if(e.message === 'closed') return note(name + ' не принимает заявки в друзья. Можно позвонить'); throw e; }
+  }
+  await load().catch(() => {});
+  if(list.some(u => u.id === id && u.ok)) location.hash = '#/chat/' + id;
+  else { note('Заявка отправлена'); if(!pbox.hidden) ypShow(); }
+}
+async function callPerson(o){ await callData(); await newCall(o); }
 const heroBody = (u, status) => `<div class="yp-pat" aria-hidden="true">${patHtml(u.emoji)}</div>${ava(u.id, u.name, u.color || 0)}<h1>${esc(u.name)}</h1><div class="yp-st">${esc(status)}</div>`;
 function drawProfile(){
   const u = shown, own = shownInfo.mine;
   const row = (val, label, act, empty) => (val || own) ? `<button type="button" class="yp-f" data-a="${act}"><span class="${val ? '' : 'no'}">${esc(val || empty)}</span><small>${label}</small></button>` : '';
   const uname = u.login || u.username;
   const act = (a, i, t) => `<button type="button" data-a="${a}">${ico(i)}<span>${t}</span></button>`;
+  if(!own && u.color == null) u.color = Math.abs(u.id) % 7 + 1; /* тот же цвет, что в чатах и командах */
   pbox.innerHTML = `<div class="yp-hero" style="${cv(u.color || 0)}">
     <div class="yp-bar"><button type="button" class="ib" data-a="back" aria-label="Назад">${ico('back')}</button><button type="button" class="ib" data-a="more" aria-label="Меню профиля">${ico('more')}</button></div>
-    ${heroBody(u, own ? (ST[u.status] || 'статус не указан') : presence(u) || (shownInfo.friend ? 'был(а) недавно' : 'не в друзьях'))}
-    <div class="yp-acts">${own ? act('photo', 'camera', 'Выбрать фото') + act('edit', 'edit', 'Изменить') + act('settings', 'gear', 'Настройки') : (shownInfo.friend ? act('write', 'send', 'Написать') : '') + act('copyid', 'copy', 'Копировать ID')}</div></div>
+    ${heroBody(u, own ? (ST[u.status] || 'статус не указан') : presence(u) || (shownInfo.friend ? 'был(а) недавно' : shownInfo.team ? 'коллега по команде' : 'не в друзьях'))}
+    <div class="yp-acts">${own ? act('photo', 'camera', 'Выбрать фото') + act('edit', 'edit', 'Изменить') + act('settings', 'gear', 'Настройки') : act('write', 'send', shownInfo.friend ? 'Написать' : shownInfo.request === 'out' ? 'Заявка отправлена' : shownInfo.request === 'in' ? 'Принять заявку' : 'Написать') + (shownInfo.friend || shownInfo.team ? act('audio', 'phone', 'Позвонить') + act('video', 'video', 'Видео') : act('copyid', 'copy', 'Копировать ID'))}</div></div>
     <div class="yp-card">${row(u.phone, 'Телефон', own ? 'edit' : 'copy', 'Добавить номер')}${row(u.about, 'О себе', own ? 'edit' : 'copy', 'Расскажите о себе')}${uname ? `<button type="button" class="yp-f" data-a="copy"><span>@${esc(uname)}</span><small>Имя пользователя</small></button>` : ''}<button type="button" class="yp-f" data-a="copyid"><span>${u.id}</span><small>${own ? 'ID профиля — по нему вас можно найти' : 'ID профиля'}</small></button>${row(born(u.birthday), 'День рождения', own ? 'edit' : 'copy', 'Указать дату')}</div>
+${(shownInfo.teams || []).length ? `<div class="yp-card">${shownInfo.teams.map(t => `<a class="yp-f yp-team" href="#/teams/${esc(t.id)}"><i>${esc(t.emoji || '👥')}</i><span><span>${esc(t.name)}</span><small>${esc([t.role_emoji, t.role_label || TM_PERM[t.perm]].filter(Boolean).join(' '))} · общая команда</small></span></a>`).join('')}</div>` : ''}
     <input type="file" id="ypFile" accept="image/jpeg,image/png,image/webp" hidden>`;
 }
 
@@ -20527,9 +20616,9 @@ async function logout(){
   try{ await tmApi('auth.logout'); }catch(e){}
   yngSessionLost(); location.hash = '#/'; location.reload();
 }
-function confirmBox(title, text, ok){
+function confirmBox(title, text, ok, calm){
   return new Promise(res => {
-    const ov = sheet(`<h3>${esc(title)}</h3><p class="ys-hint">${esc(text)}</p><div class="row"><button type="button" data-close>Отмена</button><button type="button" class="pri danger" data-ok>${esc(ok)}</button></div>`);
+    const ov = sheet(`<h3>${esc(title)}</h3><p class="ys-hint">${esc(text)}</p><div class="row"><button type="button" data-close>Отмена</button><button type="button" class="pri${calm ? '' : ' danger'}" data-ok>${esc(ok)}</button></div>`);
     let done = false; const end = v => { if(done) return; done = true; obs.disconnect(); ov.remove(); res(v); };
     const obs = new MutationObserver(() => { if(!ov.isConnected) end(false); }); obs.observe(document.body, {childList: true});
     ov.querySelector('[data-ok]').onclick = () => end(true);
@@ -20589,7 +20678,8 @@ pbox.addEventListener('click', e => {
   else if(a === 'edit') location.hash = '#/settings/info';
   else if(a === 'settings') location.hash = '#/settings';
   else if(a === 'logout') logout().catch(say);
-  else if(a === 'write') location.hash = '#/chat/' + shown.id;
+  else if(a === 'write') writeTo(shown.id).catch(say);
+  else if(a === 'audio' || a === 'video') callPerson({kind: a, to: [shown.id], direct: true}).catch(say);
   else if(a === 'copyid') copyId(mine && /^#\/settings/.test(location.hash) ? mine.id : shown.id);
   else if(a === 'copy') copy(el.querySelector('span').textContent, 'Скопировано');
   else if(a === 'more'){
@@ -20857,838 +20947,3 @@ async function loadPhotos(){
   const need = list.filter(u => u.av && (!photos.get(u.id) || photos.get(u.id).av !== u.av)).map(u => u.id).slice(0, 40);
   list.filter(u => u.av === 0).forEach(u => photos.delete(u.id));
   if(!need.length) return;
-  const j = await tmApi('profile.avatars', {ids: need});
-  j.list.forEach(p => photos.set(p.id, {av: p.av, url: p.avatar || ''}));
-  lastList = ''; paint(); paintHead(true);
-}
-async function load(){
-  const j = await tmApi('chat.list', {visible: !document.hidden}); list = j.list;
-  const k = JSON.stringify(j.list.map(u => [u.id, u.unread, u.ok, u.last && u.last.id, u.status])); if(k !== seenKey){ seenKey = k; changed = Date.now(); } me = j.me;
-  const n = list.reduce((s,u) => s + (u.ok ? u.unread : u.sender !== me), 0);
-  if(n > seenN && (document.hidden || box.hidden) && window.Notification && Notification.permission === 'granted'){ try{ new Notification('YNG Desk', {body:'Новое сообщение или заявка', tag:'yc'}); }catch(e){} }
-  seenN = n;
-  const bd = document.getElementById('chatBadge'); bd.textContent = n; bd.hidden = !n;
-  loadPhotos().catch(e => console.error(e));
-}
-function shell(){
-  lastMsgs = lastList = ''; closeMenu();
-  const conv = peer ? `<div class="yc-head"><button type="button" class="ib yc-back" data-a="back" aria-label="Назад">${ico('back')}</button>
-      <button type="button" class="yc-who" data-a="profile" title="Открыть профиль" id="ycWho"></button>
-      <button type="button" class="ib" data-a="call-audio" title="Позвонить" aria-label="Голосовой звонок">${ico('phone')}</button><button type="button" class="ib" data-a="call-video" title="Видеозвонок" aria-label="Видеозвонок">${ico('video')}</button>
-      <button type="button" class="ib" data-a="peermenu" aria-label="Меню чата">${ico('more')}</button></div>
-    <div class="yc-scroll yc-msgs" id="ycBody"><div class="empty">Загрузка…</div></div>
-    <div class="yc-ctx" id="ycCtx" hidden></div>
-    <div class="yc-compose"><div class="yc-box"><button type="button" class="ib" data-a="attach" title="Прикрепить файл" aria-label="Прикрепить файл">${ico('clip')}</button><input type="file" id="ycFile" hidden><textarea id="ycText" rows="1" placeholder="Сообщение" maxlength="4000" aria-label="Сообщение"></textarea><button type="button" class="ib" data-a="silent" id="ycSilent" title="Отправить без звука в Telegram" aria-label="Отправить без звука" hidden>${ico('mute')}</button></div><button type="button" class="go" data-a="go" id="ycGo"></button></div>`
-    : '<div class="empty">Выберите чат, чтобы начать переписку</div>';
-  box.innerHTML = `<div class="yc ${peer ? 'open' : ''}"><div class="yc-list">
-    <div class="yc-top"><button type="button" class="ib" data-a="drawer" aria-label="Открыть меню">${ico('menu')}</button><input class="yc-search" id="ycFind" type="search" placeholder="Поиск" autocomplete="off" aria-label="Поиск по чатам" value="${esc(find)}">
-      <span data-a="me" title="Мой профиль" id="ycMe"></span><button type="button" class="ib" data-a="listmenu" aria-label="Меню чатов">${ico('more')}</button></div>
-    <div class="yc-tabs"><button type="button" data-a="all">Чаты</button><button type="button" data-a="req" id="ycReq">Запросы</button><button type="button" data-a="friends">Мои друзья</button></div>
-    <div class="yc-scroll" id="ycList"></div></div>
-    <div class="yc-conv">${peer ? '<div class="yc-bg" id="ycBg" aria-hidden="true"><div></div><div></div><div></div></div>' : ''}${conv}</div></div>`;
-  if(peer){ box.querySelector('#ycText').value = getDraft(); grow(); paintHead(true); applyBg(); }
-  paint();
-}
-let headKey = '';
-function paintHead(force){
-  const who = box.querySelector('#ycWho'), m = box.querySelector('#ycMe');
-  if(m && mine) m.innerHTML = ava(mine.id, mine.name, mine.color || 0);
-  if(!who || !peer) return;
-  const st = presence(peer), key = JSON.stringify([peer.name, st, peer.av]); if(key === headKey && !force) return; headKey = key;
-  who.innerHTML = `${ava(peer.id, peer.name)}<span><b>${esc(peer.name)}</b><small class="${st === 'в сети' ? 'on' : ''}">${esc(st || (peer.username ? '@' + peer.username : 'был(а) недавно'))}</small></span>`;
-}
-function paintList(){
-  const el = box.querySelector('#ycList'); if(!el) return;
-  const key = JSON.stringify([list, tab, find, peer && peer.id, new Date().getDate()]); if(key === lastList) return; lastList = key;
-  const n = list.filter(u => !u.ok && u.sender !== me).length;
-  box.querySelector('#ycReq').textContent = 'Запросы' + (n ? ' · ' + n : '');
-  box.querySelectorAll('.yc-tabs button').forEach(t => t.classList.toggle('on', t.dataset.a === tab));
-  const f = find.trim().toLowerCase();
-  const rows = list.filter(u => (tab === 'req' ? !u.ok : u.ok) && (f || !u.closed || u.last || (peer && peer.id === u.id)) && (!f || (u.name + ' ' + (u.username || '') + ' ' + u.id).toLowerCase().includes(f)))
-    .sort((a, b) => ((b.last && b.last.ts) || 0) - ((a.last && a.last.ts) || 0) || a.name.localeCompare(b.name, 'ru'));
-  el.innerHTML = rows.map(u => {
-    const l = u.last, my = l && l.sender === me;
-    const sub = !u.ok ? (u.sender === me ? 'заявка отправлена' : 'хочет добавить вас') : l ? (my ? 'Вы: ' : '') + pretty(l.text).replace(/\|\|.+?\|\|/g, '▒▒▒') : 'Пока нет сообщений';
-    const dot = u.ok && presence(u) && (presence(u) === 'в сети' || u.status === 'busy' || u.status === 'away') ? `<i class="${u.status}"></i>` : '';
-    return `<div class="yc-row ${peer && peer.id === u.id ? 'on' : ''}" data-u="${u.id}" tabindex="0"><span class="yc-dotw">${ava(u.id, u.name)}${dot}</span><div class="mid">
-      <div class="l1"><b>${esc(u.name)}</b>${u.ok && l ? `${my ? `<span class="yck">${l.id <= u.peer_read ? '✓✓' : '✓'}</span>` : ''}<time>${short(l.ts)}</time>` : ''}</div>
-      <div class="l2"><span class="sub">${esc(sub)}</span>${u.ok && u.unread ? `<span class="n">${u.unread}</span>` : ''}${u.ok ? '' : `<span class="acts">${u.sender !== me ? '<button type="button" data-a="yes">Принять</button>' : ''}<button type="button" data-a="no" aria-label="Отклонить">✕</button></span>`}</div></div></div>`;
-  }).join('') || `<div class="empty">${f ? 'Ничего не найдено<br><button type="button" class="pri" data-a="addfound">Добавить «' + esc(find.trim()) + '»</button>' : tab === 'req' ? 'Новых заявок нет' : 'Здесь появятся ваши чаты<br><button type="button" class="pri" data-a="friends">Мои друзья</button>'}</div>`;
-}
-/* с реакцией — отдельная строка под текстом: реакции слева, время справа */
-const foot = (rx, meta) => rx ? `<span class="ft">${rx}${meta}</span>` : meta;
-function paint(){
-  paintList(); paintHead();
-  const body = box.querySelector('#ycBody'); if(!body || !peer || opened !== peer.id) return;
-  const key = JSON.stringify([msgs, read, photos.get(me)?.av, photos.get(peer.id)?.av]); if(key === lastMsgs) return;
-  const first = !lastMsgs; lastMsgs = key;
-  const down = first || body.scrollHeight - body.scrollTop - body.clientHeight < 80;
-  let day = '';
-  body.innerHTML = msgs.map((m, i) => {
-    const r = msgs.find(x => x.id === m.reply), my = m.sender === me, d = new Date(m.ts).toLocaleDateString('ru', {day:'numeric', month:'long'}), sep = d === day ? '' : `<div class="yc-day">${day = d}</div>`;
-    const next = msgs[i + 1], tail = !next || next.sender !== m.sender || new Date(next.ts).toDateString() !== new Date(m.ts).toDateString();
-    const drive = driveHtml(m) || callCard(m), text = drive || (m.fname && m.text === '📎 ' + m.fname) ? '' : fmt(m.text);
-    return `${sep}<div class="yc-m ${my ? 'me' : ''} ${tail ? 'tail' : ''}" data-m="${m.id}">${r ? `<span class="q"><b>${esc(r.sender === me ? 'Вы' : peer.name)}</b>${esc(pretty(r.text).slice(0, 80))}</span>` : ''}${fileHtml(m)}${drive}<span class="tx">${text}</span>${foot(reactions(m), `<span class="meta">${m.edited ? 'изменено ' : ''}${hm(m.ts)}${my ? `<span class="yck">${m.id <= read ? '✓✓' : '✓'}</span>` : ''}</span>`)}</div>`;
-  }).join('') || '<div class="empty">Сообщений пока нет. Напишите первым.</div>';
-  const bottom = () => { if(down) body.scrollTop = body.scrollHeight; };
-  body.querySelectorAll('[data-img]').forEach(img => getFile(msgs.find(x => x.id === +img.dataset.img)).then(u => { img.onload = bottom; img.src = u; }).catch(() => {}));
-  fillDocs(body, bottom);
-  bottom();
-}
-async function chat(action, data){
-  const id = peer.id, j = await tmApi(action || 'chat.open', {to:id, ...data});
-  if(peer && peer.id === id){ if(JSON.stringify([msgs, read]) !== JSON.stringify([j.msgs, j.read])) changed = Date.now(); msgs = j.msgs; read = j.read; opened = id; const u = list.find(x => x.id === id); if(u) u.unread = 0; paint(); }
-}
-const touch = () => matchMedia('(pointer: coarse)').matches;
-function goIcon(){
-  const b = box.querySelector('#ycGo'), t = box.querySelector('#ycText'); if(!b || !t) return;
-  const has = !!t.value.trim(), mode = rec ? 'stop' : has || edit ? 'send' : 'mic';
-  b.innerHTML = ico(mode); b.classList.toggle('rec', mode === 'stop'); b.setAttribute('aria-label', mode === 'mic' ? 'Записать голосовое' : mode === 'stop' ? 'Остановить и отправить' : 'Отправить');
-  box.querySelector('#ycSilent').hidden = !has || !!edit;
-}
-function grow(){ const t = box.querySelector('#ycText'); if(!t) return; t.style.height = '44px'; t.style.height = Math.min(140, t.scrollHeight) + 'px'; goIcon(); }
-function ctx(){
-  const c = box.querySelector('#ycCtx'); if(!c) return; c.hidden = !reply && !edit;
-  if(!c.hidden) c.innerHTML = `${ico(edit ? 'edit' : 'reply')}<div><b>${edit ? 'Редактирование' : esc(reply.sender === me ? 'Вы' : peer.name)}</b>${esc(pretty((edit || reply).text).slice(0, 80))}</div><button type="button" class="ib" data-a="cancel" aria-label="Отменить">${ico('x')}</button>`;
-  goIcon();
-}
-async function send(silent){
-  const t = box.querySelector('#ycText'), text = t.value; if(!text.trim()) return;
-  const e = edit, r = reply;
-  await chat(e ? 'chat.edit' : 'chat.send', {text, id: e?.id, reply: r?.id, silent});
-  if(box.querySelector('#ycText') !== t) return;
-  t.value = e ? getDraft() : ''; if(!e) putDraft(''); edit = reply = null; ctx(); grow();
-}
-let sending = false;
-const submit = silent => { if(sending) return; sending = true; send(silent).catch(say).finally(() => sending = false); };
-function msgMenu(x, y, m){
-  const my = m.sender === me, cur = myReaction(m);
-  menu(x, y, [
-    ['reply', 'Ответить', () => { reply = m; edit = null; ctx(); box.querySelector('#ycText').focus(); }],
-    ...(m.fname ? [['download', 'Скачать', () => download(m)]] : []),
-    ...(isDoc(m) && docs.get(m.id) ? [['folder', added.has(m.id) ? 'Открыть в «Файлах»' : 'Добавить в «Файлы»', () => addMine(m)]] : []),
-    ...(m.fname && /^image\//.test(m.ftype) ? [['image', 'Открыть фото', () => viewer(m.id)]] : []),
-    ...(m.fname && m.text === '📎 ' + m.fname ? [] : m.callEnded && callCard(m) ? [] : [['copy', callCard(m) ? 'Копировать ссылку' : 'Копировать текст', () => copy(callCard(m) ? m.text.split('\n')[1] : m.text, 'Скопировано')]]),
-    ...(my && !m.callEnded && callCard(m) ? [['x', 'Завершить звонок', async () => { await tmApi('call.end', {id: CALL_MSG.exec(m.text)[4]}); await chat(); if(!vc.hidden) loadCalls(); }, 'red']] : []),
-    ...(my && !callCard(m) ? [['edit', 'Изменить', () => { edit = m; reply = null; box.querySelector('#ycText').value = m.text; ctx(); grow(); box.querySelector('#ycText').focus(); }]] : []),
-    ...(m.hist ? [['clock', 'История изменений', () => { sheet(`<h3>История изменений</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.hist)}</p><div class="row"><button type="button" data-close>Закрыть</button></div>`); }]] : []),
-    ['trash', 'Удалить у меня', () => chat('chat.delete', {id: m.id, all: false}), 'red'],
-    ...(my ? [['trash', 'Удалить у всех', () => chat('chat.delete', {id: m.id, all: true}), 'red']] : [])
-  ], `<div class="ym-rx">${REACTIONS.map(x => `<span role="button" tabindex="0" data-rx="${x}" class="${x === cur ? 'on' : ''}">${x}</span>`).join('')}</div>`);
-  menuEl.addEventListener('click', e => { const b = e.target.closest('[data-rx]'); if(!b) return; closeMenu(); react(m.id, b.dataset.rx).catch(say); });
-}
-/* удаление переписки */
-function deleteChat(u){
-  const ov = sheet(`<h3>Удалить чат?</h3><p class="ys-hint">Переписка с ${esc(u.name)} будет удалена вместе с файлами. Вернуть её нельзя.</p>
-    <label class="yd-chk"><input type="checkbox" id="ydFr"> Также удалить из друзей</label>
-    <button type="button" class="wide danger-soft" data-del="0">Удалить у меня</button>
-    <button type="button" class="wide danger-fill" data-del="1">Удалить у меня и у собеседника</button>
-    <button type="button" class="wide" data-close>Отмена</button>`);
-  ov.addEventListener('click', async e => {
-    const b = e.target.closest('[data-del]'); if(!b) return;
-    const unfriend = ov.querySelector('#ydFr').checked; ov.remove();
-    try{
-      await tmApi('chat.clear', {to: u.id, all: b.dataset.del === '1'});
-      if(unfriend) await tmApi('chat.answer', {to: u.id, yes: false});
-      try{ localStorage.removeItem('yc-draft-' + me + '-' + u.id); }catch(err){}
-      if(peer && peer.id === u.id){ peer = null; msgs = []; location.hash = '#/chat'; }
-      await load(); lastList = ''; paint(); note('Чат удалён');
-    }catch(err){ say(err); }
-  });
-}
-const rowMenu = (x, y, u) => menu(x, y, [
-  ['user', 'Открыть профиль', () => location.hash = '#/u/' + u.id],
-  ...(u.ok ? [['trash', 'Удалить чат', () => deleteChat(u), 'red']] : [])
-]);
-async function addFriend(key){
-  await tmApi('chat.add', {key}); find = ''; const f = box.querySelector('#ycFind'); if(f) f.value = '';
-  await load(); paint(); note('Готово: заявка отправлена');
-}
-function addSheet(){
-  const ov = sheet(`<h3>Добавить друга</h3><form><label>ID профиля, логин или @username<input class="in" name="key" required autocomplete="off" autocapitalize="off"></label><div class="row"><button type="button" data-close>Отмена</button><button class="pri">Отправить заявку</button></div></form>`);
-  ov.querySelector('form').onsubmit = async e => { e.preventDefault(); try{ await addFriend(e.target.key.value); ov.remove(); }catch(err){ say(err); } };
-}
-async function openPeer(id){
-  const p = list.find(x => x.id === id && x.ok);
-  if(!p){ if(peer){ peer = null; shell(); } return; }
-  if(!peer || peer.id !== id){ peer = p; msgs = []; opened = 0; reply = edit = null; headKey = ''; shell(); }
-  else { peer = p; if(!box.querySelector('#ycWho')) shell(); else { lastList = ''; paint(); } }
-  meetInit().catch(e => console.error(e));
-  await chat();
-}
-box.addEventListener('input', e => {
-  if(e.target.id === 'ycText'){ if(!edit) putDraft(e.target.value); grow(); }
-  else if(e.target.id === 'ycFind'){ find = e.target.value; paintList(); }
-});
-box.addEventListener('change', e => { if(e.target.id === 'ycFile'){ const f = e.target.files[0]; e.target.value = ''; if(f) sendFile(f, f.name).catch(say); } });
-box.addEventListener('keydown', e => {
-  if(e.target.id === 'ycText' && e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch()){ e.preventDefault(); submit(false); }
-  else if(e.key === 'Enter' && e.target.classList.contains('yc-row')) e.target.click();
-});
-box.addEventListener('dblclick', e => { const m = e.target.closest('[data-m]'); if(m && !e.target.closest('button,img,a,audio')){ closeMenu(); react(+m.dataset.m, prefs().quick).catch(say); } });
-let hold = 0, held = false;
-const stopHold = () => clearTimeout(hold);
-box.addEventListener('touchstart', e => { held = false; stopHold(); const t = e.touches[0], el = e.target.closest('.yc-row,[data-m]'); if(!el) return;
-  hold = setTimeout(() => { held = true; openCtx(el, t.clientX, t.clientY); }, 480); }, {passive: true});
-['touchend','touchcancel','touchmove'].forEach(n => box.addEventListener(n, stopHold, {passive: true}));
-function openCtx(el, x, y){
-  if(el.dataset.m){ const m = msgs.find(v => v.id === +el.dataset.m); if(m) msgMenu(x, y, m); }
-  else { const u = list.find(v => v.id === +el.dataset.u); if(u) rowMenu(x, y, u); }
-}
-box.addEventListener('contextmenu', e => { const el = e.target.closest('.yc-row,[data-m]'); if(!el || e.target.closest('a')) return; e.preventDefault(); stopHold(); if(touch() && held) return; held = touch(); openCtx(el, e.clientX, e.clientY); });
-box.addEventListener('click', async e => {
-  const el = e.target.closest('[data-a]'), a = el?.dataset.a, u = e.target.closest('[data-u]'), m = e.target.closest('[data-m]');
-  if(held){ held = false; e.preventDefault(); return; }
-  if(e.target.classList.contains('sp')) return e.target.classList.toggle('on');
-  if(e.target.closest('a,audio')) return;
-  const chip = e.target.closest('[data-r]'); if(chip) return react(+m.dataset.m, chip.dataset.r).catch(say);
-  try{
-    if(a === 'drawer') document.getElementById('sideOpen').click();
-    else if(a === 'me') location.hash = '#/profile';
-    else if(a === 'all' || a === 'req'){ tab = a; paint(); }
-    else if(a === 'add') addSheet();
-    else if(a === 'friends') await openFriends();
-    else if(a === 'addfound') await addFriend(find);
-    else if(a === 'listmenu'){ const r = el.getBoundingClientRect(); menu(r.left, r.bottom + 6, [
-      ['user', 'Добавить друга', addSheet], ['link', 'Моя ссылка-приглашение', () => copy(location.origin + location.pathname + '?friend=' + me, 'Ссылка скопирована')],
-      ['copy', 'Копировать мой ID', () => copy(String(me), 'ID профиля скопирован')], ['image', 'Фон и вид чатов', () => chatLook()], ['gear', 'Настройки', () => location.hash = '#/settings']]); }
-    else if(a === 'yes' || a === 'no'){ await tmApi('chat.answer', {to:+u.dataset.u, yes:a === 'yes'}); await load(); paint(); }
-    else if(u){ const p = list.find(x => x.id === +u.dataset.u); if(p && p.ok) location.hash = '#/chat/' + p.id; else if(p) location.hash = '#/u/' + p.id; }
-    else if(a === 'back') location.hash = '#/chat';
-    else if(a === 'call-audio' || a === 'call-video') await newCall({kind: a.slice(5), to: [peer.id], direct: true});
-    else if(a === 'profile') location.hash = '#/u/' + peer.id;
-    else if(a === 'peermenu'){ const r = el.getBoundingClientRect(); menu(r.right - 240, r.bottom + 6, [['user', 'Открыть профиль', () => location.hash = '#/u/' + peer.id], ['image', 'Фон и вид чата', () => chatLook()], ['copy', 'Копировать ID профиля', () => copy(String(peer.id), 'ID профиля скопирован')], ['trash', 'Удалить чат', () => deleteChat(peer), 'red']]); }
-    else if(a === 'go'){ if(rec || (!box.querySelector('#ycText').value.trim() && !edit)) await voice(); else submit(false); }
-    else if(a === 'silent') submit(true);
-    else if(a === 'attach'){ const r = el.getBoundingClientRect(); menu(r.left, r.top - 110, [['folder', 'Из приложения', pickApp], ['upload', 'С устройства', () => box.querySelector('#ycFile').click()]]); }
-    else if(a === 'addmine') await addMine(msgs.find(v => v.id === +m.dataset.m));
-    else if(a === 'cancel'){ if(edit){ box.querySelector('#ycText').value = getDraft(); } reply = edit = null; ctx(); grow(); }
-    else if(a === 'view') viewer(+m.dataset.m);
-    else if(a === 'download') await download(msgs.find(v => v.id === +m.dataset.m));
-    else if(a === 'play'){ const x = msgs.find(v => v.id === +m.dataset.m), url = await getFile(x), p = new Audio(url); p.controls = true; el.closest('.yfile').querySelector('.yfn').replaceWith(p); el.remove(); p.play().catch(() => {}); }
-    else if(m && !getSelection().toString()){ const x = msgs.find(v => v.id === +m.dataset.m); if(x && e.detail < 2) msgMenu(e.clientX + 6, e.clientY + 6, x); }
-  }catch(err){ say(err); }
-});
-const GRADS = [['#c9d6ff','#e2e2e2'],['#a8edea','#fed6e3'],['#d4fc79','#96e6a1'],['#fbc2eb','#a6c1ee'],['#f6d365','#fda085'],['#667eea','#764ba2'],['#2b5876','#4e4376'],['#0f2027','#2c5364']];
-const SOLIDS = ['#e6ebf2','#dfeee2','#f3e8dc','#f1e1ea','#b9c6d3','#566976','#2f3b52','#111418'];
-const BUBBLES = ['', '#34c759', '#af52de', '#ff9500', '#ff2d55', '#30b0c7', '#8e8e93'];
-const BG0 = () => ({type: 'none', color: SOLIDS[0], grad: 0, img: '', dim: 0, blur: 0, pat: '', patOp: 14});
-const bgCache = new Map();
-let bgDbP = null;
-const bgDb = () => bgDbP || (bgDbP = new Promise((ok, no) => { const r = indexedDB.open('yng-chat', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
-const bgKey = scope => 'bg:' + me + ':' + scope;
-async function bgGet(scope){
-  const k = bgKey(scope);
-  if(!bgCache.has(k)){
-    let v = null;
-    try{ const db = await bgDb(); v = await new Promise((ok, no) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => no(q.error); }); }catch(e){ console.error(e); }
-    if(!bgCache.has(k)) bgCache.set(k, v || {});
-  }
-  return bgCache.get(k);
-}
-let bgT = 0;
-function bgPut(scope){
-  const k = bgKey(scope); clearTimeout(bgT);
-  bgT = setTimeout(async () => { try{ const db = await bgDb(); const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(bgCache.get(k), k); tx.onerror = () => note('Не удалось сохранить фон'); }catch(e){ note('Не удалось сохранить фон'); } }, 250);
-}
-const theme = () => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-const prefs = () => { let p = {}; try{ p = JSON.parse(localStorage.getItem('yng-chat-prefs-' + me)) || {}; }catch(e){} return Object.assign({size: 15, bubble: '', quick: '👍'}, p); };
-const setPrefs = o => { try{ localStorage.setItem('yng-chat-prefs-' + me, JSON.stringify(Object.assign(prefs(), o))); }catch(e){} applyBg(); };
-/* плитка из значка: рисуется один раз и кешируется */
-function patUrl(key, light){
-  if(!FP()[key]) return '';
-  const inner = FP()[key][1].replace(/currentColor/g, light ? '#ffffff' : '#000000');
-  const at = [[12,12,30,-14],[92,34,22,16],[44,88,24,8],[112,108,32,-10]].map(([x, y, s, r]) => `<g transform="translate(${x} ${y}) rotate(${r} ${s/2} ${s/2}) scale(${s/24})" fill="none">${inner}</g>`).join('');
-  return 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="156" height="156" viewBox="0 0 156 156">${at}</svg>`) + '")';
-}
-const lum = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000; };
-let bgSeq = 0;
-async function applyBg(){
-  const el = box.querySelector('#ycBg'); if(!el || !peer) return;
-  const seq = ++bgSeq, id = peer.id, th = theme();
-  const [own, all] = await Promise.all([bgGet(id), bgGet('all')]);
-  if(seq !== bgSeq || !el.isConnected) return;
-  const w = Object.assign(BG0(), own[th] || all[th] || {}), [base, pat, dim] = el.children;
-  const type = w.type === 'image' && !/^data:image\/(jpeg|png|webp);/.test(w.img) ? 'none' : w.type;
-  el.className = 'yc-bg ' + type;
-  base.style.background = type === 'color' ? w.color : type === 'grad' ? `linear-gradient(160deg,${GRADS[w.grad][0]},${GRADS[w.grad][1]})` : type === 'image' ? `center/cover no-repeat url("${w.img}")` : '';
-  base.style.filter = w.blur && type === 'image' ? `blur(${w.blur}px)` : '';
-  const darkBg = type === 'color' ? lum(w.color) < 128 : type === 'grad' ? lum(GRADS[w.grad][1]) < 128 : type === 'image' || th === 'dark';
-  pat.style.backgroundImage = patUrl(w.pat, darkBg); pat.style.opacity = w.patOp / 100;
-  dim.style.background = `rgba(0,0,0,${w.dim / 100})`;
-  const p = prefs(), conv = box.querySelector('.yc-conv');
-  conv.style.setProperty('--msg', p.size + 'px');
-  if(p.bubble) conv.style.setProperty('--bub', p.bubble); else conv.style.removeProperty('--bub');
-}
-new MutationObserver(applyBg).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
-try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyBg); }catch(e){}
-
-async function chatLook(){
-  document.querySelector('.yl')?.remove();
-  const here = peer ? peer.id : 0;
-  let scope = here || 'all', th = theme();
-  await Promise.all([bgGet('all'), here ? bgGet(here) : null]);
-  const el = document.createElement('aside'); el.className = 'yl yx';
-  const cur = () => { const own = bgCache.get(bgKey(scope)) || {}, all = bgCache.get(bgKey('all')) || {}; return Object.assign(BG0(), own[th] || all[th] || {}); };
-  const change = o => { const rec = bgCache.get(bgKey(scope)); rec[th] = Object.assign(cur(), o); bgPut(scope); applyBg(); };
-  const range = (k, label, v, max, unit) => `<label class="yl-r"><span>${label}<b>${v}${unit}</b></span><input type="range" data-k="${k}" data-u="${unit}" min="0" max="${max}" value="${v}"></label>`;
-  const draw = () => {
-    const w = cur(), p = prefs(), y = el.querySelector('.yl-scroll')?.scrollTop || 0;
-    const overridden = here && scope === 'all' && (bgCache.get(bgKey(here)) || {})[th];
-    el.innerHTML = `<header><b>Фон и вид чата</b><button type="button" class="ib" data-x aria-label="Закрыть">${ico('x')}</button></header><div class="yl-scroll">
-      <p class="ys-hint">Видите только вы. Настройка хранится в этом браузере.</p>
-      ${here ? seg('scope', scope === 'all' ? 'all' : 'one', [['one','Этот чат'],['all','Все чаты']]) : ''}
-      ${seg('theme', th, [['light','Светлая тема'],['dark','Тёмная тема']])}
-      ${overridden ? '<p class="ys-hint warn">У этого чата свой фон — общий здесь не виден.</p>' : th !== theme() ? '<p class="ys-hint warn">Эта тема сейчас не активна: фон появится при её включении.</p>' : ''}
-      <h4>Фон</h4>${seg('type', w.type, [['none','Обычный'],['color','Цвет'],['grad','Градиент'],['image','Фото']])}
-      ${w.type === 'color' ? `<div class="ys-colors">${SOLIDS.map(c => `<button type="button" data-solid="${c}" class="${c === w.color ? 'on' : ''}" style="--c1:${c};--c2:${c}" aria-label="${c}"></button>`).join('')}<label class="yl-own" title="Свой цвет"><input type="color" data-k="color" value="${w.color}"></label></div>` : ''}
-      ${w.type === 'grad' ? `<div class="ys-colors">${GRADS.map((g, i) => `<button type="button" data-grad="${i}" class="${i === w.grad ? 'on' : ''}" style="--c1:${g[0]};--c2:${g[1]}" aria-label="Градиент ${i + 1}"></button>`).join('')}</div>` : ''}
-      ${w.type === 'image' ? `<div class="yl-img" style="${w.img ? `background-image:url('${w.img}')` : ''}">${w.img ? '' : 'Нет изображения'}</div><button type="button" class="ys-btn" data-up>${ico('image')}Загрузить фото…</button><input type="file" id="ylFile" accept="image/jpeg,image/png,image/webp" hidden>` : ''}
-      ${range('dim', 'Затемнение', w.dim, 100, '%')}
-      ${w.type === 'image' ? range('blur', 'Размытие', w.blur, 30, ' px') : ''}
-      <h4>Узор из значков</h4><div class="ys-icons small"><button type="button" data-bpat="" class="${w.pat ? '' : 'on'}" aria-label="Без узора">∅</button>${Object.keys(FP()).map(k => `<button type="button" data-bpat="${k}" class="${w.pat === k ? 'on' : ''}" title="${esc(FP()[k][0])}" aria-label="${esc(FP()[k][0])}">${patSvg(k)}</button>`).join('')}</div>
-      ${w.pat ? range('patOp', 'Яркость узора', w.patOp, 60, '%') : ''}
-      <button type="button" class="ys-btn" data-reset>Сбросить фон</button>
-      <h4>Сообщения (для всех чатов)</h4>
-      <label class="yl-r"><span>Размер текста<b>${p.size} px</b></span><input type="range" data-p="size" min="13" max="20" value="${p.size}"></label>
-      <p class="yl-l">Цвет ваших сообщений</p><div class="ys-colors">${BUBBLES.map(c => `<button type="button" data-bub="${c}" class="${c === p.bubble ? 'on' : ''}" style="--c1:${c || 'var(--accent)'};--c2:${c || 'var(--accent)'}" aria-label="${c || 'Как в приложении'}"></button>`).join('')}</div>
-      <p class="yl-l">Реакция по двойному нажатию</p><div class="ys-icons small">${REACTIONS.map(x => `<button type="button" data-quick="${x}" class="${x === p.quick ? 'on' : ''}">${x}</button>`).join('')}</div></div>`;
-    el.querySelector('.yl-scroll').scrollTop = y;
-  };
-  const close = () => { el.remove(); removeEventListener('hashchange', close); };
-  el.addEventListener('click', async e => {
-    const t = e.target.closest('button'); if(!t) return;
-    const d = t.dataset, sg = t.closest('[data-seg]')?.dataset.seg;
-    if('x' in d) return close();
-    if(sg === 'scope') scope = d.v === 'all' ? 'all' : here;
-    else if(sg === 'theme') th = d.v;
-    else if(sg === 'type') change({type: d.v});
-    else if('solid' in d) change({color: d.solid});
-    else if('grad' in d) change({grad: +d.grad});
-    else if('bpat' in d) change({pat: d.bpat});
-    else if('up' in d) return el.querySelector('#ylFile').click();
-    else if('reset' in d){ const rec = bgCache.get(bgKey(scope)); delete rec[th]; bgPut(scope); applyBg(); note('Фон сброшен'); }
-    else if('bub' in d) setPrefs({bubble: d.bub});
-    else if('quick' in d) setPrefs({quick: d.quick});
-    draw();
-  });
-  el.addEventListener('input', e => {
-    const k = e.target.dataset.k, p = e.target.dataset.p;
-    if(p){ setPrefs({[p]: +e.target.value}); e.target.previousElementSibling.querySelector('b').textContent = e.target.value + ' px'; }
-    else if(k){ change({[k]: k === 'color' ? e.target.value : +e.target.value}); if(k !== 'color') e.target.previousElementSibling.querySelector('b').textContent = e.target.value + e.target.dataset.u; }
-  });
-  el.addEventListener('change', async e => {
-    if(e.target.id !== 'ylFile') return;
-    const f = e.target.files[0]; if(!f) return;
-    try{
-      const img = await createImageBitmap(f), k = Math.min(1, 1920 / Math.max(img.width, img.height)), c = document.createElement('canvas');
-      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      change({type: 'image', img: c.toDataURL('image/jpeg', .84)}); draw();
-    }catch(err){ note('Не удалось прочитать изображение'); }
-  });
-  el.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Escape') close(); });
-  addEventListener('hashchange', close);
-  draw(); document.body.appendChild(el);
-}
-
-let showSeq = 0;
-window.ycShow = async () => {
-  if(!yngAuthed()){ box.innerHTML = `<div class="empty" style="margin-top:30vh">Войдите в аккаунт, чтобы открыть чаты<br><button type="button" class="pri" onclick="yngAccountOpen()">Войти</button><br><a href="#/">На главную</a></div>`; return; }
-  const seq = ++showSeq, id = Number(location.hash.split('/')[2]) || 0;
-  const ready = () => { if(id) return openPeer(id); peer = null; shell(); };
-  try{
-    if(me){ await ready(); await load(); paint(); return; }
-    box.innerHTML = '<div class="empty" style="margin-top:30vh">Загрузка чатов…</div>';
-    await load(); if(seq !== showSeq) return;
-    if(!mine) await loadMine().catch(e => console.error(e));
-    if(seq !== showSeq) return;
-    await ready();
-  }catch(e){ console.error(e); if(seq === showSeq) box.innerHTML = `<div class="empty" style="margin-top:30vh">Не удалось загрузить чаты.<br>${esc(ERR[e.message] || e.message)}<br><button type="button" class="pri" onclick="ycShow()">Повторить</button><br><a href="#/">На главную</a></div>`; }
-};
-if(/^#\/chat/.test(location.hash)) ycShow();
-if(/^#\/(profile|u\/|settings)/.test(location.hash)) ypShow();
-if(yngAuthed()) loadMine().catch(e => console.error(e));
-let lastPoll = 0, busy = false, invite = new URLSearchParams(location.search).get('friend');
-async function poll(){
-  if(!yngAuthed() || busy) return;
-  const gap = box.hidden || document.hidden ? 60000 : Date.now() - changed > 60000 ? 15000 : 5000;
-  if(Date.now() - lastPoll < gap - 500) return;
-  lastPoll = Date.now();
-  busy = true;
-  try{
-    if(invite){ const key = invite; invite = null; history.replaceState(null, '', location.pathname + location.hash); await tmApi('chat.add', {key}).then(() => note('Заявка в друзья отправлена'), say); }
-    await load();
-    if(!box.hidden && !document.hidden){ if(peer){ const p = list.find(x => x.id === peer.id && x.ok); if(p){ peer = p; await chat(); } else { peer = null; location.hash = '#/chat'; } } paint(); }
-  }catch(e){} finally{ busy = false; }
-}
-setInterval(poll, 5000); poll();
-/* ===== Звонки и видеовстречи (Google Meet) ===== */
-const vc = document.getElementById('vCalls'); vc.classList.add('yx');
-Object.assign(P, {
-  phone:'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1.500 1.500 0 0 1-1.500 1.500C10.500 20.500 3.500 13.500 3.500 5.500A1.500 1.500 0 0 1 5 4z',
-  video:'M4 7h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM15 10.500l6-3v9l-6-3',
-  cal:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', plus:'M12 5v14M5 12h14'
-});
-Object.assign(ERR, {
-  meet_denied:'Доступ к Google Meet не выдан', meet_popup:'Браузер заблокировал окно Google. Разрешите всплывающие окна и повторите',
-  meet_off:'В Google Cloud не включён Google Meet REST API', meet_fail:'Google не смог создать встречу. Повторите или вставьте ссылку вручную',
-  bad_link:'Нужна ссылка вида https://meet.google.com/abc-defg-hij', bad_time:'Выберите время в будущем (не дальше полугода)',
-  not_friends:'Звать можно только друзей и участников ваших команд', call_many:'Не больше 20 приглашённых', limit:'Слишком часто. Попробуйте позже'
-});
-const MEET_SCOPE = 'https://www.googleapis.com/auth/meetings.space.created'; /* только встречи, созданные этим приложением */
-const MEET_LINK = /https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}/;
-const CALL_MSG = /^(📹 Видеовстреча|📞 Голосовой звонок): (.*)\n(https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3})\ncall:([a-z0-9]{12}):(\d+)$/;
-const LIVE_MS = 4 * 3600000;
-let calls = [], people = [], myId = 0, gmail = '', clFilter = 'all', meetToken = null, meetClient = '', callsSeq = 0;
-const inTgApp = () => !!(TG && /^(ios|android|android_x|macos|tdesktop)$/.test(TG.platform));
-const whenText = ts => new Date(ts).toLocaleString('ru', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
-
-/* ссылка входа: просим Meet открыть тот Google-аккаунт, который привязан к приложению */
-const joinUrl = url => gmail ? url + '?authuser=' + encodeURIComponent(gmail) : url;
-const joinBtn = (url, id, label) => `<a class="cl-join" href="${esc(joinUrl(url))}" target="_blank" rel="noopener" data-join="${esc(id)}">${ico('video')}${label || 'Войти'}</a>`;
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-join]'); if(!a) return;
-  if(TG && TG.openLink){ e.preventDefault(); TG.openLink(a.href); }
-  if(a.dataset.join) tmApi('call.answer', {id: a.dataset.join, state: 'joined'}).then(() => { if(!vc.hidden) setTimeout(loadCalls, 400); }).catch(() => {});
-}, true);
-
-/* ---------- Google: токен и создание комнаты ---------- */
-/* библиотеку Google грузим заранее: окно входа открывается только прямо из нажатия */
-async function meetInit(){ if(!inTgApp()) meetClient = await driveInit(); return meetClient; }
-function meetAuth(){
-  if(meetToken && meetToken.until > Date.now() && meetToken.user === myId) return Promise.resolve(meetToken.value);
-  return new Promise((ok, no) => {
-    google.accounts.oauth2.initTokenClient({client_id: meetClient, scope: MEET_SCOPE, login_hint: gmail || undefined,
-      callback: r => {
-        if(!r.access_token || !google.accounts.oauth2.hasGrantedAllScopes(r, MEET_SCOPE)) return no(new Error('meet_denied'));
-        meetToken = {value: r.access_token, until: Date.now() + (r.expires_in - 120) * 1000, user: myId}; ok(r.access_token);
-      },
-      error_callback: e => no(new Error(e && e.type === 'popup_failed_to_open' ? 'meet_popup' : 'meet_denied'))
-    }).requestAccessToken();
-  });
-}
-async function meetCreate(token, open){
-  const r = await fetch('https://meet.googleapis.com/v2/spaces', {method: 'POST', signal: AbortSignal.timeout(20000),
-    headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json'},
-    body: JSON.stringify({config: {accessType: open ? 'OPEN' : 'RESTRICTED'}})});
-  if(!r.ok){
-    const t = await r.text().catch(() => ''); console.error('meet', r.status, t);
-    if(r.status === 401) meetToken = null;
-    throw new Error(/SERVICE_DISABLED|accessNotConfigured/.test(t) ? 'meet_off' : 'meet_fail');
-  }
-  const url = (await r.json()).meetingUri;
-  if(!MEET_LINK.test(url || '')) throw new Error('meet_fail');
-  return url;
-}
-
-/* ---------- данные ---------- */
-async function callData(){
-  const j = await tmApi('call.list'); calls = j.calls; people = j.people; myId = j.me; gmail = j.email;
-  const need = people.filter(p => p.av && p.friend && (!photos.get(p.id) || photos.get(p.id).av !== p.av)).map(p => p.id).slice(0, 40);
-  if(need.length) (await tmApi('profile.avatars', {ids: need})).list.forEach(p => photos.set(p.id, {av: p.av, url: p.avatar || ''}));
-}
-async function loadCalls(){
-  const seq = ++callsSeq;
-  try{ await callData(); if(seq === callsSeq && !vc.hidden) drawCalls(); }
-  catch(e){ console.error(e); if(seq === callsSeq && !vc.querySelector('.cl-head')) vc.innerHTML = `<div class="cl-empty">Не удалось загрузить звонки.<br>${esc(ERR[e.message] || e.message)}<br><button type="button" class="pri" data-c="reload">Повторить</button></div>`; }
-}
-window.yxCalls = async () => {
-  if(!yngAuthed()){ vc.innerHTML = `<div class="cl-empty">Войдите в аккаунт, чтобы звонить<br><button type="button" class="pri" onclick="yngAccountOpen()">Войти</button></div>`; return; }
-  if(!vc.querySelector('.cl-head')) vc.innerHTML = '<div class="cl-empty">Загрузка звонков…</div>';
-  seenCalls();
-  meetInit().catch(e => console.error(e));
-  await loadCalls();
-};
-
-/* ---------- вкладка ---------- */
-const isLive = c => !c.ended && (c.starts ? c.starts <= Date.now() && Date.now() < c.starts + LIVE_MS : Date.now() < c.created + LIVE_MS);
-const isPlanned = c => !c.ended && c.starts > Date.now();
-const isMissed = c => c.owner !== myId && !c.starts && c.my !== 'joined' && Date.now() - c.created > 60000;
-const others = c => c.members.filter(m => m.id !== myId);
-const callTitle = c => c.direct && others(c)[0] ? others(c)[0].name : c.title;
-function stack(c){
-  const ms = others(c), joined = c.members.filter(m => m.state === 'joined').length;
-  return `<div class="cl-stack">${ms.slice(0, 5).map(m => ava(m.id, m.name)).join('')}<em>${ms.length ? `${c.members.length} участн. · перешли: ${joined}` : 'пока только вы'}</em></div>`;
-}
-const WAVE = '<b></b><b></b><b></b>';
-function until(ts){
-  const m = Math.max(1, Math.round((ts - Date.now()) / 60000));
-  return m < 60 ? `через ${m} мин` : m < 1440 ? `через ${Math.round(m / 60)} ч` : `через ${Math.round(m / 1440)} дн`;
-}
-function dayName(ts){
-  const d = new Date(ts).toDateString(), now = new Date();
-  if(d === now.toDateString()) return 'Сегодня';
-  now.setDate(now.getDate() - 1);
-  return d === now.toDateString() ? 'Вчера' : new Date(ts).toLocaleDateString('ru', {day:'numeric', month:'long'});
-}
-const clock = ts => new Date(ts).toLocaleTimeString('ru', {hour:'2-digit', minute:'2-digit'});
-const moreBtn = c => `<button type="button" class="cl-soft" data-c="menu" data-id="${c.id}" aria-label="Действия">${ico('more')}</button>`;
-function liveCard(c){
-  return `<article class="cl-now"><div class="info"><span class="cl-live"><span class="cl-eq">${WAVE}</span>Идёт сейчас</span>
-    <h3>${esc(callTitle(c))}</h3><small>${c.kind === 'audio' ? 'Голосовой звонок' : 'Видеовстреча'} · с ${clock(c.starts || c.created)}${c.owner === myId ? ' · вы организатор' : ''}</small>${stack(c)}</div>
-    <div class="cl-btns">${joinBtn(c.url, c.id)}${moreBtn(c)}</div></article>`;
-}
-function card(c){
-  const d = new Date(c.starts);
-  return `<article class="cl-card"><div class="cl-date"><span>${d.toLocaleDateString('ru', {day:'numeric', month:'short'}).split(' ')[1].replace('.', '')}</span><b>${d.getDate()}</b></div>
-    <div class="info"><h3>${esc(callTitle(c))}</h3><small>${clock(c.starts)} · ${c.kind === 'audio' ? 'голос' : 'видео'} · <i>${until(c.starts)}</i></small>${stack(c)}</div>
-    <div class="cl-btns">${joinBtn(c.url, c.id)}${moreBtn(c)}</div></article>`;
-}
-function row(c){
-  const out = c.owner === myId, missed = isMissed(c), who = others(c)[0] || {id: myId, name: c.title};
-  const sub = `${missed ? 'Пропущенный' : out ? 'Исходящий' : 'Входящий'} · ${clock(c.starts || c.created)}`;
-  return `<div class="cl-row ${missed ? 'missed' : ''}"><span class="cl-face">${ava(who.id, who.name)}<i>${ico(c.kind === 'audio' ? 'phone' : 'video')}</i></span><div class="mid"><b>${esc(callTitle(c))}</b><small>${esc(sub)}</small></div>
-    <button type="button" class="cl-soft" data-c="again" data-id="${c.id}" aria-label="Позвонить ещё раз">${ico(c.kind === 'audio' ? 'phone' : 'video')}</button>${moreBtn(c)}</div>`;
-}
-function days(list){
-  const groups = new Map();
-  list.forEach(c => { const k = dayName(c.starts || c.created); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(c); });
-  return [...groups].map(([k, l]) => `<h3 class="cl-day">${k}</h3><div class="cl-list">${l.map(row).join('')}</div>`).join('');
-}
-const person = p => `<div class="cl-person"><button type="button" class="cl-who" data-c="quick" data-u="${p.id}">${ava(p.id, p.name)}<span>${esc(p.name)}</span></button>
-  <button type="button" class="cl-soft" data-c="dm" data-k="audio" data-u="${p.id}" aria-label="${esc('Голосовой звонок: ' + p.name)}">${ico('phone')}</button>
-  <button type="button" class="cl-soft" data-c="dm" data-k="video" data-u="${p.id}" aria-label="${esc('Видеозвонок: ' + p.name)}">${ico('video')}</button></div>`;
-/* «окна» участников: друзья открывают меню звонка, пустые места — новую встречу */
-function tiles(){
-  const icons = ['video', 'plus', 'phone', 'cal', 'link'], cmds = ['video', 'video', 'audio', 'plan', 'code'], tips = ['Новая видеовстреча', 'Новая встреча', 'Голосовой звонок', 'Запланировать', 'Войти по ссылке'];
-  return icons.map((icon, i) => { const p = people[i], cls = `cl-tile cl-t${i}${i ? ' aux' : ''}`;
-    return p ? `<button type="button" class="${cls}" data-c="quick" data-u="${p.id}" aria-label="${esc('Позвонить: ' + p.name)}">${ava(p.id, p.name)}<span class="nm">${esc(p.name.split(' ')[0])}</span>${i < 3 ? `<span class="mic">${WAVE}</span>` : ''}</button>`
-      : `<button type="button" class="${cls} ghost" data-c="${cmds[i]}" aria-label="${tips[i]}">${ico(icon)}</button>`; }).join('');
-}
-function drawCalls(){
-  const live = calls.filter(isLive), plan = calls.filter(isPlanned).sort((a, b) => a.starts - b.starts);
-  const all = calls.filter(c => !isLive(c) && !isPlanned(c)).sort((a, b) => (b.starts || b.created) - (a.starts || a.created));
-  const past = all.filter(c => clFilter === 'all' || (clFilter === 'missed' ? isMissed(c) : clFilter === 'out' ? c.owner === myId : c.owner !== myId));
-  const act = (c, i, t, cls) => `<button type="button" class="cl-act ${cls || ''}" data-c="${c}">${ico(i)}<span>${t}</span></button>`;
-  const friends = people.slice(0, 20);
-  const history = all.length ? `<div class="cl-histh"><h2 class="cl-h2">История</h2><div class="cl-seg">${[['all','Все'],['in','Входящие'],['out','Исходящие'],['missed','Пропущенные']].map(([k, t]) => `<button type="button" data-c="filter" data-f="${k}" class="${clFilter === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
-    ${past.length ? days(past) : '<div class="cl-none">В этом разделе пусто</div>'}` : '';
-  const main = `${live.length ? `<h2 class="cl-h2">Сейчас в эфире</h2>${live.map(liveCard).join('')}` : ''}
-    ${plan.length ? `<h2 class="cl-h2">Запланированные<em>${plan.length}</em></h2><div class="cl-grid">${plan.map(card).join('')}</div>` : ''}${history}`;
-  const keep = vc.querySelector('.cl-people'), x = keep ? keep.scrollLeft : 0, y = keep ? keep.scrollTop : 0; /* список перерисовывается раз в 20 с */
-  const again = !!vc.querySelector('.cl-head'), t = (performance.now() / 1000) % 1000;
-  vc.innerHTML = `<header class="cl-head"><button type="button" class="cl-frbtn" data-c="friends">${ico('friends')}Мои друзья</button><h1 class="cl-word">Звонки</h1><div class="cl-scene">${tiles()}</div>
-      <p class="cl-lead">Встречи один на один и всей командой в Google Meet</p>
-      <div class="cl-dock">${act('video', 'video', 'Новая видеовстреча', 'main')}${act('audio', 'phone', 'Голосовой')}${act('plan', 'cal', 'Запланировать')}${act('code', 'link', 'По ссылке')}</div></header>
-    <div class="cl-cols ${friends.length ? '' : 'solo'}"><div class="cl-main">${main.trim() ? main : '<div class="cl-blank"><h2>Пока нет звонков</h2><p>Создайте встречу — приглашённые друзья получат карточку в чате.</p></div>'}</div>
-    ${friends.length ? `<aside class="cl-side"><div class="cl-sideh"><h2 class="cl-h2">Быстрый звонок</h2><button type="button" data-c="friends">Все друзья</button></div><div class="cl-people">${friends.map(person).join('')}</div></aside>` : ''}</div>`;
-  /* при обновлении анимация продолжается, а не начинается заново */
-  if(again) vc.querySelectorAll('.cl-tile').forEach((el, i) => { el.style.animationDelay = -(t + i * 2) + 's'; });
-  const list = vc.querySelector('.cl-people'); if(list){ list.scrollLeft = x; list.scrollTop = y; }
-}
-
-/* ---------- окна: новая встреча, позвонить, пригласить ---------- */
-const picker = (chosen, hide) => {
-  const items = people.filter(p => !hide || !hide.has(p.id));
-  return items.length ? `<input class="in" type="search" placeholder="Поиск людей" aria-label="Поиск людей" data-find autocomplete="off"><div class="cl-pick">${items.map(p => `<label data-name="${esc((p.name + ' ' + (p.username || '')).toLowerCase())}">${ava(p.id, p.name)}<span>${esc(p.name)}${p.friend ? '' : ' <small>из команды, без карточки в чате</small>'}</span><input type="checkbox" value="${p.id}"${chosen.includes(p.id) ? ' checked' : ''}></label>`).join('')}</div>`
-    : '<p class="ys-hint">Некого приглашать: добавьте друзей в «Чатах» или вступите в команду. Ссылкой на встречу можно поделиться вручную.</p>';
-};
-function bindFind(ov){
-  const f = ov.querySelector('[data-find]'); if(!f) return;
-  f.addEventListener('input', () => ov.querySelectorAll('.cl-pick label').forEach(l => { l.style.display = l.dataset.name.includes(f.value.trim().toLowerCase()) ? '' : 'none'; }));
-}
-const picked = ov => [...ov.querySelectorAll('.cl-pick input:checked')].map(i => +i.value);
-const localInput = ts => new Date(ts - new Date(ts).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-
-/* o: {kind, to:[], direct, plan, title} */
-async function newCall(o){
-  try{ if(!myId) await callData(); await meetInit(); }catch(e){ if(!myId) return say(e); console.error(e); }
-  const direct = !!o.direct, who = direct ? people.find(p => p.id === o.to[0]) : null;
-  const auto = !!meetClient;
-  const head = direct ? (o.kind === 'audio' ? 'Голосовой звонок: ' : 'Видеозвонок: ') + (who ? who.name : '') : o.plan ? 'Запланировать встречу' : o.kind === 'audio' ? 'Голосовой звонок' : 'Новая видеовстреча';
-  const ov = sheet(`<h3>${esc(head)}</h3><form>
-    ${direct ? '' : `<input class="in" name="title" maxlength="80" placeholder="Тема встречи" aria-label="Тема встречи" autocomplete="off" value="${esc(o.title || '')}">`}
-    ${o.plan ? `<label>Когда<input class="in" type="datetime-local" name="at" required min="${localInput(Date.now())}" value="${localInput(Date.now() + 3600000)}"></label>` : ''}
-    ${direct ? '' : picker(o.to || [])}
-    ${auto ? '<label class="ys-tg"><span><b>Вход без подтверждения</b><small>Любой, у кого есть ссылка, заходит сразу</small></span><input type="checkbox" name="open" checked><i></i></label>'
-      : `<p class="ys-hint">${inTgApp() ? 'Внутри приложения Telegram войти в Google нельзя' : 'Вход в Google сейчас недоступен'}: создайте встречу на <a href="https://meet.google.com/new" target="_blank" rel="noopener">meet.google.com/new</a> и вставьте ссылку.</p>`}
-    <input class="in" name="link" type="url" placeholder="https://meet.google.com/…" aria-label="Ссылка на встречу" autocomplete="off"${auto ? ' hidden' : ' required'}>
-    <p class="ys-hint" data-status role="status">${o.kind === 'audio' ? 'Звонок идёт через Google Meet: камеру выключите на экране входа.' : ''}</p>
-    <div class="row"><button type="button" data-close>Отмена</button><button class="pri">${o.plan ? 'Запланировать' : direct ? 'Позвонить' : 'Создать'}</button></div></form>`);
-  bindFind(ov);
-  const form = ov.querySelector('form'), status = ov.querySelector('[data-status]'), btn = form.querySelector('.pri');
-  let url = ''; /* созданная комната переживает повторную отправку */
-  form.onsubmit = async e => {
-    e.preventDefault();
-    const f = new FormData(form), to = direct ? o.to : picked(ov);
-    const starts = o.plan ? new Date(f.get('at')).getTime() : 0;
-    if(o.plan && !(starts > Date.now())){ status.textContent = ERR.bad_time; return; }
-    if(to.length > 20){ status.textContent = ERR.call_many; return; }
-    const manual = String(f.get('link') || '').trim().split('?')[0];
-    let token = null;
-    if(!url && !manual) token = meetAuth(); /* сразу из нажатия, иначе браузер закроет окно Google */
-    btn.disabled = true; status.textContent = token ? 'Создаём встречу…' : 'Отправляем приглашения…';
-    try{
-      if(!url) url = manual || await meetCreate(await token, f.has('open'));
-      if(!ov.isConnected) return;
-      const title = String(f.get('title') || '').trim() || (direct ? 'Звонок' : 'Встреча');
-      const r = await tmApi('call.create', {url, title, kind: o.kind, to, starts, direct});
-      readyView(ov, {id: r.id, url, title, kind: o.kind, starts, invited: r.invited});
-      if(peer && to.includes(peer.id)) chat().catch(() => {});
-      if(!vc.hidden) loadCalls();
-    }catch(err){
-      console.error(err); btn.disabled = false; status.textContent = ERR[err.message] || 'Не получилось: ' + err.message;
-      const link = form.elements.link; link.hidden = false;
-      if(/^meet_/.test(err.message)) url = '';
-      if(err.message === 'bad_link') url = '';
-    }
-  };
-}
-const gcal = c => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(c.title) + '&dates=' + [c.starts, c.starts + 3600000].map(t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, '')).join('/') + '&details=' + encodeURIComponent(c.url);
-function readyView(ov, c){
-  ov.querySelector('.yd-box').innerHTML = `<h3>${c.starts ? 'Встреча запланирована' : 'Встреча готова'}</h3>
-    <p class="ys-hint">${esc(c.title)}${c.starts ? ' · ' + whenText(c.starts) : ''}<br>${c.invited ? 'Приглашения отправлены: ' + c.invited : 'Отправьте ссылку тем, кого хотите позвать'}</p>
-    <p class="ys-hint" style="overflow-wrap:anywhere">${esc(c.url)}</p>
-    ${joinBtn(c.url, c.id, c.starts ? 'Открыть комнату' : 'Войти в звонок').replace('class="cl-join"', 'class="cl-join cl-full"')}
-    ${c.starts ? `<a class="cl-soft cl-full" style="display:flex;justify-content:center;padding:9px 0" href="${esc(gcal(c))}" target="_blank" rel="noopener">Добавить в Google Календарь</a>` : ''}
-    <div class="row"><button type="button" data-copy>Копировать ссылку</button><button type="button" data-close>Готово</button></div>`;
-  ov.querySelector('[data-copy]').onclick = () => copy(c.url, 'Ссылка скопирована');
-}
-function inviteSheet(c){
-  const have = new Set(c.members.map(m => m.id));
-  const ov = sheet(`<h3>Пригласить ещё</h3>${picker([], have)}<div class="row"><button type="button" data-close>Отмена</button><button type="button" class="pri" data-ok>Пригласить</button></div>`);
-  bindFind(ov);
-  ov.querySelector('[data-ok]').onclick = async () => {
-    const to = picked(ov); if(!to.length) return note('Отметьте, кого позвать');
-    try{ await tmApi('call.invite', {id: c.id, to}); ov.remove(); note('Приглашения отправлены'); loadCalls(); }catch(e){ say(e); }
-  };
-}
-function codeSheet(){
-  const ov = sheet(`<h3>Войти по ссылке или коду</h3><form><input class="in" name="code" required placeholder="abc-defg-hij" aria-label="Ссылка или код встречи" autocomplete="off" autocapitalize="off"><p class="ys-hint" data-status></p><div class="row"><button type="button" data-close>Отмена</button><button class="pri">Открыть</button></div></form>`);
-  ov.querySelector('form').onsubmit = e => {
-    e.preventDefault();
-    const m = e.target.code.value.trim().toLowerCase().match(/([a-z]{3}-[a-z]{4}-[a-z]{3})/);
-    if(!m){ ov.querySelector('[data-status]').textContent = 'Код выглядит так: abc-defg-hij'; return; }
-    const url = joinUrl('https://meet.google.com/' + m[1]); ov.remove();
-    if(TG && TG.openLink) TG.openLink(url); else window.open(url, '_blank', 'noopener');
-  };
-}
-function callMenu(x, y, c){
-  const own = c.owner === myId, active = isLive(c) || isPlanned(c), d = who => ava(who.id, who.name);
-  menu(x, y, [
-    ['copy', 'Копировать ссылку', () => copy(c.url, 'Ссылка скопирована')],
-    ['user', 'Участники', () => { const st = {joined:'перешёл по ссылке', declined:'отклонил', invited:'приглашён'};
-      sheet(`<h3>Участники</h3><div class="cl-pick">${c.members.map(m => `<label>${d(m)}<span>${esc(m.name)}<br><small>${m.id === c.owner ? 'организатор' : st[m.state] || ''}</small></span></label>`).join('')}</div><div class="row"><button type="button" data-close>Закрыть</button></div>`); }],
-    ...(own && active ? [['plus', 'Пригласить ещё', () => inviteSheet(c)]] : []),
-    ...(isPlanned(c) ? [['cal', 'В Google Календарь', () => { window.open(gcal(c), '_blank', 'noopener'); }]] : []),
-    ...(own && active ? [['stop', isPlanned(c) ? 'Отменить встречу' : 'Завершить в приложении', async () => { await tmApi('call.end', {id: c.id}); await loadCalls(); }, 'red']] : []),
-    ['trash', 'Убрать из истории', async () => { await tmApi('call.delete', {id: c.id}); await loadCalls(); }, 'red']
-  ]);
-}
-vc.addEventListener('click', e => {
-  const b = e.target.closest('[data-c]'); if(!b) return;
-  const a = b.dataset.c, c = calls.find(x => x.id === b.dataset.id);
-  if(a === 'video' || a === 'audio') newCall({kind: a, to: []});
-  else if(a === 'plan') newCall({kind: 'video', to: [], plan: true});
-  else if(a === 'code') codeSheet();
-  else if(a === 'friends') openFriends().catch(say);
-  else if(a === 'reload') loadCalls();
-  else if(a === 'filter'){ clFilter = b.dataset.f; drawCalls(); }
-  else if(a === 'quick'){ const r = b.getBoundingClientRect(), id = +b.dataset.u; menu(r.left, r.bottom + 4, [['video', 'Видеозвонок', () => newCall({kind: 'video', to: [id], direct: true})], ['phone', 'Голосовой звонок', () => newCall({kind: 'audio', to: [id], direct: true})]]); }
-  else if(a === 'dm') newCall({kind: b.dataset.k, to: [+b.dataset.u], direct: true});
-  else if(a === 'again' && c){ const to = c.owner === myId ? others(c).map(m => m.id) : [c.owner]; newCall({kind: c.kind, to, direct: to.length === 1, title: c.title}); }
-  else if(a === 'menu' && c){ const r = b.getBoundingClientRect(); callMenu(r.right - 240, r.bottom + 6, c); }
-});
-
-/* ---------- окно «Мои друзья» (из чатов и звонков) ---------- */
-Object.assign(P, {
-  friends:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20a6.500 6.500 0 0 1 13 0M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500a6.500 6.500 0 0 1 3.500 5.500',
-  star:'M12 3.500l2.600 5.300 5.900.900-4.250 4.100 1 5.800L12 16.900 6.750 19.600l1-5.800L3.500 9.700l5.900-.900z',
-  talk:'M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3.500V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
-  group:'M10 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3.500 20a6.500 6.500 0 0 1 11-4.700M18 13v7M14.500 16.500h7'
-});
-/* избранное хранится на сервере; со старым worker (без поля fav) — только в этом браузере */
-const favKey = () => 'yng-fav-' + me;
-const localFavs = () => { try{ return new Set(JSON.parse(localStorage.getItem(favKey())) || []); }catch(e){ return new Set(); } };
-const synced = () => list.some(u => u.fav !== undefined);
-const favs = () => synced() ? new Set(list.filter(u => u.fav).map(u => u.id)) : localFavs();
-async function toggleFav(id, redraw){
-  const on = !favs().has(id);
-  if(!synced()){
-    const f = localFavs(); on ? f.add(id) : f.delete(id);
-    try{ localStorage.setItem(favKey(), JSON.stringify([...f])); }catch(e){ note('Браузер не даёт сохранить избранное'); }
-    return redraw();
-  }
-  const set = v => { const u = list.find(x => x.id === id); if(u) u.fav = v; redraw(); };
-  set(on ? 1 : 0); /* звёздочка меняется сразу, при ошибке возвращается */
-  try{ await tmApi('chat.fav', {to: id, on}); set(on ? 1 : 0); }catch(e){ set(on ? 0 : 1); throw e; }
-}
-/* отметки, сделанные раньше на этом устройстве, один раз переносятся на сервер */
-let movingFavs = false;
-async function moveFavs(){
-  if(movingFavs || !synced()) return;
-  const old = localFavs(); if(!old.size) return;
-  movingFavs = true;
-  try{
-    for(const u of list.filter(x => x.ok && !x.fav && old.has(x.id))){ await tmApi('chat.fav', {to: u.id, on: true}); u.fav = 1; }
-    localStorage.removeItem(favKey());
-  }catch(e){ console.error(e); } finally{ movingFavs = false; }
-}
-const isOnline = u => presence(u) === 'в сети';
-
-async function openFriends(){
-  if(document.querySelector('.fr-ov')) return;
-  let q = '', filter = 'all', selecting = false, last = '';
-  const chosen = new Set();
-  const ov = sheet(`<div class="fr-top"><h3>Мои друзья</h3><button type="button" class="ib" data-f="add" title="Добавить друга" aria-label="Добавить друга">${ico('plus')}</button><button type="button" class="ib" data-f="share" title="Скопировать ссылку-приглашение" aria-label="Скопировать ссылку-приглашение">${ico('link')}</button><button type="button" class="ib" data-close aria-label="Закрыть">${ico('x')}</button></div>
-    <input class="in" type="search" placeholder="Имя, @username или ID" aria-label="Поиск друзей" autocomplete="off">
-    <div class="fr-bar"><div class="cl-seg"></div><button type="button" class="fr-pick" data-f="select"></button></div>
-    <div class="fr-list"><div class="cl-none">Загрузка друзей…</div></div><div class="fr-foot" hidden></div>`);
-  ov.classList.add('fr-ov'); ov.querySelector('.yd-box').classList.add('fr-box');
-  ov.querySelector('[data-close]').focus(); /* чтобы на телефоне не открывалась клавиатура */
-  const $ = sel => ov.querySelector(sel);
-  const shut = () => { clearInterval(timer); removeEventListener('hashchange', shut); ov.remove(); };
-  addEventListener('hashchange', shut);
-
-  function card(u){
-    const st = presence(u), fav = favs().has(u.id), on = chosen.has(u.id);
-    const state = st || (u.username ? '@' + u.username : 'не в сети');
-    const top = `<span class="yc-dotw">${ava(u.id, u.name)}${st === 'в сети' || u.status === 'busy' || u.status === 'away' ? `<i class="${u.status}"></i>` : ''}</span>
-      <span class="fr-name"><b>${esc(u.name)}</b><small class="${st === 'в сети' ? 'on' : ''}">${esc(state)}${u.unread ? ` · новых: ${u.unread}` : ''}</small></span>`;
-    if(selecting) return `<button type="button" class="fr-card pick ${on ? 'on' : ''}" data-f="toggle" data-u="${u.id}" aria-pressed="${on}"><span class="fr-head">${top}<i class="fr-check"></i></span></button>`;
-    return `<article class="fr-card" data-u="${u.id}"><div class="fr-head">${top}
-        <button type="button" class="ib fr-star ${fav ? 'on' : ''}" data-f="fav" aria-pressed="${fav}" aria-label="${fav ? 'Убрать из избранного' : 'В избранное'}">${ico('star')}</button>
-        <button type="button" class="ib" data-f="more" aria-label="Ещё действия">${ico('more')}</button></div>
-      <div class="fr-acts"><button type="button" class="fr-chat" data-f="chat">${ico('talk')}${u.last ? 'Перейти в чат' : 'Начать чат'}</button>
-        <button type="button" class="cl-soft" data-f="audio" title="Позвонить" aria-label="Голосовой звонок">${ico('phone')}</button>
-        <button type="button" class="cl-soft" data-f="video" title="Видеозвонок" aria-label="Видеозвонок">${ico('video')}</button>
-        <button type="button" class="cl-soft" data-f="conf" title="Добавить в конференцию" aria-label="Добавить в конференцию">${ico('group')}</button></div></article>`;
-  }
-  const request = u => { const incoming = u.sender !== me;
-    return `<article class="fr-card" data-u="${u.id}"><div class="fr-head">${ava(u.id, u.name)}<span class="fr-name"><b>${esc(u.name)}</b><small>${incoming ? 'хочет добавить вас в друзья' : 'заявка отправлена'}</small></span></div>
-      <div class="fr-acts">${incoming ? '<button type="button" class="fr-chat" data-f="yes">Принять</button>' : ''}<button type="button" class="fr-no" data-f="no">${incoming ? 'Отклонить' : 'Отменить заявку'}</button></div></article>`; };
-
-  function render(){
-    const fr = list.filter(u => u.ok), req = list.filter(u => !u.ok), f = favs(), incoming = req.filter(u => u.sender !== me).length;
-    [...chosen].forEach(id => { if(!fr.some(u => u.id === id)) chosen.delete(id); });
-    const s = q.trim().toLowerCase();
-    const found = (filter === 'req' ? req : fr.filter(u => filter === 'online' ? isOnline(u) : filter === 'fav' ? f.has(u.id) : true))
-      .filter(u => !s || (u.name + ' ' + (u.username || '') + ' ' + u.id).toLowerCase().includes(s))
-      .sort((a, b) => (f.has(b.id) - f.has(a.id)) || (isOnline(b) - isOnline(a)) || a.name.localeCompare(b.name, 'ru'));
-    const chips = [['all', 'Все', fr.length], ['online', 'В сети', fr.filter(isOnline).length], ['fav', 'Избранные', fr.filter(u => f.has(u.id)).length], ['req', 'Заявки', incoming]];
-    const empty = s ? 'Никого не нашли' : filter === 'online' ? 'Сейчас никого нет в сети' : filter === 'fav' ? 'Отметьте друзей звёздочкой, и они появятся здесь' : filter === 'req' ? 'Новых заявок нет' : 'Друзей пока нет<br><button type="button" class="pri" data-f="add">Добавить друга</button>';
-    const html = [
-      chips.map(([k, t, n]) => `<button type="button" data-f="filter" data-k="${k}" class="${filter === k ? 'on' : ''}">${t}${n ? ' <em>' + n + '</em>' : ''}</button>`).join(''),
-      found.map(filter === 'req' ? request : card).join('') || `<div class="cl-none">${empty}</div>`,
-      selecting ? `<span>Выбрано: ${chosen.size}</span><button type="button" class="fr-no" data-f="group" data-k="audio" ${chosen.size ? '' : 'disabled'}>${ico('phone')}Голосовая</button><button type="button" class="fr-chat" data-f="group" data-k="video" ${chosen.size ? '' : 'disabled'}>${ico('video')}Конференция</button>` : ''
-    ];
-    const key = html.join('|') + selecting; if(key === last) return; last = key; /* без изменений не перерисовываем */
-    const el = $('.fr-list'), y = el.scrollTop;
-    $('.cl-seg').innerHTML = html[0]; el.innerHTML = html[1]; el.scrollTop = y;
-    $('.fr-foot').innerHTML = html[2]; $('.fr-foot').hidden = !selecting;
-    $('.fr-pick').textContent = selecting ? 'Отмена' : 'Выбрать несколько';
-    $('.fr-pick').hidden = !selecting && (filter === 'req' || fr.length < 2);
-  }
-  async function refresh(){
-    await load(); await moveFavs(); if(!ov.isConnected) return;
-    render(); if(!box.hidden) paint();
-    await loadPhotos(); if(ov.isConnected){ last = ''; render(); }
-  }
-  /* окно закрывается раньше, чем открывается звонок: список людей берём свежий */
-  async function startCall(o){ shut(); await callData(); await newCall(o); }
-  async function toConference(id, rect){
-    await callData();
-    const mineNow = calls.filter(c => c.owner === myId && !c.direct && (isLive(c) || isPlanned(c)) && !c.members.some(m => m.id === id)).slice(0, 6);
-    menu(rect.right - 240, rect.bottom + 6, [
-      ['plus', 'Новая конференция', () => startCall({kind: 'video', to: [id]})],
-      ...mineNow.map(c => ['video', 'В «' + esc(c.title) + '»', async () => { await tmApi('call.invite', {id: c.id, to: [id]}); note('Приглашение отправлено'); if(!vc.hidden) loadCalls(); }])
-    ]);
-  }
-  ov.querySelector('input').addEventListener('input', e => { q = e.target.value; render(); });
-  ov.addEventListener('click', async e => {
-    const b = e.target.closest('[data-f]'); if(!b) return;
-    const act = b.dataset.f, id = +(b.closest('[data-u]')?.dataset.u || 0), u = list.find(x => x.id === id);
-    try{
-      if(act === 'filter'){ filter = b.dataset.k; if(filter === 'req'){ selecting = false; chosen.clear(); } render(); }
-      else if(act === 'select'){ selecting = !selecting; chosen.clear(); render(); }
-      else if(act === 'toggle'){ if(!chosen.delete(id)){ if(chosen.size >= 20) return note(ERR.call_many); chosen.add(id); } render(); $(`[data-u="${id}"]`)?.focus(); }
-      else if(act === 'group') await startCall({kind: b.dataset.k, to: [...chosen]});
-      else if(act === 'add'){ addSheet(); }
-      else if(act === 'share') await copy(location.origin + location.pathname + '?friend=' + me, 'Ссылка-приглашение скопирована');
-      else if(act === 'fav') await toggleFav(id, render);
-      else if(act === 'chat'){ shut(); location.hash = '#/chat/' + id; }
-      else if(act === 'audio' || act === 'video') await startCall({kind: act, to: [id], direct: true});
-      else if(act === 'conf') await toConference(id, b.getBoundingClientRect());
-      else if(act === 'yes' || act === 'no'){ b.disabled = true; await tmApi('chat.answer', {to: id, yes: act === 'yes'}); await refresh(); }
-      else if(act === 'more' && u){ const r = b.getBoundingClientRect(); menu(r.right - 240, r.bottom + 6, [
-        ['user', 'Открыть профиль', () => { shut(); location.hash = '#/u/' + id; }],
-        ['copy', 'Копировать ID профиля', () => copy(String(id), 'ID профиля скопирован')],
-        ['trash', 'Удалить из друзей', () => {
-          const ask = sheet(`<h3>Удалить из друзей?</h3><p class="ys-hint">${esc(u.name)} исчезнет из списков друзей и чатов у вас обоих.</p><div class="row"><button type="button" data-close>Отмена</button><button type="button" class="danger" data-ok>Удалить</button></div>`);
-          ask.querySelector('[data-ok]').onclick = async () => { ask.remove(); try{ await tmApi('chat.answer', {to: id, yes: false}); if(peer && peer.id === id){ peer = null; msgs = []; if(!box.hidden) location.hash = '#/chat'; } await refresh(); note('Удалено из друзей'); }catch(err){ say(err); } };
-        }, 'red']]); }
-    }catch(err){ b.disabled = false; say(err); }
-  });
-  const timer = setInterval(() => { if(!ov.isConnected) return shut(); if(!document.hidden) refresh().catch(() => {}); }, 8000);
-  if(list.length){ render(); }
-  try{ await refresh(); }catch(e){ console.error(e); if(ov.isConnected && !list.length) $('.fr-list').innerHTML = `<div class="cl-none">Не удалось загрузить друзей.<br>${esc(ERR[e.message] || e.message)}</div>`; }
-}
-
-/* ---------- карточка приглашения в чате ---------- */
-function callCard(m){
-  const x = !m.fname && CALL_MSG.exec(m.text); if(!x) return '';
-  const [, head, title, url, id, starts] = x, audio = head.startsWith('📞');
-  if(m.callEnded){ /* организатор завершил: ни ссылки, ни кнопки входа */
-    const cancelled = +starts > m.callEnded;
-    return `<span class="ycall ended"><span class="ycall-top"><i>${ico(audio ? 'phone' : 'video')}</i><span><b>${esc(title)}</b><small>${audio ? 'Голосовой звонок' : 'Видеовстреча'}</small></span></span>
-      <span class="ycall-b"><span class="ycall-off">${cancelled ? 'Встреча отменена' : 'Звонок завершён'}</span><small>${cancelled ? 'Была назначена на ' + whenText(+starts) : 'Завершён ' + whenText(m.callEnded)}</small></span></span>`;
-  }
-  return `<span class="ycall"><span class="ycall-top"><i>${ico(audio ? 'phone' : 'video')}</i><span><b>${esc(title)}</b><small>${audio ? 'Голосовой звонок' : 'Видеовстреча'} · Google Meet</small></span></span>
-    <span class="ycall-b"><small>${+starts ? '🗓 ' + whenText(+starts) : m.sender === me ? 'Вы пригласили собеседника' : 'Вас приглашают присоединиться'}</small>${joinBtn(url, m.sender === me ? '' : id, 'Присоединиться')}</span></span>`;
-}
-
-/* ---------- входящий звонок, напоминания, счётчик пропущенных ---------- */
-let ringEl = null, ringId = '', ringTimer = 0, audioCtx = null;
-const hushed = new Set();
-const store2 = (k, v) => { try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } };
-const badgeEl = () => document.getElementById('callBadge');
-function seenCalls(){ store2('yng-calls-seen', Date.now()); const b = badgeEl(); if(b) b.hidden = true; }
-/* браузер разрешает звук только после нажатия на странице */
-document.addEventListener('pointerdown', () => { try{ audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); }catch(e){} }, {once: true});
-function beep(){
-  if(!audioCtx || audioCtx.state !== 'running') return;
-  [0, .22].forEach((t, i) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(), at = audioCtx.currentTime + t;
-    o.frequency.value = i ? 784 : 659; g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.12, at + .02); g.gain.exponentialRampToValueAtTime(.0001, at + .2);
-    o.connect(g).connect(audioCtx.destination); o.start(at); o.stop(at + .22); });
-}
-function stopRing(){ clearInterval(ringTimer); if(ringEl) ringEl.remove(); ringEl = null; ringId = ''; }
-function showRing(c, soon){
-  const key = (soon ? 's:' : 'r:') + c.id;
-  if(hushed.has(key) || ringId === key) return;
-  stopRing(); ringId = key;
-  const audio = c.kind === 'audio';
-  ringEl = document.createElement('div'); ringEl.className = 'cl-ring yx'; ringEl.setAttribute('role', 'alertdialog'); ringEl.setAttribute('aria-label', soon ? 'Скоро встреча' : 'Входящий звонок');
-  ringEl.innerHTML = `<div class="ic">${ico(audio ? 'phone' : 'video')}</div><b>${esc(soon ? c.title : c.from_name || 'Входящий звонок')}</b>
-    <small>${soon ? 'Начало ' + whenText(c.starts) : (audio ? 'Голосовой звонок' : 'Видеозвонок') + ' · ' + esc(c.title)}</small>
-    <div class="cl-btns">${joinBtn(c.url, c.id, soon ? 'Войти' : 'Ответить')}<button type="button" class="cl-no">${soon ? 'Закрыть' : 'Отклонить'}</button></div>`;
-  ringEl.addEventListener('click', e => {
-    const no = e.target.closest('.cl-no');
-    if(!no && !e.target.closest('a')) return;
-    hushed.add(key); if(no && !soon) tmApi('call.answer', {id: c.id, state: 'declined'}).catch(() => {});
-    setTimeout(stopRing, 0);
-  });
-  document.body.appendChild(ringEl);
-  if(!soon){ beep(); ringTimer = setInterval(beep, 1800); }
-  if(document.hidden && window.Notification && Notification.permission === 'granted'){ try{ new Notification('YNG Desk', {body: soon ? 'Скоро встреча: ' + c.title : 'Входящий звонок: ' + (c.from_name || ''), tag: key}); }catch(e){} }
-}
-let ringBusy = false;
-async function ringPoll(){
-  /* скрытую вкладку опрашиваем, только если разрешены уведомления: бережём лимит запросов worker */
-  if(!yngAuthed() || ringBusy || (document.hidden && !(window.Notification && Notification.permission === 'granted'))) return;
-  ringBusy = true;
-  try{
-    const j = await tmApi('call.ring', {since: Number(store2('yng-calls-seen')) || Date.now() - 7 * 86400000});
-    if(j.ring) showRing(j.ring, false);
-    else if(j.soon && !store2('yng-soon-' + j.soon.id)){ showRing(j.soon, true); store2('yng-soon-' + j.soon.id, '1'); }
-    else if(ringId.startsWith('r:')) stopRing(); /* звонящий отменил или истекло время */
-    const b = badgeEl(); if(b){ b.textContent = j.missed; b.hidden = !j.missed || !vc.hidden; }
-  }catch(e){} finally{ ringBusy = false; }
-}
-setInterval(ringPoll, 12000); ringPoll();
-setInterval(() => { if(!vc.hidden && !document.hidden && !document.querySelector('.yd,.ym')) loadCalls(); }, 20000);
-if(/^#\/calls/.test(location.hash)) yxCalls();
-
-})();
-</script>
-</body>
-</html>
