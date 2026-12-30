@@ -3825,9 +3825,9 @@ button.tx-cb:hover{border-color:var(--tip)}button.tx-cb:active{transform:scale(.
 #vTeams .tn-club{align-items:stretch;text-align:left;padding:22px 18px 16px}
 #vTeams .tn-stage{display:block}
 #vTeams .tn-club .tn-table{display:block;margin:0 auto}
-#vTeams .tn-top{color:#fff;background:#636366;box-shadow:0 24px 45px -22px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.1)}
-#vTeams .tn-top small{color:#ececf0}
-#vTeams .tn-top small.on{color:#a6f4c0}
+#vTeams .tn-top{color:var(--text);background:var(--bg-elev);box-shadow:0 18px 40px -22px rgba(0,0,0,.28)}
+#vTeams .tn-top small{color:var(--text-2)}
+#vTeams .tn-top small.on{color:#34a866}
 #vTeams .tn-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4px 0}
 #vTeams .tn-meta>span{min-width:0}
 #vTeams .tn-meta b{display:block;font-size:20px;overflow-wrap:anywhere}
@@ -3858,7 +3858,7 @@ body.prof-mode:has(#vTeams .tm-ys){background:var(--bg-card)}
 #vTeams .tm-key{padding:26px 16px;text-align:center}
 #vTeams .tm-key small,#vTeams .tm-key p{font-size:13px;color:var(--text-3);margin:0}
 #vTeams .tm-key>div{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap}
-#vTeams .tm-key code{padding:14px 14px;border-radius:14px;background:#636366;color:#fff;font:600 22px var(--mono);letter-spacing:.14em;user-select:all}
+#vTeams .tm-key code{padding:14px;border-radius:14px;background:var(--bg-card);color:var(--text);font:600 22px var(--mono);letter-spacing:.14em;user-select:all}
 #vTeams .tm-key i{width:8px;height:2px;background:var(--line-2)}
 #vTeams .tm-ys .tm-ava{flex:none;display:block}
 #vTeams .tm-ys .tm-ava .tn-face{width:46px;height:46px}
@@ -3869,10 +3869,10 @@ body.prof-mode:has(#vTeams .tm-ys){background:var(--bg-card)}
 #vTeams .tm-roles span{color:var(--text-3);text-align:right}
 /* страница команды */
 #vTeams .tn-back{display:inline-flex;align-items:center;gap:6px;height:40px;margin-bottom:14px;padding:0 18px 0 12px;border-radius:99px;background:var(--bg-elev);color:var(--text);font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-#vTeams .tn-back:hover{background:#636366;color:#fff;text-decoration:none}
+#vTeams .tn-back:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
 #vTeams .tn-back svg{width:18px;height:18px}
 #vTeams .tn-banner .tn-back{display:flex;width:max-content}
-#vTeams .tn-banner .tn-crest{width:96px;height:96px;border-radius:30px;font-size:50px;background:#636366;box-shadow:0 18px 30px -18px rgba(0,0,0,.3)}
+#vTeams .tn-banner .tn-crest{width:84px;height:84px;font-size:44px;background:var(--bg-elev)}
 #vTeams .tn-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
 #vTeams .tn-tile{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px 20px;border:0;border-radius:22px;background:var(--bg-card);color:var(--text);text-align:left;font-family:inherit;transition:transform .2s,background .2s}
 #vTeams .tn-tile:hover{transform:translateY(-2px)}
@@ -3882,13 +3882,13 @@ body.prof-mode:has(#vTeams .tm-ys){background:var(--bg-card)}
 #vTeams .tn-tile em{font-style:normal;font-size:17px;opacity:.45}
 #vTeams .tn-tile i{display:block;height:4px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,.22)}
 #vTeams .tn-tile u{display:block;height:100%;background:var(--accent)}
-#vTeams .tn-tile[aria-selected="true"]{background:#636366;color:#fff;box-shadow:0 20px 34px -22px rgba(0,0,0,.3)}
-#vTeams .tn-hall{background:radial-gradient(var(--line-2) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg-card)}
+#vTeams .tn-tile[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
+
 #vTeams .tn-seat>i{background:var(--bg-elev);border-style:solid;border-width:1px;border-color:var(--line)}
-#vTeams .tn-spot{position:relative;overflow:hidden}#vTeams .tn-spot:has(>.tn-face){justify-content:flex-start;padding-top:56px}
-#vTeams .tn-spot:has(>.tn-face)::before{content:"";position:absolute;inset:0 0 auto;height:112px;background:#636366}
-#vTeams .tn-spot>*{position:relative}
-#vTeams .tn-spot>.tn-face{box-shadow:0 0 0 6px var(--bg-card)}
+
+
+
+
 @media(max-width:560px){
   #vTeams .tn-banner{padding:14px}
   #vTeams .tn-tiles{gap:6px}
@@ -3901,8 +3901,8 @@ body.prof-mode:has(#vTeams .tm-ys){background:var(--bg-card)}
   #vTeams .tn-banner .main{grid-column:1/-1}
   #vTeams .tn-crest{width:56px;height:56px;font-size:28px}
 }
-#vTeams .tn-tile[aria-selected="true"] em{opacity:.8}
-#vTeams .tn-tile[aria-selected="true"] u{background:#fff}
+
+
 </style>
 <style id="upv-css">.upv{position:fixed;inset:0;z-index:480;display:flex;flex-direction:column;background:var(--bg-alt);color:var(--text);animation:fadeIn .18s}
 .upv [hidden]{display:none!important}
