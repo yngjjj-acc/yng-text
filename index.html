@@ -2,36 +2,6 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>
-/* диагностика: вместо пустой страницы показывает, почему раздел не открылся */
-(function(){
-  var errs = [], add = function(t){ if(errs.length < 8) errs.push(String(t).slice(0, 220)); };
-  addEventListener('error', function(e){ add(e.message ? e.message + ' (строка ' + e.lineno + ':' + e.colno + ')' : 'Не загрузился ' + ((e.target && e.target.src) || 'файл')); }, true);
-  addEventListener('unhandledrejection', function(e){ add('Promise: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });
-  var ce = console.error; console.error = function(){ add([].map.call(arguments, function(a){ return (a && (a.stack || a.message)) || a; }).join(' ')); ce.apply(console, arguments); };
-  var ids = {chat: 'vChat', profile: 'vProfile', u: 'vProfile', settings: 'vProfile', calls: 'vCalls', teams: 'vTeams'}, t;
-  function check(){
-    var seg = location.hash.replace(/^#\/?/, '').split('/')[0], old = document.getElementById('yngDiag');
-    if(old) old.remove();
-    if(!ids[seg]) return;
-    var v = document.getElementById(ids[seg]), whole = !!document.getElementById('yng-eof');
-    var shown = v && v.getClientRects().length && (v.innerText || '').trim().length > 3;
-    if(shown && whole && window.yxTeam) return;
-    var why = !whole ? 'Файл страницы загружен не полностью: его конец отсутствует. Загрузите HTML на сайт заново целиком.' : !window.yxTeam ? 'Не запустился модуль «Чаты, профиль и звонки».' : 'Раздел не отрисовался.';
-    var text = why + '\n\nРаздел: ' + location.hash.split('/').slice(0, 2).join('/') + '\nБраузер: ' + navigator.userAgent + '\nОшибки:\n' + (errs.join('\n') || 'нет');
-    var d = document.createElement('div'); d.id = 'yngDiag';
-    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;max-height:70vh;overflow:auto;z-index:2147483647;padding:16px;border-radius:16px;background:#fff;color:#1d1d1f;border:2px solid #d70015;font:13px/1.45 system-ui,sans-serif;white-space:pre-wrap;word-break:break-word;user-select:text';
-    d.textContent = text;
-    var b = document.createElement('button'); b.textContent = 'Скопировать'; b.style.cssText = 'display:block;margin-top:12px;padding:10px 16px;border:0;border-radius:10px;background:#0066cc;color:#fff;font:600 14px system-ui';
-    b.onclick = function(){ navigator.clipboard.writeText(text).then(function(){ b.textContent = 'Скопировано'; }); };
-    d.appendChild(b); (document.body || document.documentElement).appendChild(d);
-  }
-  function later(){ clearTimeout(t); t = setTimeout(check, 6000); }
-  addEventListener('hashchange', function(){ var o = document.getElementById('yngDiag'); if(o) o.remove(); later(); });
-  addEventListener('DOMContentLoaded', later);
-})();
-</script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>yng desk</title>
 <meta name="description" content="yng desk — минималистичный редактор черновиков: автосохранение, шаблоны, история версий, экспорт и импорт файлов.">
@@ -16456,11 +16426,10 @@ const tmPrimary = (a, ic, t, cls, x) => '<button type="button" class="btn small 
 
 /* ---------- участники: профили приложения, чаты и звонки ---------- */
 /* мост к модулю «Профиль · Чаты · Звонки»: он объявлен ниже по странице */
-const tmBridge = () => window.yxTeam ? Promise.resolve(window.yxTeam) : new Promise((ok, no) => { const t = setTimeout(() => no(new Error('Чаты и звонки не загрузились. Обновите страницу')), 4000); addEventListener('yx-team-ready', () => { clearTimeout(t); ok(window.yxTeam); }, {once: true}); });
+const tmBridge = () => window.yxTeam ? Promise.resolve(window.yxTeam) : new Promise(r => addEventListener('yx-team-ready', () => r(window.yxTeam), {once: true}));
 let tmPeers = new Map();
 async function tmPeersLoad(ids){
-  const y = await tmBridge().catch(() => null); /* команды открываются и без чатов */
-  if(!y) return;
+  const y = await tmBridge();
   const list = await y.peers(ids).catch(() => []); /* со старым worker — без фото и статусов */
   tmPeers = new Map(list.map(p => [p.id, p]));
 }
@@ -21826,6 +21795,5 @@ window.yxTeam = {
 dispatchEvent(new Event('yx-team-ready'));
 })();
 </script>
-<i id="yng-eof" hidden></i>
 </body>
 </html>
