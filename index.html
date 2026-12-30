@@ -3819,6 +3819,7 @@ button.tx-cb:hover{border-color:var(--tip)}button.tx-cb:active{transform:scale(.
   .tx-tabs .fx-seg button svg{display:none}
   .tx-addf{flex-wrap:wrap;height:auto;padding:8px 10px 8px 16px}
   .tx-addf input{height:32px}
+}
 /* ===== Команды v8: «сцена» — у каждой команды свой цвет, стол стоит на тёмной сцене ===== */
 #vTeams .tn-clubs{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
 #vTeams .tn-club{--th:212;align-items:stretch;gap:0;padding:8px;border-radius:28px;text-align:left;border:1px solid var(--line);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
@@ -3843,14 +3844,42 @@ button.tx-cb:hover{border-color:var(--tip)}button.tx-cb:active{transform:scale(.
 #vTeams .tn-role{flex:none;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;background:hsl(var(--th) 80% 55% / .14);border:1px solid hsl(var(--th) 80% 55% / .35)}
 #vTeams .tn-club-add{align-items:center;justify-content:center;gap:8px;text-align:center;border:1.5px dashed var(--line-2);background:transparent}
 #vTeams .tn-club-add small{color:var(--text-2)}
-#vTeams .tn-banner{position:relative;margin:0 0 20px;padding:26px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(70% 140% at 0 0,hsl(var(--th,212) 85% 55% / .22),transparent 70%),var(--bg-card);align-items:center}
+#vTeams .tn-banner{margin:0 0 16px;padding:20px 24px 24px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(70% 140% at 0 0,hsl(var(--th,212) 85% 55% / .2),transparent 70%),var(--bg-card)}
+#vTeams .tn-banner .tn-id{margin:4px 0 20px;align-items:center}
+#vTeams .tn-banner h1{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}
+#vTeams .tn-banner p{margin:4px 0 0;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere}
+#vTeams .tn-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#vTeams .tn-chips span{padding:4px 11px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--bg-elev);border:1px solid var(--line)}
+#vTeams .tn-banner .tn-btns{padding-top:18px;border-top:1px solid var(--line)}
+#vTeams .tn-banner .tn-btn:not(.main){background:var(--bg-elev)}
+#vTeams .tm-set{max-width:640px;margin:0 auto}
+#vTeams .tm-set .ys-h{margin:18px 6px 8px;font-size:15px;color:var(--text-2)}
+#vTeams .tm-set .ys-card{border-radius:22px;background:var(--bg-card);border:1px solid var(--line);overflow:hidden}
+#vTeams .tm-set .ys-pad{padding:16px}
+#vTeams .tm-set .ys-f{display:block;margin-top:12px}
+#vTeams .tm-set .ys-f>span{display:block;margin:0 0 5px 4px;font-size:12.5px;font-weight:600;color:var(--text-2)}
+#vTeams .tm-set :is(input,textarea){display:block;box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-elev);color:var(--text);font:inherit;resize:vertical}
+#vTeams .tm-set :is(input,textarea):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#vTeams .tm-hues{display:flex;flex-wrap:wrap;gap:12px}
+#vTeams .tm-hues button{width:38px;height:38px;padding:0;border:0;border-radius:50%;background:hsl(var(--th) 75% 50%);color:#fff;font-size:11px;font-weight:700}
+#vTeams .tm-hues button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--bg-card),0 0 0 5px hsl(var(--th) 75% 50%)}
+#vTeams .tm-save{width:100%;margin-top:14px}
+#vTeams .tm-set .ys-item{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:none;color:#e0342b;text-align:left}
+#vTeams .tm-set .ys-item:hover{background:rgba(224,52,43,.08)}
+#vTeams .tm-set .ys-item svg{width:20px;height:20px;flex:none}
+#vTeams .tm-set .ys-item :is(b,small){display:block}
+#vTeams .tm-set .ys-item small{font-size:12.5px;color:var(--text-2)}
+#vTeams .tx-tabs .fx-seg{max-width:100%;overflow-x:auto}
 #vTeams .tn-crest{display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:22px;font-size:38px;background:linear-gradient(150deg,hsl(var(--th,212) 70% 45%),hsl(var(--th,212) 65% 22%));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 30px -16px hsl(var(--th,212) 80% 40%)}
 #vTeams .tn-hall{border-radius:28px;padding:28px}
 #vTeams .tn-spot{border-radius:28px;border:1px solid var(--line);background:linear-gradient(180deg,hsl(var(--th,212) 85% 55% / .14),transparent 45%),var(--bg-card)}
 #vTeams .tn-rows{border-radius:22px;border:1px solid var(--line)}
 #vTeams .tn-row+.tn-row{border-top:1px solid var(--line)}
 @media(max-width:560px){
-  #vTeams .tn-banner{padding:18px 14px;border-radius:22px}
+  #vTeams .tn-banner{padding:14px;border-radius:22px}
+  #vTeams .tn-banner .tn-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #vTeams .tn-banner .tn-btn{padding:0 8px;font-size:13.5px}
+  #vTeams .tn-banner .main{grid-column:1/-1}
   #vTeams .tn-crest{width:56px;height:56px;border-radius:17px;font-size:28px}
   #vTeams .tn-hall{padding:22px 8px 28px}
 }
@@ -16497,6 +16526,7 @@ async function tmList(){
   const d = await tmApi('me'); tmData = d; tmCurId = ''; tmLq = ''; tmLf = 'all';
   await tmPeersLoad([...new Set(d.teams.flatMap(t => (t.crew || []).map(m => m.id)))]);
   tmListDraw();
+  tmListHues();
   const sp = TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param;
   if(sp && !tmSp && !/^q_/.test(sp)){ tmSp = true; tmJoinDlg(sp); }
 }
@@ -16521,11 +16551,31 @@ function tmListBody(){
   const card = t => {
     const crew = t.crew || [];
     const seats = Array.from({length: max}, (_, i) => '<span class="tn-seat" style="' + tmAt(i, max, 39) + '">' + (crew[i] ? tmFace(crew[i].id, crew[i].name) : '<i></i>') + '</span>').join('');
-    return '<button type="button" class="tn-club" style="--th:' + tmClubHue(t.id) + '" data-tm="open" data-id="' + esc(t.id) + '"><span class="tn-stage" aria-hidden="true"><span class="tn-table"><span class="tn-top"><span class="emo">' + esc(t.emoji || '👥') + '</span></span>' + seats + '</span></span>' +
+    return '<button type="button" class="tn-club" style="--th:' + (t.hue ?? tmClubHue(t.id)) + '" data-tm="open" data-id="' + esc(t.id) + '"><span class="tn-stage" aria-hidden="true"><span class="tn-table"><span class="tn-top"><span class="emo">' + esc(t.emoji || '👥') + '</span></span>' + seats + '</span></span>' +
       '<span class="tn-meta"><span><b>' + esc(t.name) + '</b><small>' + tmPl(t.n || 0, ['участник', 'участника', 'участников']) + ' из ' + max + '</small></span><span class="tn-role">' + esc(TM_PERM[t.perm]) + '</span></span></button>';
   };
   const add = d.teams.length < d.limits.teams && tmLf !== 'in' && !q ? '<button type="button" class="tn-club tn-club-add" data-tm="create">' + tmI('plus') + '<b>Новая команда</b><small>Свободно: ' + (d.limits.teams - d.teams.length) + ' из ' + d.limits.teams + '</small></button>' : '';
   box.innerHTML = '<div class="tn-clubs">' + a.map(card).join('') + add + '</div>';
+}
+
+/* ---------- настройки команды ---------- */
+let tmEm = null, tmNewHue = null;
+const TM_HUES = [212, 265, 325, 5, 32, 145, 185];
+function tmSettings(d, md, own){
+  tmNewHue = md.hue ?? null;
+  const card = (title, html) => '<h3 class="ys-h">' + title + '</h3><div class="ys-card">' + html + '</div>';
+  const main = own ? card('Основное', '<div class="ys-pad"><button type="button" id="tmEb" class="tm-embtn"></button>' +
+      '<label class="ys-f"><span>Название</span><input id="tmSn" maxlength="40" value="' + esc(d.team.name) + '"></label>' +
+      '<label class="ys-f"><span>Описание</span><textarea id="tmSd" maxlength="300" rows="3" placeholder="Чем занимается команда">' + esc(md.desc) + '</textarea></label></div>') +
+    card('Цвет команды', '<div class="ys-pad tm-hues">' + [null, ...TM_HUES].map(h => '<button type="button" data-tm="thue" data-h="' + (h ?? '') + '" aria-pressed="' + (h === tmNewHue) + '" style="--th:' + (h ?? tmClubHue(d.team.id)) + '">' + (h === null ? 'Авто' : '') + '</button>').join('') + '</div>') +
+    '<button type="button" class="tn-btn main tm-save" data-tm="tsave">Сохранить изменения</button>' : '';
+  return '<div class="tm-set">' + main + card(own ? 'Удаление' : 'Участие', '<button type="button" class="ys-item red" data-tm="' + (own ? 'del' : 'leave') + '">' + tmI(own ? 'trash' : 'out') + '<span><b>' + (own ? 'Удалить команду' : 'Выйти из команды') + '</b><small>' + (own ? 'Команда, её файлы и задачи будут удалены у всех участников' : 'Вы потеряете доступ к файлам и задачам команды') + '</small></span></button>') + '</div>';
+}
+/* цвет из настроек для карточек списка (команд не больше нескольких) */
+async function tmListHues(){
+  const d = tmData;
+  await Promise.all(d.teams.map(async t => { try{ t.hue = (await tmMetaLoad((await tmApi('file.list', {id: t.id})).files, t.id)).data.hue; }catch(e){} }));
+  if(tmData === d && !tmCurId) tmListBody();
 }
 
 /* ---------- страница команды ---------- */
@@ -16609,11 +16659,12 @@ function tmDraw(){
   const hasInv = typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE && d.team.key;
   const sb = (a, ic, t, cls) => '<button type="button" class="tx-sb' + (cls ? ' ' + cls : '') + '" data-tm="' + a + '">' + tmI(ic) + t + '</button>';
   /* шапка команды; ключ приглашения — на свободном месте за столом */
-  const head = '<a class="tn-back" href="#/teams">' + tmI('back') + 'Все команды</a><div class="tn-head tn-banner"><div class="tn-id"><span class="tn-crest" aria-hidden="true">' + esc(d.team.emoji || '👥') + '</span><div><h1>' + esc(d.team.name) + '</h1>' +
-    '<p>' + (md.desc ? esc(md.desc) : 'Вы — ' + esc(meRole)) + '</p></div></div>' +
-    '<div class="tn-btns">' + (own ? tmBtn('edit', 'pen', 'Изменить') : '') + tmBtn('tplan', 'cal', 'Запланировать') + tmBtn('taudio', 'phone', 'Голосовой') + tmBtn('tvideo', 'video', 'Созвать команду', 'main') + '</div></div>';
+  const head = '<header class="tn-banner"><a class="tn-back" href="#/teams">' + tmI('back') + 'Все команды</a>' +
+    '<div class="tn-id"><span class="tn-crest" aria-hidden="true">' + emGlyph(d.team.emoji || '👥') + '</span><div><h1>' + esc(d.team.name) + '</h1>' + (md.desc ? '<p>' + esc(md.desc) + '</p>' : '') +
+    '<div class="tn-chips"><span>' + esc(meRole) + '</span><span>' + tmPl(d.members.length, ['участник', 'участника', 'участников']) + '</span></div></div></div>' +
+    '<div class="tn-btns">' + tmBtn('tvideo', 'video', 'Созвать команду', 'main') + tmBtn('taudio', 'phone', 'Голосовой') + tmBtn('tplan', 'cal', 'Запланировать') + '</div></header>';
   const hero = head;
-  const tabs = '<div class="tx-tabs">' + tmSeg([['members', 'Участники', 'users'], ['files', 'Файлы', 'file'], ['tasks', 'Задачи', 'task']], 'xtab', tmTab, {members: d.members.length, files: all.length, tasks: d.tasks.length ? done + '/' + d.tasks.length : 0}) + '</div>';
+  const tabs = '<div class="tx-tabs">' + tmSeg([['members', 'Участники', 'users'], ['files', 'Файлы', 'file'], ['tasks', 'Задачи', 'task'], ['set', 'Настройки', 'pen']], 'xtab', tmTab, {members: d.members.length, files: all.length, tasks: d.tasks.length ? done + '/' + d.tasks.length : 0}) + '</div>';
   /* вкладка «Участники» */
   let body = '';
   if(tmTab === 'members'){
@@ -16632,6 +16683,7 @@ function tmDraw(){
       (staff && md.folders.length < 20 ? '<button type="button" class="tx-fo tx-fo-add" data-tm="xfnew">' + tmI('plus') + 'Новая папка</button>' : '') + '</div>';
     body = '<div class="fx-bar">' + tmFind('tmFfind', tmFq, 'Найти файл') + (edt ? '<div class="fx-act"><button type="button" class="fx-btn" data-tm="fadd">' + tmI('copy') + 'Из моих файлов</button><span class="fx-sep"></span><button type="button" class="fx-btn pri" data-tm="fnew">' + tmI('plus') + 'Новый файл</button></div>' : '') + '</div>' + folders + '<div id="tmFilesBox"></div>';
   }
+  else if(tmTab === 'set') body = tmSettings(d, md, own);
   /* вкладка «Задачи» */
   else {
     const pct = d.tasks.length ? Math.round(done / d.tasks.length * 100) : 0, left = d.tasks.length - done;
@@ -16644,10 +16696,11 @@ function tmDraw(){
       (d.tasks.length ? '<div class="fx-chips">' + tmSeg([['all', 'Все'], ['open', 'Активные'], ['done', 'Готово']], 'xtf', tmTf, {all: d.tasks.length, open: left, done: done}) + '</div>' : '') +
       (rows ? '<div class="tx-tl">' + rows + '</div>' : (d.tasks.length ? tmEmpty('task', 'Здесь пусто', 'В этом списке нет задач. Выберите другой фильтр.') : tmEmpty('task', 'Задач пока нет', edt ? 'Добавьте первую задачу в поле выше или командой /task в привязанном чате.' : 'Участники с правом редактирования смогут добавить задачи.'))) + '</div></div>';
   }
-  const foot = '<div class="tx-dz"><div><b>' + (own ? 'Удалить команду' : 'Выйти из команды') + '</b><span>' + (own ? 'Команда, её файлы и задачи будут удалены у всех участников.' : 'Вы потеряете доступ к файлам и задачам команды.') + '</span></div><button type="button" class="tx-dzb" data-tm="' + (own ? 'del' : 'leave') + '">' + tmI(own ? 'trash' : 'out') + (own ? 'Удалить' : 'Выйти') + '</button></div>';
+  
   const sy = window.scrollY;
-  vTeams.style.setProperty('--th', tmClubHue(d.team.id));
-  vTeams.innerHTML = hero + tabs + body + foot;
+  vTeams.style.setProperty('--th', md.hue ?? tmClubHue(d.team.id));
+  vTeams.innerHTML = hero + tabs + body;
+  if(tmTab === 'set' && own) tmEm = tmEmField(vTeams, d.team.emoji, '👥');
   if(tmTab === 'members') tmMemBody(); else if(tmTab === 'files') tmFilesBody();
   window.scrollTo(0, sy);
 }
@@ -16927,7 +16980,11 @@ vTeams.addEventListener('click', async e => {
     else if(a === 'tplan') await tmCall('video', true);
     else if(a === 'tadd'){ const ov = tmDlg('<h3>Новая задача</h3><label>Текст<input id="tmN" maxlength="300"></label><button class="btn small" type="button" id="tmGo">Добавить</button>');
       ov.querySelector('#tmGo').onclick = async () => { try{ await tmApi('task.add', {id: tid, text: ov.querySelector('#tmN').value}); ov.remove(); renderTeams(); }catch(err){ tmFail(err); } }; }
-    else if(a === 'edit') tmEditDlg(tmData.team);
+    else if(a === 'thue'){ tmNewHue = b.dataset.h ? +b.dataset.h : null; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); vTeams.style.setProperty('--th', tmNewHue ?? tmClubHue(tid)); }
+    else if(a === 'tsave'){ const name = vTeams.querySelector('#tmSn').value, desc = vTeams.querySelector('#tmSd').value.trim(), hue = tmNewHue;
+      await tmApi('team.update', {id: tid, name, emoji: tmEm()});
+      await tmMetaEdit(m => { m.desc = desc; if(hue === null) delete m.hue; else m.hue = hue; }, tid);
+      toast('Настройки сохранены'); renderTeams(); }
     else if(a === 'copykey') tmCopy(tmData.team.key, 'Ключ скопирован');
     else if(a === 'copylink') tmCopy(YNG_INVITE_BASE + tmData.team.key, 'Ссылка скопирована');
     else if(a === 'rekey'){ if(await askYN('Создать новый ключ?', 'Старый ключ перестанет работать.', 'Создать')){ await tmApi('team.rekey', {id: tid}); renderTeams(); } }
