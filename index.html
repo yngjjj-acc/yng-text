@@ -3821,27 +3821,9 @@ button.tx-cb:hover{border-color:var(--tip)}button.tx-cb:active{transform:scale(.
   .tx-addf input{height:32px}
 }
 /* ===== Команды v9: нейтральная палитра приложения, тёмный центр стола ===== */
-#vTeams .tn-clubs{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
-#vTeams .tn-club{align-items:stretch;text-align:left;padding:22px 18px 16px}
-#vTeams .tn-stage{display:block}
-#vTeams .tn-club .tn-table{display:block;margin:0 auto}
-#vTeams .tn-top{color:var(--text);background:var(--bg-elev);box-shadow:0 18px 40px -22px rgba(0,0,0,.28)}
-#vTeams .tn-top small{color:var(--text-2)}
-#vTeams .tn-top small.on{color:#34a866}
-#vTeams .tn-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4px 0}
-#vTeams .tn-meta>span{min-width:0}
-#vTeams .tn-meta b{display:block;font-size:20px;overflow-wrap:anywhere}
-#vTeams .tn-meta small{display:block;font-size:13px;color:var(--text-2)}
-#vTeams .tn-role{flex:none;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;background:var(--bg-elev)}
-#vTeams .tn-club-add{align-items:center;justify-content:center;text-align:center}
-#vTeams .tn-banner{margin:0 0 16px;padding:20px 24px 24px;border-radius:var(--r-lg);background:var(--bg-card)}
-#vTeams .tn-banner .tn-id{margin:4px 0 20px;align-items:center}
-#vTeams .tn-banner h1{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}
-#vTeams .tn-banner p{margin:4px 0 0;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere}
-#vTeams .tn-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-#vTeams .tn-chips span{padding:4px 11px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--bg-elev)}
-#vTeams .tn-banner .tn-btns{padding-top:18px;border-top:1px solid var(--line)}
-#vTeams .tn-banner .tn-btn:not(.main){background:var(--bg-elev)}
+#vTeams .tn-top{color:#fff;background:#636366;box-shadow:0 24px 45px -22px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.1)}
+#vTeams .tn-top small{color:#ececf0}
+#vTeams .tn-top small.on{color:#a6f4c0}
 #vTeams .tn-crest{display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;font-size:38px;background:var(--bg-elev)}
 /* страница настроек команды: те же блоки ys-*, что в настройках профиля */
 body.prof-mode:has(#vTeams .tm-ys){background:var(--bg-card)}
@@ -3852,56 +3834,284 @@ body.prof-mode:has(#vTeams .tm-ys){background:var(--bg-card)}
 #vTeams .tm-emhead .tn-crest{background:var(--bg-card)}
 #vTeams .tm-emhead b,#vTeams .tm-emhead small{display:block}
 #vTeams .tm-emhead small{font-size:13px;color:var(--text-3)}
-#vTeams .tm-emgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
-#vTeams .yx .tm-emgrid button{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:var(--bg-card);font-size:22px}
+#vTeams .tm-emgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+#vTeams .yx .tm-emgrid button{display:grid;place-items:center;aspect-ratio:1;border-radius:15px;background:var(--bg-card);font-size:23px;transition:transform .15s}
+#vTeams .yx .tm-emgrid button:hover{transform:scale(1.08)}
 #vTeams .yx .tm-emgrid button[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
-#vTeams .tm-key{padding:26px 16px;text-align:center}
-#vTeams .tm-key small,#vTeams .tm-key p{font-size:13px;color:var(--text-3);margin:0}
-#vTeams .tm-key>div{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap}
-#vTeams .tm-key code{padding:14px;border-radius:14px;background:var(--bg-card);color:var(--text);font:600 22px var(--mono);letter-spacing:.14em;user-select:all}
-#vTeams .tm-key i{width:8px;height:2px;background:var(--line-2)}
 #vTeams .tm-ys .tm-ava{flex:none;display:block}
 #vTeams .tm-ys .tm-ava .tn-face{width:46px;height:46px}
 #vTeams .tm-ys .tm-person>span{flex:1;min-width:0}
-#vTeams .tm-perm{flex:none;font:600 12px/1 inherit;font-style:normal;font-size:12px;padding:7px 11px;border-radius:99px;background:var(--bg-card)}
-#vTeams .tm-roles>div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:14px}
-#vTeams .tm-roles>div+div{border-top:1px solid var(--line)}
-#vTeams .tm-roles span{color:var(--text-3);text-align:right}
 /* страница команды */
 #vTeams .tn-back{display:inline-flex;align-items:center;gap:6px;height:40px;margin-bottom:14px;padding:0 18px 0 12px;border-radius:99px;background:var(--bg-elev);color:var(--text);font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-#vTeams .tn-back:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
 #vTeams .tn-back svg{width:18px;height:18px}
-#vTeams .tn-banner .tn-back{display:flex;width:max-content}
-#vTeams .tn-banner .tn-crest{width:84px;height:84px;font-size:44px;background:var(--bg-elev)}
-#vTeams .tn-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
-#vTeams .tn-tile{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px 20px;border:0;border-radius:22px;background:var(--bg-card);color:var(--text);text-align:left;font-family:inherit;transition:transform .2s,background .2s}
+#vTeams .tn-banner .tn-back{padding:0 16px 0 10px;border-radius:99px;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none}
+#vTeams .tn-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#vTeams .tn-tile{min-width:0;border:0;color:var(--text);text-align:left;font-family:inherit}
 #vTeams .tn-tile:hover{transform:translateY(-2px)}
-#vTeams .tn-tile span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;opacity:.7}
-#vTeams .tn-tile span svg{width:18px;height:18px}
-#vTeams .tn-tile b{font-size:32px;line-height:1;letter-spacing:-.03em}
-#vTeams .tn-tile em{font-style:normal;font-size:17px;opacity:.45}
-#vTeams .tn-tile i{display:block;height:4px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,.22)}
-#vTeams .tn-tile u{display:block;height:100%;background:var(--accent)}
-#vTeams .tn-tile[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
-
-#vTeams .tn-seat>i{background:var(--bg-elev);border-style:solid;border-width:1px;border-color:var(--line)}
-
-
-
-
+#vTeams .tn-tile em{font-style:normal;opacity:.45;font-weight:500}
+#vTeams .tn-spot{position:relative;overflow:hidden}
+#vTeams .tn-spot:has(>.tn-face){justify-content:flex-start}
+#vTeams .tn-spot:has(>.tn-face)::before{content:"";position:absolute}
+#vTeams .tn-spot>*{position:relative}
+/* ===== Команды v10: тёмная «витрина» в цвете команды, светлые структурные блоки на токенах приложения ===== */
+#vTeams{--h:222}
+#vTeams .t-hero{--h:222;position:relative;isolation:isolate;overflow:hidden;margin:0 0 14px;border-radius:32px;color:#fff;
+  background:radial-gradient(70% 120% at 8% 0,hsl(var(--h) 85% 55%/.55),transparent 62%),radial-gradient(55% 110% at 100% 10%,hsl(calc(var(--h) + 55) 80% 60%/.34),transparent 65%),radial-gradient(60% 80% at 60% 120%,hsl(calc(var(--h) - 40) 80% 55%/.3),transparent 70%),#14151a;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 60px -38px hsl(var(--h) 60% 25%/.75)}
+#vTeams .t-hero::before{content:"";position:absolute;z-index:-1;right:-130px;top:-170px;width:480px;height:480px;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 56px rgba(255,255,255,.008),0 0 0 57px rgba(255,255,255,.07),0 0 0 118px rgba(255,255,255,.005),0 0 0 119px rgba(255,255,255,.04)}
+#vTeams .t-hero h1{margin:0;font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1.08;overflow-wrap:anywhere}
+#vTeams .t-hero p{margin:10px 0 0;max-width:36em;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.72);white-space:pre-wrap;overflow-wrap:anywhere}
+#vTeams .t-hero .tn-btn{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#vTeams .t-hero .tn-btn:hover{background:rgba(255,255,255,.22);color:#fff}
+#vTeams .t-hero .tn-btn.main{background:#fff;color:#111218}
+#vTeams .t-hero a:focus-visible,#vTeams .t-hero button:focus-visible{outline-color:#fff}
+/* список команд */
+#vTeams .t-lead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;padding:36px 34px 30px}
+#vTeams .t-lead>div:first-child{flex:1 1 360px;min-width:0}
+#vTeams .t-stats{display:flex;flex-wrap:wrap;margin:26px 0 0}
+#vTeams .t-stats div{padding:0 26px;border-left:1px solid rgba(255,255,255,.14)}
+#vTeams .t-stats div:first-child{padding-left:0;border:0}
+#vTeams .t-stats dt{font-size:12.5px;color:rgba(255,255,255,.6)}
+#vTeams .t-stats dd{margin:0;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.25;font-variant-numeric:tabular-nums}
+#vTeams .t-stats dd small{font-size:15px;font-weight:500;color:rgba(255,255,255,.45)}
+#vTeams .tn-tools{margin:22px 0 16px}
+#vTeams .tn-clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
+#vTeams .t-card{--h:222;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:6px;border:0;border-radius:30px;background:var(--bg-elev);color:var(--text);text-align:left;box-shadow:inset 0 0 0 1px var(--line),0 22px 44px -34px rgba(0,0,0,.45);transition:transform .3s var(--ease),box-shadow .3s}
+#vTeams .t-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px hsl(var(--h) 60% 55%/.5),0 30px 50px -30px hsl(var(--h) 60% 30%/.55)}
+#vTeams .t-cover{display:flex;justify-content:space-between;align-items:flex-start;height:118px;padding:14px;border-radius:24px;background:radial-gradient(80% 130% at 0 0,hsl(var(--h) 85% 58%/.8),transparent 70%),radial-gradient(70% 120% at 100% 100%,hsl(calc(var(--h) + 55) 75% 58%/.65),transparent 70%),#17181e}
+#vTeams .t-emo{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;font-size:32px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);align-self:flex-end}
+#vTeams .t-badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+#vTeams .t-badge svg{width:14px;height:14px}
+#vTeams .t-info{display:block;padding:16px 14px 10px}
+#vTeams .t-info>b{display:block;font-size:22px;letter-spacing:-.028em;line-height:1.2;overflow-wrap:anywhere}
+#vTeams .t-info>small{display:block;margin-top:3px;font-size:13px;color:var(--text-2)}
+#vTeams .t-info>small em{font-style:normal;color:var(--tip);font-weight:600}
+#vTeams .t-meter{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:14px 0}
+#vTeams .t-meter i{display:block;height:5px;border-radius:5px;background:rgba(120,120,128,.18)}
+#vTeams .t-meter i.on{background:var(--k,hsl(var(--h) 70% 54%))}
+#vTeams .t-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px}
+#vTeams .t-go{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--bg-card);transition:background .2s,color .2s}
+#vTeams .t-go svg{width:18px;height:18px}
+#vTeams .t-card:hover .t-go{background:var(--text);color:var(--bg)}
+#vTeams .t-stack{display:flex;align-items:center;--ring:var(--bg-elev)}
+#vTeams .t-stack>*{margin-left:-9px;border-radius:50%;box-shadow:0 0 0 2.5px var(--ring)}
+#vTeams .t-stack>*:first-child{margin-left:0}
+#vTeams .t-stack .tn-face{width:34px;height:34px;font-size:14px}
+#vTeams .t-stack .t-more{display:grid;place-items:center;width:34px;height:34px;font-size:12px;font-weight:700;background:var(--bg-card);color:var(--text-2)}
+#vTeams .t-new{align-items:center;justify-content:center;gap:6px;min-height:290px;text-align:center;background:var(--bg-card);box-shadow:none}
+#vTeams .t-new>i{display:grid;place-items:center;width:64px;height:64px;margin-bottom:10px;border-radius:22px;background:var(--bg-elev);color:var(--accent);box-shadow:var(--shadow)}
+#vTeams .t-new>i svg{width:28px;height:28px}
+#vTeams .t-new b{font-size:19px;letter-spacing:-.02em}
+#vTeams .t-new small{font-size:13px;color:var(--text-2)}
+#vTeams .t-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-top:14px}
+#vTeams .t-feats div{padding:22px;border-radius:24px;background:var(--bg-card)}
+#vTeams .t-feats i{display:grid;place-items:center;width:44px;height:44px;margin-bottom:14px;border-radius:14px;color:#fff;background:var(--k)}
+#vTeams .t-feats svg{width:22px;height:22px}
+#vTeams .t-feats b{display:block;font-size:17px;letter-spacing:-.015em}
+#vTeams .t-feats span{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--text-2)}
+/* страница команды: шапка */
+#vTeams .tn-banner{padding:18px 18px 18px}
+#vTeams .tn-banner .t-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#vTeams .tn-banner .tn-back,#vTeams .t-top .t-set{display:inline-flex;width:max-content;height:38px;margin:0;border:0;background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#vTeams .tn-banner .tn-back:hover{background:rgba(255,255,255,.22);color:#fff}
+#vTeams .tn-banner .tn-id{gap:22px;margin:0;padding:30px 14px 28px;flex:none;align-items:center}
+#vTeams .tn-banner .tn-crest{width:104px;height:104px;border-radius:32px;font-size:54px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 24px 40px -22px rgba(0,0,0,.7)}
+#vTeams .t-people{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px}
+#vTeams .t-people .t-stack{--ring:rgba(20,21,26,.85)}
+#vTeams .t-people .t-more{background:#34353d;color:#fff}
+#vTeams .t-people>span{font-size:13px;color:rgba(255,255,255,.7)}
+#vTeams .t-dock{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+/* разделы команды */
+#vTeams .tn-tiles{gap:12px;margin-bottom:18px}
+#vTeams .tn-tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 14px;padding:16px 18px;border-radius:24px;background:var(--bg-card);opacity:1;transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
+#vTeams .tn-tile>i{grid-row:1/3;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--bg-elev);color:var(--text-2);overflow:visible}
+#vTeams .tn-tile>i svg{width:22px;height:22px}
+#vTeams .tn-tile>span{display:block;font-size:15px;font-weight:650;opacity:1}
+#vTeams .tn-tile>small{grid-column:2;font-size:12.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vTeams .tn-tile>b{grid-column:3;grid-row:1/3;font-size:28px;font-variant-numeric:tabular-nums}
+#vTeams .tn-tile em{font-size:15px}
+#vTeams .tn-tile[aria-selected="true"]{background:var(--bg-elev);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text),0 20px 34px -26px rgba(0,0,0,.45)}
+#vTeams .tn-tile[aria-selected="true"]>i{background:var(--text);color:var(--bg)}
+/* круглый стол и карточка участника */
+#vTeams .tn-hall{padding:30px 18px 38px;border-radius:32px;background:radial-gradient(60% 60% at 50% 50%,hsl(var(--h) 75% 55%/.13),transparent 70%),var(--bg-card)}
+#vTeams .tn-table::before{inset:11%;border-color:var(--line-2)}
+#vTeams .tn-table::after{content:"";position:absolute;inset:21%;border-radius:50%;border:1px solid var(--line);pointer-events:none}
+#vTeams .tn-top{inset:27%;z-index:1;background:radial-gradient(90% 90% at 25% 10%,hsl(var(--h) 80% 55%/.65),transparent 70%),#17181e;box-shadow:0 30px 55px -24px hsl(var(--h) 60% 25%/.7),inset 0 0 0 1px rgba(255,255,255,.14)}
+#vTeams .tn-seat{z-index:2}
+#vTeams .tn-seat>i{background:var(--bg-elev);border:1px dashed var(--line-2)}
+#vTeams .tn-spot{justify-content:flex-start;padding:24px;border-radius:32px;background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line),0 22px 44px -34px rgba(0,0,0,.45)}
+#vTeams .tn-spot:has(>.tn-face){padding-top:58px}
+#vTeams .tn-spot:has(>.tn-face)::before{inset:6px 6px auto;height:112px;border-radius:26px;background:radial-gradient(70% 140% at 0 0,hsl(var(--h) 85% 58%/.8),transparent 70%),radial-gradient(60% 130% at 100% 100%,hsl(calc(var(--h) + 55) 75% 58%/.6),transparent 70%),#17181e}
+#vTeams .tn-spot>.tn-face{box-shadow:0 0 0 6px var(--bg-elev);--ring:var(--bg-elev)}
+#vTeams .tn-facts{gap:6px;border:0}
+#vTeams .tn-facts div{display:flex;flex-direction:column;justify-content:center;padding:10px 6px;border:0;border-radius:16px;background:var(--bg-card)}
+#vTeams .tn-spot .tn-btn:not(.main){background:var(--bg-card)}
+#vTeams .tn-spot code{background:var(--bg-card)}
+#vTeams .tn-spot>.tn-btns{margin-top:auto}
+/* участники: карточки */
+#vTeams .tn-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:10px;padding:0;background:none}
+#vTeams .tn-row{gap:6px;padding:12px 10px 12px 14px;border-radius:22px;background:var(--bg-card);transition:box-shadow .2s,background .2s}
+#vTeams .tn-row:hover{background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line),0 18px 30px -24px rgba(0,0,0,.4)}
+#vTeams .tn-row-open .tn-face{width:48px;height:48px}
+#vTeams .t-role{--k:#8e8e93;display:inline-block;max-width:100%;margin-top:4px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:color-mix(in srgb,var(--k) 15%,transparent);color:color-mix(in srgb,var(--k) 68%,var(--text))}
+#vTeams .tn-row .t-seen{display:inline;margin-left:7px;font-size:12px;line-height:2;color:var(--text-3)}
+#vTeams .tn-row .t-line{display:flex;align-items:center;min-width:0}
+#vTeams .tn-b{width:36px;height:36px;background:var(--bg-elev);color:var(--text)}
+#vTeams .tn-row:hover .tn-b:not([data-tm="xmm"]){background:var(--accent-soft);color:var(--accent)}
+#vTeams .tn-b[data-tm="xmm"]{background:none;color:var(--text-2)}
+/* файлы и задачи */
+#vTeams .tx-fc{border-radius:26px}
+#vTeams .tx-sc,#vTeams .tx-tl{border-radius:26px;box-shadow:inset 0 0 0 1px var(--line),0 22px 44px -36px rgba(0,0,0,.45)}
+#vTeams .tx-tk{padding:16px 20px}
+#vTeams .tx-empty{border:0;background:var(--bg-card)}
+/* настройки: только содержимое вкладок (шапка и меню не меняются) */
+#vTeams .tm-ys .ys-body .t-preview{--h:222;margin-bottom:14px;padding:26px;border-radius:26px}
+#vTeams .t-preview .tm-emhead{gap:18px;margin:0}
+#vTeams .t-preview .tm-emhead>div{min-width:0}
+#vTeams .t-preview .tm-emhead .tn-crest{width:84px;height:84px;border-radius:27px;font-size:42px;background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+#vTeams .t-preview b{display:block;font-size:25px;letter-spacing:-.028em;line-height:1.2;overflow-wrap:anywhere}
+#vTeams .t-preview small{display:block;margin-top:5px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.72);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#vTeams .t-ch{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+#vTeams .t-ch>i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--bg-card);color:var(--text-2)}
+#vTeams .t-ch>i svg{width:19px;height:19px}
+#vTeams .t-ch b{display:block;font-size:16px;letter-spacing:-.015em;line-height:1.3}
+#vTeams .t-ch small{display:block;font-size:12.5px;color:var(--text-3)}
+#vTeams .t-ch>em{margin-left:auto;font-style:normal;font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+#vTeams .t-ch>em small{display:inline;font-size:14px;font-weight:500}
+#vTeams .t-count{float:right;font-style:normal;font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
+/* приглашения */
+#vTeams .tm-ys .ys-body .t-pass{--h:222;padding:24px 24px 20px;border-radius:26px;margin-bottom:14px}
+#vTeams .t-pass .t-who{display:flex;align-items:center;gap:12px}
+#vTeams .t-pass .t-who>span:first-child{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;font-size:24px;background:rgba(255,255,255,.15)}
+#vTeams .t-pass .t-who b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+#vTeams .t-pass .t-who small{display:block;font-size:12.5px;color:rgba(255,255,255,.65)}
+#vTeams .t-code{display:flex;justify-content:center;align-items:center;gap:8px;margin:26px 0;user-select:all}
+#vTeams .t-code code{padding:14px 2px;flex:1;max-width:140px;text-align:center;border-radius:16px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font:700 clamp(19px,3.4vw,28px) var(--mono);letter-spacing:.14em;text-indent:.14em}
+#vTeams .t-pass .t-note{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.22);font-size:12.5px;color:rgba(255,255,255,.72)}
+#vTeams .t-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+#vTeams .yx .t-acts button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border-radius:22px;background:var(--bg-elev);text-align:left;transition:transform .2s var(--ease),box-shadow .2s}
+#vTeams .yx .t-acts button:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+#vTeams .t-acts i{display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;border-radius:14px;color:#fff;background:var(--k)}
+#vTeams .t-acts svg{width:20px;height:20px}
+#vTeams .t-acts b{font-size:14.5px;line-height:1.3}
+#vTeams .t-acts small{font-size:12.5px;line-height:1.4;color:var(--text-3)}
+#vTeams .t-steps{margin:0;padding:0;list-style:none;counter-reset:s}
+#vTeams .t-steps li{counter-increment:s;position:relative;display:flex;gap:14px;padding:0 0 16px;font-size:14px;line-height:1.45}
+#vTeams .t-steps li:last-child{padding:0}
+#vTeams .t-steps li::before{content:counter(s);display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;font-size:13px;font-weight:700;background:var(--bg-card)}
+#vTeams .t-steps li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:32px;bottom:4px;width:1px;background:var(--line-2)}
+/* участники и права */
+#vTeams .t-cap .t-meter{margin:0 0 12px}
+#vTeams .t-cap .t-meter i{height:10px}
+#vTeams .t-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--text-2)}
+#vTeams .t-legend span{display:inline-flex;align-items:center;gap:6px}
+#vTeams .t-legend i{width:8px;height:8px;border-radius:50%;background:var(--k,rgba(120,120,128,.3))}
+#vTeams .t-legend b{color:var(--text)}
+#vTeams .tm-ys .tm-person{min-height:68px}
+#vTeams .tm-ys .tm-person .t-role{margin:0;flex:none;max-width:42%;padding:5px 11px}
+#vTeams .tm-person>svg{flex:none;width:16px;height:16px;color:var(--text-3)}
+#vTeams .tm-person>svg.no{visibility:hidden}
+#vTeams .t-matrix{padding:6px 10px 10px;overflow-x:auto}
+#vTeams .t-matrix table{width:100%;border-collapse:collapse;font-size:13.5px}
+#vTeams .t-matrix th,#vTeams .t-matrix td{padding:11px 4px;text-align:center;border:0;border-bottom:1px solid var(--line);background:none}
+#vTeams .t-matrix thead th{font-size:11.5px;font-weight:600;color:var(--text-2)}
+#vTeams .t-matrix thead i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 5px;border-radius:11px;color:var(--k);background:color-mix(in srgb,var(--k) 15%,transparent)}
+#vTeams .t-matrix thead svg{width:17px;height:17px}
+#vTeams .t-matrix tbody th{text-align:left;font-weight:500;padding-left:8px}
+#vTeams .t-matrix tbody tr:last-child>*{border-bottom:0}
+#vTeams .t-matrix td svg{display:block;margin:0 auto;width:17px;height:17px;stroke-width:2.6;color:var(--tip)}
+#vTeams .t-matrix td span{display:block;text-align:center}
+#vTeams .t-matrix td span{color:var(--text-3);opacity:.5}
+#vTeams .t-matrix .me{background:var(--accent-soft)}
+#vTeams .tm-ys .tm-ava{font-style:normal}
+#vTeams .t-matrix thead .s{display:none}
+/* окна команд */
+.tm-box{border-radius:30px;padding:26px;background:var(--bg-elev);max-width:440px}
+.tm-box h3{font-size:23px;margin-bottom:18px}
+.tm-box label{display:block;font-size:13px;font-weight:600;color:var(--text-2)}
+.tm-box input,.tm-box select,.tm-box textarea,.tm-box .tm-embtn{width:100%;box-sizing:border-box;margin:6px 0 14px;padding:13px 14px;border:1px solid transparent;border-radius:15px;background:var(--bg-card);color:var(--text);font:inherit;font-size:15.5px}
+.tm-box textarea{min-height:88px;resize:vertical}
+.tm-box #tmGo{width:100%;height:48px;margin-top:4px;border-radius:99px;font-size:15px;font-weight:600}
+.tm-box #tmRm{width:100%;height:44px;margin:8px 0 0;border:0;border-radius:99px;background:rgba(255,59,48,.12);color:#ff3b30;font-weight:600}
+.tm-box .tm-sw{gap:10px;margin:8px 0 16px}
+.tm-box .tm-sw button{width:30px;height:30px}
 @media(max-width:560px){
-  #vTeams .tn-banner{padding:14px}
+  #vTeams .t-hero{border-radius:26px}
+  #vTeams .t-lead{padding:26px 20px 22px}
+  #vTeams .t-lead .tn-btns{width:100%}
+  #vTeams .t-lead .tn-btn{flex:1;padding:0 10px}
+  #vTeams .t-stats div{padding:0 16px}
+  #vTeams .tn-banner{padding:12px}
+  #vTeams .tn-banner .tn-id{flex-direction:column;align-items:flex-start;gap:16px;padding:22px 8px}
+  #vTeams .tn-banner .tn-crest{width:80px;height:80px;border-radius:26px;font-size:40px}
+  #vTeams .t-dock{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+  #vTeams .t-dock .tn-btn{min-width:0;padding:0 8px;font-size:13.5px}
+  #vTeams .t-dock .main{grid-column:1/-1}
   #vTeams .tn-tiles{gap:6px}
-  #vTeams .tn-tile{padding:12px 10px;border-radius:18px}
-  #vTeams .tn-tile span{font-size:12px;gap:4px}
-  #vTeams .tn-tile span svg{display:none}
-  #vTeams .tn-tile b{font-size:24px}
-  #vTeams .tn-banner .tn-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  #vTeams .tn-banner .tn-btn{padding:0 8px;font-size:13.5px}
-  #vTeams .tn-banner .main{grid-column:1/-1}
-  #vTeams .tn-crest{width:56px;height:56px;font-size:28px}
+  #vTeams .tn-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:20px;text-align:center}
+  #vTeams .tn-tile>i{display:none}
+  #vTeams .tn-tile>span{font-size:12.5px}
+  #vTeams .tn-tile>b{font-size:24px}
+  #vTeams .tn-tile>small{display:none}
+  #vTeams .tn-hall{padding:16px 6px 26px}
+  #vTeams .tm-ys .ys-body .t-preview{padding:20px}
+  #vTeams .t-preview .tm-emhead .tn-crest{width:64px;height:64px;border-radius:21px;font-size:32px}
+  #vTeams .t-preview b{font-size:20px}
+  #vTeams .t-code{gap:5px}
+  #vTeams .t-matrix{padding:4px 4px 8px}
+  #vTeams .t-matrix table{font-size:12.5px}
+  #vTeams .t-matrix thead th{font-size:9px;letter-spacing:-.01em;padding-inline:0}
+  #vTeams .t-matrix tbody th{padding-left:4px}
+  #vTeams .tm-ys .tm-person .t-role{max-width:36%;overflow:hidden}
 }
-
+@media(max-width:560px){
+  #vTeams .t-dock .tn-btn:last-child{grid-column:1/-1}
+  #vTeams .t-matrix thead .l{display:none}
+  #vTeams .t-matrix thead .s{display:inline}
+  #vTeams .t-matrix thead th{font-size:11px}
+  #vTeams .tm-ys .tm-person small{display:none}
+  #vTeams .tm-ys .tm-person .t-role{max-width:46%}
+}
+@media(prefers-reduced-motion:reduce){#vTeams *{animation:none!important;transition:none!important}}
+/* ===== Команды v11: тот же светлый фон, что в «Звонках» (в тёмной теме — его тёмный вариант) ===== */
+#vTeams{--tm-bg:radial-gradient(60% 55% at 18% 12%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(50% 60% at 88% 40%,color-mix(in srgb,var(--take) 17%,transparent),transparent 70%),linear-gradient(180deg,#e3e5e9,#cdd0d6);
+  --tm-glass:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.4));--tm-rim:rgba(255,255,255,.75);--tm-drop:rgba(25,35,70,.18);--tm-word:#fff;--tm-ink2:#54545a}
+:root[data-theme="dark"] #vTeams{--tm-bg:radial-gradient(60% 55% at 18% 12%,rgba(41,151,255,.24),transparent 70%),radial-gradient(50% 60% at 88% 40%,rgba(125,122,255,.24),transparent 70%),linear-gradient(180deg,#1b1c21,#101114);
+  --tm-glass:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05));--tm-rim:rgba(255,255,255,.16);--tm-drop:rgba(0,0,0,.5);--tm-word:rgba(255,255,255,.09);--tm-ink2:#b4b4ba}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #vTeams{--tm-bg:radial-gradient(60% 55% at 18% 12%,rgba(41,151,255,.24),transparent 70%),radial-gradient(50% 60% at 88% 40%,rgba(125,122,255,.24),transparent 70%),linear-gradient(180deg,#1b1c21,#101114);
+  --tm-glass:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05));--tm-rim:rgba(255,255,255,.16);--tm-drop:rgba(0,0,0,.5);--tm-word:rgba(255,255,255,.09);--tm-ink2:#b4b4ba}}
+#vTeams .t-hero,#vTeams .tm-ys .ys-body .t-preview,#vTeams .tm-ys .ys-body .t-pass{background:var(--tm-bg);color:var(--text);box-shadow:none;border-radius:36px}
+#vTeams .t-hero::before{border-color:color-mix(in srgb,var(--tm-rim) 45%,transparent);box-shadow:0 0 0 56px color-mix(in srgb,var(--tm-rim) 6%,transparent),0 0 0 57px color-mix(in srgb,var(--tm-rim) 38%,transparent),0 0 0 118px color-mix(in srgb,var(--tm-rim) 4%,transparent),0 0 0 119px color-mix(in srgb,var(--tm-rim) 28%,transparent)}
+#vTeams .t-hero p,#vTeams .t-people>span,#vTeams .t-stats dt{color:var(--tm-ink2)}
+#vTeams .t-stats div{border-left-color:var(--line-2)}
+#vTeams .t-stats dd small{color:var(--tm-ink2)}
+#vTeams .t-hero a:focus-visible,#vTeams .t-hero button:focus-visible{outline-color:var(--accent)}
+#vTeams .t-hero .tn-btn,#vTeams .tn-banner .tn-back,#vTeams .tn-banner .t-badge{background:color-mix(in srgb,var(--bg-elev) 68%,transparent);color:var(--text);box-shadow:inset 0 0 0 1px var(--tm-rim)}
+#vTeams .t-hero .tn-btn:hover,#vTeams .tn-banner .tn-back:hover{background:var(--bg-elev);color:var(--text)}
+#vTeams .t-hero .tn-btn.main{background:var(--accent);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 34%,transparent)}
+#vTeams .t-hero .tn-btn.main:hover{background:var(--accent-h);color:#fff}
+#vTeams .t-dock{background:color-mix(in srgb,var(--bg-elev) 36%,transparent);box-shadow:inset 0 0 0 1px var(--tm-rim)}
+#vTeams .tn-banner .tn-crest{background:var(--tm-glass);box-shadow:0 22px 40px -18px var(--tm-drop),inset 0 0 0 1px var(--tm-rim)}
+#vTeams .t-people .t-stack{--ring:var(--bg-elev)}
+#vTeams .t-people .t-more{background:var(--bg-card);color:var(--text-2)}
+/* карточки команд, центр стола, карточка участника */
+#vTeams .t-cover,#vTeams .tn-spot:has(>.tn-face)::before{background:var(--tm-bg)}
+#vTeams .t-emo{background:var(--tm-glass);box-shadow:0 12px 24px var(--tm-drop),inset 0 0 0 1px var(--tm-rim)}
+#vTeams .t-badge{color:var(--text);background:color-mix(in srgb,var(--bg-elev) 68%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+#vTeams .t-card:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 30px 50px -30px var(--tm-drop)}
+#vTeams .t-meter i.on{background:var(--k,var(--accent))}
+#vTeams .tn-hall{background:var(--bg-card)}
+#vTeams .tn-top{color:var(--text);background:var(--tm-bg);box-shadow:0 30px 55px -26px var(--tm-drop),inset 0 0 0 1px var(--tm-rim)}
+#vTeams .tn-top small{color:var(--tm-ink2)}
+#vTeams .tn-top small.on{color:var(--tip)}
+/* настройки: превью и приглашение */
+#vTeams .t-preview .tm-emhead .tn-crest,#vTeams .t-pass .t-who>span:first-child,#vTeams .t-code code{background:var(--tm-glass);box-shadow:0 14px 28px -10px var(--tm-drop),inset 0 0 0 1px var(--tm-rim)}
+#vTeams .t-preview small,#vTeams .t-pass .t-who small,#vTeams .t-pass .t-note{color:var(--tm-ink2)}
+#vTeams .t-pass .t-note{border-top-color:var(--line-2)}
+#vTeams .t-code code{color:var(--accent)}
+@media(max-width:560px){
+  #vTeams .t-hero,#vTeams .tm-ys .ys-body .t-preview,#vTeams .tm-ys .ys-body .t-pass{border-radius:28px}
+}
 
 </style>
 <style id="upv-css">.upv{position:fixed;inset:0;z-index:480;display:flex;flex-direction:column;background:var(--bg-alt);color:var(--text);animation:fadeIn .18s}
@@ -16447,13 +16657,17 @@ function tmEmField(ov, init, def){
 }
 function tmEmoPick(ov, id){ const inp = ov.querySelector('#' + id); ov.querySelectorAll('.tm-sw [data-e]').forEach(b => b.onclick = () => { inp.value = b.dataset.e; ov.querySelectorAll('.tm-sw [data-e]').forEach(x => x.classList.toggle('on', x === b)); }); }
 const tmEmoRow = () => '<div class="tm-sw">' + TM_EMO.map(e => '<button type="button" data-e="' + e + '">' + e + '</button>').join('') + '</div>';
-const tmHead = sub => '<div class="tn-head"><div><h1>Команды</h1><p>' + sub + '</p></div></div>';
+const tmHead = (sub, extra, btns) => '<header class="t-hero t-lead"><div><h1>Команды</h1><p>' + sub + '</p>' + (extra || '') + '</div>' + (btns ? '<div class="tn-btns">' + btns + '</div>' : '') + '</header>';
+const tmFeats = () => '<div class="t-feats">' + [['file', '#0a84ff', 'Общие файлы', 'Документы и папки, доступные всей команде.'], ['task', '#30b455', 'Задачи', 'Один список дел с наглядным прогрессом.'], ['video', '#af52de', 'Встречи', 'Видео и голосовой созыв всей команды.']].map(x => '<div style="--k:' + x[1] + '"><i>' + tmI(x[0]) + '</i><b>' + x[2] + '</b><span>' + x[3] + '</span></div>').join('') + '</div>';
+/* стопка аватаров: первые пять и счётчик остальных */
+const tmStack = (L, name) => '<span class="t-stack" aria-hidden="true">' + L.slice(0, 5).map(m => tmFace(m.id, name ? name(m) : m.name)).join('') + (L.length > 5 ? '<span class="t-more">+' + (L.length - 5) + '</span>' : '') + '</span>';
+const tmMeter = (n, max, col) => '<span class="t-meter" aria-hidden="true">' + Array.from({length: max}, (_, i) => i < n ? '<i class="on"' + (col && col[i] ? ' style="--k:' + col[i] + '"' : '') + '></i>' : '<i></i>').join('') + '</span>';
 const tmBtn = (a, ic, t, cls, x) => '<button type="button" class="tn-btn' + (cls ? ' ' + cls : '') + '" data-tm="' + a + '"' + (x || '') + (t ? '' : ' aria-label="' + ({call: 'Позвонить', video: 'Видеозвонок', xmm: 'Управление'}[a] || '') + '"') + '>' + tmI(ic) + (t ? '<span>' + t + '</span>' : '') + '</button>';
 /* место за столом: i из n, первое сверху */
 const tmAt = (i, n, r) => { const a = (i / n * 360 - 90) * Math.PI / 180; return 'left:' + (50 + r * Math.cos(a)).toFixed(2) + '%;top:' + (50 + r * Math.sin(a)).toFixed(2) + '%'; };
 
 async function renderTeams(){
-  if(!yngAuthed() || !YNG_SEND_URL){ vTeams.innerHTML = tmHead('Общие файлы, задачи и состав — для тех, кто работает вместе.') + tmEmpty('users', 'Войдите, чтобы работать в команде', 'Нужен аккаунт: по логину и паролю или через Google.', '<button type="button" class="btn small" onclick="yngAccountOpen()">Войти</button>'); return; }
+  if(!yngAuthed() || !YNG_SEND_URL){ vTeams.innerHTML = tmHead('Общие файлы, задачи и состав — для тех, кто работает вместе.') + tmEmpty('users', 'Войдите, чтобы работать в команде', 'Нужен аккаунт: по логину и паролю или через Google.', '<button type="button" class="btn small" onclick="yngAccountOpen()">Войти</button>') + tmFeats(); return; }
   const id = location.hash.split('/')[2];
   vTeams.innerHTML = tmHead('Загрузка…') + '<div class="tx-sk"><i></i><i></i><i></i></div>';
   try{ if(id) await tmTeam(id); else await tmList(); }
@@ -16551,10 +16765,11 @@ async function tmList(){
 function tmListDraw(){
   const d = tmData, T = d.teams;
   const own = T.filter(t => t.perm === 'owner').length;
-  const head = '<div class="tn-head"><div><h1>Команды</h1><p>Общие файлы, задачи и встречи — для тех, кто работает вместе</p></div>' +
-    '<div class="tn-btns">' + tmBtn('join', 'key', 'Войти по ключу') + tmBtn('create', 'plus', 'Создать команду', 'main') + '</div></div>';
+  const ids = [...new Set(T.flatMap(t => (t.crew || []).map(m => m.id)))];
+  const stats = T.length ? '<dl class="t-stats"><div><dt>Команды</dt><dd>' + T.length + ' <small>из ' + d.limits.teams + '</small></dd></div><div><dt>Людей рядом</dt><dd>' + ids.length + '</dd></div><div><dt>Сейчас в сети</dt><dd>' + ids.filter(tmOnline).length + '</dd></div></dl>' : '';
+  const head = tmHead('Общие файлы, задачи и встречи — для тех, кто работает вместе', stats, tmBtn('join', 'key', 'Войти по ключу') + tmBtn('create', 'plus', 'Создать команду', 'main'));
   if(!T.length){
-    vTeams.innerHTML = head + tmEmpty('users', 'Пока нет команд', 'Создайте свою команду или войдите по ключу, который прислал владелец.');
+    vTeams.innerHTML = head + tmEmpty('users', 'Пока нет команд', 'Создайте свою команду или войдите по ключу, который прислал владелец.') + tmFeats();
     return;
   }
   const bar = '<div class="tn-tools">' + tmSeg([['all', 'Все'], ['own', 'Владелец'], ['in', 'Участник']], 'xlf', tmLf, {all: T.length, own: own, in: T.length - own}) + tmFind('tmLfind', tmLq, 'Найти команду') + '</div>';
@@ -16567,12 +16782,12 @@ function tmListBody(){
   const a = d.teams.filter(t => (!q || String(t.name).toLowerCase().includes(q)) && (tmLf === 'all' || (tmLf === 'own' && t.perm === 'owner') || (tmLf === 'in' && t.perm !== 'owner')));
   if(!a.length){ box.innerHTML = tmEmpty('search', 'Ничего не найдено', 'Измените запрос или выберите другой фильтр.'); return; }
   const card = t => {
-    const crew = t.crew || [];
-    const seats = Array.from({length: max}, (_, i) => '<span class="tn-seat" style="' + tmAt(i, max, 39) + '">' + (crew[i] ? tmFace(crew[i].id, crew[i].name) : '<i></i>') + '</span>').join('');
-    return '<button type="button" class="tn-club" " data-tm="open" data-id="' + esc(t.id) + '"><span class="tn-stage" aria-hidden="true"><span class="tn-table"><span class="tn-top"><span class="emo">' + esc(t.emoji || '👥') + '</span></span>' + seats + '</span></span>' +
-      '<span class="tn-meta"><span><b>' + esc(t.name) + '</b><small>' + tmPl(t.n || 0, ['участник', 'участника', 'участников']) + ' из ' + max + '</small></span><span class="tn-role">' + esc(TM_PERM[t.perm]) + '</span></span></button>';
+    const crew = t.crew || [], on = crew.filter(m => tmOnline(m.id)).length, pd = TM_PD[t.perm] || TM_PD.viewer;
+    return '<button type="button" class="t-card" style="--h:' + tmHue(t.id) + '" data-tm="open" data-id="' + esc(t.id) + '"><span class="t-cover"><span class="t-emo" aria-hidden="true">' + emGlyph(t.emoji || '👥') + '</span><span class="t-badge">' + tmI(pd[1]) + esc(TM_PERM[t.perm]) + '</span></span>' +
+      '<span class="t-info"><b>' + esc(t.name) + '</b><small>' + tmPl(t.n || 0, ['участник', 'участника', 'участников']) + ' из ' + max + (on ? ' · <em>' + on + ' в сети</em>' : '') + '</small>' + tmMeter(t.n || 0, max) +
+      '<span class="t-foot">' + tmStack(crew) + '<span class="t-go" aria-hidden="true">' + tmI('arrow') + '</span></span></span></button>';
   };
-  const add = d.teams.length < d.limits.teams && tmLf !== 'in' && !q ? '<button type="button" class="tn-club tn-club-add" data-tm="create">' + tmI('plus') + '<b>Новая команда</b><small>Свободно: ' + (d.limits.teams - d.teams.length) + ' из ' + d.limits.teams + '</small></button>' : '';
+  const add = d.teams.length < d.limits.teams && tmLf !== 'in' && !q ? '<button type="button" class="t-card t-new" data-tm="create"><i>' + tmI('plus') + '</i><b>Новая команда</b><small>Свободно: ' + (d.limits.teams - d.teams.length) + ' из ' + d.limits.teams + '</small></button>' : '';
   box.innerHTML = '<div class="tn-clubs">' + a.map(card).join('') + add + '</div>';
 }
 
@@ -16591,28 +16806,55 @@ function tmSettings(d, md, own){
     '<div class="ys-card">' + secs.map(x => item('tsec', ic(x[2], x[1]), x[3], x[4], tmSec === x[0] ? 'on' : '', ' data-s="' + x[0] + '"')).join('') + '</div>' +
     '<div class="ys-card">' + (key ? item('copykey', ic('copy'), 'Копировать ключ команды') : '') + item(own ? 'del' : 'leave', ic(own ? 'trash' : 'out'), own ? 'Удалить команду' : 'Выйти из команды', '', 'red') + '</div></aside>';
   let body;
-  if(tmSec === 'main') body = '<div class="ys-card ys-pad"><div class="tm-emhead">' + ava + '<div><b>Значок команды</b><small>Виден на карточке, в шапке и в центре стола</small></div></div><div class="tm-emgrid">' +
+  const hue = tmHue(d.team.id), max = (d.limits && d.limits.members) || 10, free = Math.max(0, max - d.members.length);
+  const ch = (icon, title, sub, right) => '<div class="t-ch"><i>' + tmI(icon) + '</i><span><b>' + title + '</b><small>' + sub + '</small></span>' + (right || '') + '</div>';
+  if(tmSec === 'main') body = '<div class="t-hero t-preview" style="--h:' + hue + '"><div class="tm-emhead">' + ava + '<div><b id="tmPn">' + esc(d.team.name) + '</b><small id="tmPd">' + esc(md.desc || 'Описание пока не добавлено') + '</small></div></div></div>' +
+    '<div class="ys-card ys-pad">' + ch('users', 'Значок команды', 'Виден на карточке, в шапке и в центре стола') + '<div class="tm-emgrid">' +
       [...new Set([d.team.emoji || '👥', ...TM_EMO, '💻','🖥️','📈','🏆','🎮','🎬','🎵','📷','✏️','🧪','🛒'])].slice(0, 23).map(e => '<button type="button" data-tm="temo" data-e="' + e + '" aria-pressed="' + (e === (d.team.emoji || '👥')) + '">' + emGlyph(e) + '</button>').join('') +
       '<button type="button" data-tm="temore" aria-label="Все эмодзи">' + tmI('plus') + '</button></div></div>' +
-    '<div class="ys-card ys-form"><label class="ys-f"><span>Название команды</span><input id="tmSn" maxlength="40" value="' + esc(d.team.name) + '"></label>' +
-    '<label class="ys-f"><span>Описание</span><textarea id="tmSd" maxlength="300" rows="4" placeholder="Чем занимается команда">' + esc(md.desc) + '</textarea></label>' +
+    '<div class="ys-card ys-form"><label class="ys-f"><span>Название команды <em class="t-count" id="tmCn"></em></span><input id="tmSn" maxlength="40" value="' + esc(d.team.name) + '"></label>' +
+    '<label class="ys-f"><span>Описание <em class="t-count" id="tmCd"></em></span><textarea id="tmSd" maxlength="300" rows="4" placeholder="Чем занимается команда">' + esc(md.desc) + '</textarea></label>' +
     '<button type="button" class="ys-save" data-tm="tsave" disabled>Сохранить изменения</button></div><p class="ys-hint">Название и описание видят все участники.</p>';
-  else if(tmSec === 'invite') body = '<div class="ys-card tm-key"><small>Ключ приглашения</small><div>' + String(tmKeyFmt(key)).split('-').map(x => '<code>' + esc(x) + '</code>').join('<i></i>') + '</div><p>Новые участники входят как наблюдатели</p></div><div class="ys-card">' +
-    (typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE ? item('copylink', ic('link', 'ys-info'), 'Скопировать ссылку', 'Откроет приглашение в один клик') : '') +
-    item('copykey', ic('copy', 'ys-privacy'), 'Скопировать ключ', 'Для кнопки «Войти по ключу»') +
-    (own ? item('rekey', ic('refresh', 'ys-status'), 'Выпустить новый ключ', 'Старый перестанет работать') : '') + '</div>';
-  else body = '<h3 class="ys-h">В команде ' + d.members.length + ' из ' + ((d.limits && d.limits.members) || 10) + '</h3><div class="ys-card">' + d.members.map(m => {
-      const me = String(m.id) === String(d.my.id), can = staff && !me && m.perm !== 'owner' && !(d.my.perm === 'admin' && m.perm === 'admin');
-      return '<button type="button" class="ys-item tm-person" data-tm="' + (can ? 'tperm' : 'tnone') + '" data-u="' + esc(m.id) + '"><i class="tm-ava">' + tmFace(m.id, m.name) + '</i><span><b>' + esc(tmNick(m)) + (me ? ' · вы' : '') + '</b><small>' + (can ? 'Нажмите, чтобы изменить права' : esc(m.name)) + '</small></span><em class="tm-perm">' + esc(TM_PERM[m.perm]) + '</em></button>';
-    }).join('') + '</div>' + (key ? '<div class="ys-card">' + item('tsec', ic('plus', 'ys-info'), 'Пригласить участников', 'Ключ и ссылка', '', ' data-s="invite"') + '</div>' : '') +
-    '<h3 class="ys-h">Что означают права</h3><div class="ys-card tm-roles">' + [['Владелец', 'Всё, включая удаление команды'], ['Админ', 'Управляет участниками и правами'], ['Редактор', 'Добавляет и правит файлы'], ['Наблюдатель', 'Только читает']].map(r => '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>').join('') + '</div>';
+  else if(tmSec === 'invite'){
+    const link = typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE;
+    const act = (a, icon, col, title, sub) => '<button type="button" data-tm="' + a + '" style="--k:' + col + '"><i>' + tmI(icon) + '</i><b>' + title + '</b><small>' + sub + '</small></button>';
+    body = '<div class="t-hero t-pass" style="--h:' + hue + '"><div class="t-who"><span aria-hidden="true">' + emGlyph(d.team.emoji || '👥') + '</span><span><b>' + esc(d.team.name) + '</b><small>Ключ приглашения</small></span></div>' +
+      '<div class="t-code">' + String(tmKeyFmt(key)).split('-').map(x => '<code>' + esc(x) + '</code>').join('') + '</div>' +
+      '<div class="t-note"><span>Новые участники входят как наблюдатели</span><span>' + (free ? 'Свободно мест: ' + free + ' из ' + max : 'Свободных мест нет') + '</span></div></div>' +
+      '<div class="t-acts">' + (link ? act('copylink', 'link', '#0a84ff', 'Скопировать ссылку', 'Откроет приглашение в один клик') : '') +
+      act('copykey', 'copy', '#30b455', 'Скопировать ключ', 'Для кнопки «Войти по ключу»') +
+      (own ? act('rekey', 'refresh', '#ff9f0a', 'Выпустить новый ключ', 'Старый перестанет работать') : '') + '</div>' +
+      '<div class="ys-card ys-pad">' + ch('send', 'Как пригласить', 'Три шага') + '<ol class="t-steps"><li>Отправьте ссылку или ключ тому, кого хотите позвать.</li><li>Человек откроет ссылку или нажмёт «Войти по ключу» в разделе «Команды».</li><li>Выдайте ему нужные права на вкладке «Участники и права».</li></ol></div>';
+  }
+  else {
+    const L = tmSorted(), col = {owner: '#ff9f0a', admin: '#af52de', editor: '#0a84ff', viewer: '#8e8e93'};
+    const legend = [['owner', 'Владелец'], ['admin', 'Админы'], ['editor', 'Редакторы'], ['viewer', 'Наблюдатели']].map(r => '<span style="--k:' + col[r[0]] + '"><i></i>' + r[1] + ' <b>' + L.filter(m => m.perm === r[0]).length + '</b></span>').join('') + '<span><i></i>Свободно <b>' + free + '</b></span>';
+    const roles = [['owner', 'Владелец', 'Влад.'], ['admin', 'Админ', 'Админ'], ['editor', 'Редактор', 'Ред.'], ['viewer', 'Наблюдатель', 'Набл.']];
+    const rights = [['Читать файлы и задачи', 4], ['Создавать и править файлы', 3], ['Добавлять и отмечать задачи', 3], ['Управлять папками, удалять файлы', 2], ['Управлять участниками', 2], ['Менять название и значок', 1], ['Выпускать новый ключ', 1], ['Удалить команду', 1]];
+    const mine = r => d.my.perm === r ? ' class="me"' : '';
+    body = '<div class="ys-card ys-pad t-cap">' + ch('users', 'Состав команды', free ? 'Можно пригласить ещё ' + free : 'Все места заняты', '<em>' + d.members.length + '<small> / ' + max + '</small></em>') + tmMeter(d.members.length, max, L.map(m => col[m.perm])) + '<div class="t-legend">' + legend + '</div></div>' +
+      '<div class="ys-card">' + L.map(m => {
+        const me = String(m.id) === String(d.my.id), can = staff && !me && m.perm !== 'owner' && !(d.my.perm === 'admin' && m.perm === 'admin'), r = tmRole(m);
+        return '<button type="button" class="ys-item tm-person" data-tm="' + (can ? 'tperm' : 'tnone') + '" data-u="' + esc(m.id) + '"><i class="tm-ava">' + tmFace(m.id, tmNick(m)) + '</i><span><b>' + esc(tmNick(m)) + (me ? ' · вы' : '') + '</b><small>' + esc(can ? 'Нажмите, чтобы изменить права' : (m.username ? '@' + m.username : m.name)) + '</small></span><em class="t-role" style="--k:' + esc(r.color) + '">' + esc(r.txt) + '</em><svg viewBox="0 0 24 24" aria-hidden="true"' + (can ? '' : ' class="no"') + '><path d="M9 5l7 7-7 7"/></svg></button>';
+      }).join('') + '</div>' + (key ? '<div class="ys-card">' + item('tsec', ic('plus', 'ys-info'), 'Пригласить участников', 'Ключ и ссылка', '', ' data-s="invite"') + '</div>' : '') +
+      '<h3 class="ys-h">Что означают права</h3><div class="ys-card t-matrix"><table><thead><tr><th><span hidden>Действие</span></th>' + roles.map(r => '<th scope="col"' + mine(r[0]) + ' style="--k:' + col[r[0]] + '"><i>' + tmI(TM_PD[r[0]][1]) + '</i><span class="l">' + r[1] + '</span><span class="s" aria-hidden="true">' + r[2] + '</span></th>').join('') + '</tr></thead><tbody>' +
+      rights.map(x => '<tr><th scope="row">' + x[0] + '</th>' + roles.map((r, i) => '<td' + mine(r[0]) + '>' + (i < x[1] ? '<svg viewBox="0 0 24 24" role="img" aria-label="да">' + TMI.check + '</svg>' : '<span aria-label="нет">—</span>') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
   vTeams.innerHTML = '<div class="yx ys sub tm-ys"><header class="ys-head"><a class="ib" href="#/teams/' + esc(d.team.id) + '" aria-label="Назад">' + tmI('back') + '</a><h1>Настройки команды</h1></header><div class="ys-cols">' + nav + '<section class="ys-body">' + body + '</section></div></div>';
   if(tmSec === 'main' && own){
     let emo = d.team.emoji || '👥';
     const on = () => { vTeams.querySelector('[data-tm="tsave"]').disabled = false; };
+    const sync = () => {
+      const n = vTeams.querySelector('#tmSn').value, t = vTeams.querySelector('#tmSd').value;
+      vTeams.querySelector('#tmPn').textContent = n.trim() || 'Без названия';
+      vTeams.querySelector('#tmPd').textContent = t.trim() || 'Описание пока не добавлено';
+      vTeams.querySelector('#tmCn').textContent = n.length + ' / 40';
+      vTeams.querySelector('#tmCd').textContent = t.length + ' / 300';
+    };
+    sync();
     const set = e => { emo = e; vTeams.querySelectorAll('.tm-emgrid [data-e]').forEach(x => x.setAttribute('aria-pressed', x.dataset.e === e)); vTeams.querySelector('.tm-emhead .tn-crest').innerHTML = emGlyph(e); on(); };
     tmEm = () => emo; tmEmSet = set;
-    vTeams.querySelectorAll('#tmSn,#tmSd').forEach(e => e.oninput = on);
+    vTeams.querySelectorAll('#tmSn,#tmSd').forEach(e => e.oninput = () => { sync(); on(); });
   }
 }
 
@@ -16659,11 +16901,13 @@ function tmHall(){
   const a = tmTable(), b = tmSpot();
   if(t.tmK !== a){ t.innerHTML = a; t.tmK = a; }
   if(p.tmK !== b){ p.innerHTML = b; p.tmK = b; }
+  const o = document.getElementById('tmOnl'), n = tmData.members.filter(m => tmOnline(m.id)).length;
+  if(o) o.textContent = tmPl(tmData.members.length, ['участник', 'участника', 'участников']) + (n ? ' · ' + n + ' в сети' : '');
 }
 function tmRow(m){
   const me = m.id === tmData.my.id, p = tmPeers.get(m.id), seen = window.yxTeam && p ? window.yxTeam.presence(p) : '';
   const btn = (a, ic, label) => '<button type="button" class="tn-b" data-tm="' + a + '" data-uid="' + m.id + '" title="' + label + '" aria-label="' + label + ': ' + esc(tmNick(m)) + '">' + tmI(ic) + '</button>';
-  return '<div class="tn-row"><button type="button" class="tn-row-open" data-tm="profile" data-uid="' + m.id + '" aria-label="Открыть профиль: ' + esc(tmNick(m)) + '">' + tmFace(m.id, tmNick(m)) + '<span><b>' + esc(tmNick(m)) + (me ? '<em>вы</em>' : '') + '</b><small>' + esc(tmRole(m).txt + (seen ? ' · ' + seen : '')) + '</small></span></button>' +
+  return '<div class="tn-row"><button type="button" class="tn-row-open" data-tm="profile" data-uid="' + m.id + '" aria-label="Открыть профиль: ' + esc(tmNick(m)) + '">' + tmFace(m.id, tmNick(m)) + '<span><b>' + esc(tmNick(m)) + (me ? '<em>вы</em>' : '') + '</b><span class="t-line"><span class="t-role" style="--k:' + esc(tmRole(m).color) + '">' + esc(tmRole(m).txt) + '</span>' + (seen ? '<span class="t-seen">' + esc(seen) + '</span>' : '') + '</span></span></button>' +
     (me ? '' : btn('write', 'send', 'Написать') + btn('call', 'phone', 'Позвонить')) + (tmManage(m).length ? btn('xmm', 'dots', 'Управление') : '<span class="tn-b gap"></span>') + '</div>';
 }
 /* пункты меню «Управление» на карточке участника */
@@ -16697,15 +16941,17 @@ function tmDraw(){
   const hasInv = typeof YNG_INVITE_BASE !== 'undefined' && YNG_INVITE_BASE && d.team.key;
   const sb = (a, ic, t, cls) => '<button type="button" class="tx-sb' + (cls ? ' ' + cls : '') + '" data-tm="' + a + '">' + tmI(ic) + t + '</button>';
   /* шапка команды; ключ приглашения — на свободном месте за столом */
-  const head = '<header class="tn-banner"><a class="tn-back" href="#/teams">' + tmI('back') + 'Все команды</a>' +
+  const onl = d.members.filter(m => tmOnline(m.id)).length;
+  const head = '<header class="t-hero tn-banner" style="--h:' + hue + '"><div class="t-top"><a class="tn-back" href="#/teams">' + tmI('back') + 'Все команды</a><span class="t-badge">' + tmI(pd[1]) + esc(meRole) + '</span></div>' +
     '<div class="tn-id"><span class="tn-crest" aria-hidden="true">' + emGlyph(d.team.emoji || '👥') + '</span><div><h1>' + esc(d.team.name) + '</h1>' + (md.desc ? '<p>' + esc(md.desc) + '</p>' : '') +
-    '<div class="tn-chips"><span>' + esc(meRole) + '</span><span>' + tmPl(d.members.length, ['участник', 'участника', 'участников']) + '</span></div></div></div>' +
-    '<div class="tn-btns">' + tmBtn('tvideo', 'video', 'Созвать команду', 'main') + tmBtn('taudio', 'phone', 'Голосовой') + tmBtn('tplan', 'cal', 'Запланировать') + tmBtn('tset', 'gear', 'Настройки') + '</div></header>';
+    '<div class="t-people">' + tmStack(tmSorted(), tmNick) + '<span id="tmOnl">' + tmPl(d.members.length, ['участник', 'участника', 'участников']) + (onl ? ' · ' + onl + ' в сети' : '') + '</span></div></div></div>' +
+    '<div class="t-dock">' + tmBtn('tvideo', 'video', 'Созвать команду', 'main') + tmBtn('taudio', 'phone', 'Голосовой') + tmBtn('tplan', 'cal', 'Запланировать') + tmBtn('tset', 'gear', 'Настройки') + '</div></header>';
   const hero = head;
   const seats = (d.limits && d.limits.members) || 10;
-  const tile = (v, icon, label, val, of, part) => '<button type="button" role="tab" class="tn-tile" data-tm="xtab" data-v="' + v + '" aria-selected="' + (tmTab === v) + '"><span>' + tmI(icon) + label + '</span><b>' + val + (of ? '<em> / ' + of + '</em>' : '') + '</b><i><u style="width:' + Math.round(Math.min(1, part) * 100) + '%"></u></i></button>';
-  const tabs = '<div class="tn-tiles" role="tablist">' + tile('members', 'users', 'Участники', d.members.length, seats, d.members.length / seats) +
-    tile('files', 'file', 'Файлы', all.length, 0, all.length ? 1 : 0) + tile('tasks', 'task', 'Задачи', done, d.tasks.length, d.tasks.length ? done / d.tasks.length : 0) + '</div>';
+  const tile = (v, icon, label, sub, val, of) => '<button type="button" role="tab" class="tn-tile" data-tm="xtab" data-v="' + v + '" aria-selected="' + (tmTab === v) + '"><i>' + tmI(icon) + '</i><span>' + label + '</span><small>' + sub + '</small><b>' + val + (of ? '<em> / ' + of + '</em>' : '') + '</b></button>';
+  const free = seats - d.members.length, last = all.reduce((x, f) => Math.max(x, f.updated_at || 0), 0);
+  const tabs = '<div class="tn-tiles" role="tablist">' + tile('members', 'users', 'Участники', free > 0 ? 'Свободно мест: ' + free : 'Мест нет', d.members.length, seats) +
+    tile('files', 'file', 'Файлы', last ? 'Правка ' + tmAgo(last) : 'Пока пусто', all.length, 0) + tile('tasks', 'task', 'Задачи', d.tasks.length ? (done === d.tasks.length ? 'Всё сделано' : 'Активных: ' + (d.tasks.length - done)) : 'Пока пусто', done, d.tasks.length) + '</div>';
   /* вкладка «Участники» */
   let body = '';
   if(tmTab === 'members'){
@@ -16731,7 +16977,7 @@ function tmDraw(){
     const rows = list.map(t => '<div class="tx-tk' + (t.done ? ' done' : '') + '">' + (edt ? '<button type="button" class="tx-cb' + (t.done ? ' on' : '') + '" data-tm="ttoggle" data-fid="' + esc(t.id) + '" aria-label="Отметить">' + (t.done ? tmI('check') : '') + '</button>' : '<span class="tx-cb' + (t.done ? ' on' : '') + '">' + (t.done ? tmI('check') : '') + '</span>') + '<span class="tx-tt">' + esc(t.text) + '</span></div>').join('');
     const side = '<aside class="tx-side"><section class="tx-sc tx-prog"><h3>Прогресс</h3><div class="tx-ring" style="--p:' + pct + '"><b>' + pct + '%</b></div><p class="tx-pt"><b>' + done + ' из ' + d.tasks.length + '</b> выполнено</p><p class="tx-mut">' + (!d.tasks.length ? 'Задач пока нет' : left ? 'Осталось ' + tmPl(left, ['задача', 'задачи', 'задач']) : 'Всё сделано') + '</p></section>' +
       (staff ? '<section class="tx-sc tx-tip">' + tmI('info') + '<p>Чтобы добавлять задачи и файлы из чата: добавьте бота в группу и отправьте <code>/link</code>.</p></section>' : '') + '</aside>';
-    const add = edt ? '<label class="fx-search tx-addf">' + tmI('plus') + '<input id="tmTnew" maxlength="300" autocomplete="off" placeholder="Новая задача — нажмите Enter, чтобы добавить"><button type="button" class="tx-sb pri" data-tm="tquick">Добавить</button></label>' : '';
+    const add = edt ? '<label class="fx-search tx-addf">' + tmI('plus') + '<input id="tmTnew" maxlength="300" autocomplete="off" placeholder="Новая задача…"><button type="button" class="tx-sb pri" data-tm="tquick">Добавить</button></label>' : '';
     body = '<div class="tx-split">' + side + '<div class="tx-main"><div class="fx-bar">' + add + '</div>' +
       (d.tasks.length ? '<div class="fx-chips">' + tmSeg([['all', 'Все'], ['open', 'Активные'], ['done', 'Готово']], 'xtf', tmTf, {all: d.tasks.length, open: left, done: done}) + '</div>' : '') +
       (rows ? '<div class="tx-tl">' + rows + '</div>' : (d.tasks.length ? tmEmpty('task', 'Здесь пусто', 'В этом списке нет задач. Выберите другой фильтр.') : tmEmpty('task', 'Задач пока нет', edt ? 'Добавьте первую задачу в поле выше или командой /task в привязанном чате.' : 'Участники с правом редактирования смогут добавить задачи.'))) + '</div></div>';
@@ -16741,7 +16987,7 @@ function tmDraw(){
   const isSet = location.hash.split('/')[3] === 'settings';
   document.body.classList.toggle('prof-mode', isSet);
   if(isSet) tmSettings(d, md, own);
-  else vTeams.innerHTML = hero + tabs + body;
+  else { vTeams.style.setProperty('--h', hue); vTeams.innerHTML = hero + tabs + body; }
   if(tmTab === 'members') tmMemBody(); else if(tmTab === 'files') tmFilesBody();
   window.scrollTo(0, sy);
 }
